@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>เรียนรู้ไวยากรณ์พื้นฐาน — ภาษาไทย ป.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Mali', 'Prompt', 'Leelawadee UI', 'Sarabun', sans-serif;
+      --font-body: 'Prompt', 'Mali', 'Leelawadee UI', 'Sarabun', sans-serif;
+
+      --sky-top: #FFF9EB;
+      --sky-mid: #EFF9FF;
+      --meadow-tint: #DFF5C8;
+      --cream-canvas: #FFF3E7;
+
+      --ink-main: #2B3452;
+      --ink-soft: #5A647E;
+
+      --lessons-surface: #FFFDF9;
+      --lessons-top: #FFF3DF;
+      --lessons-border: #FFB36B;
+      --lessons-base: #E07A2F;
+      --lessons-pill-bg: #FFF0DF;
+
+      --games-surface: #F7FFFD;
+      --games-top: #E3FAF5;
+      --games-border: #6DD5C5;
+      --games-base: #1E9485;
+      --games-pill-bg: #DCF8F2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: var(--font-display);
+      color: var(--ink-main);
+      touch-action: manipulation;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--meadow-tint) 100%);
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Decorative Storybook Background ===== */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sun-wrap {
+      position: absolute;
+      top: -28px;
+      right: 4%;
+      width: clamp(90px, 11vw, 145px);
+      height: clamp(90px, 11vw, 145px);
+      animation: sunSpin 45s linear infinite;
+      opacity: 0.92;
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.86;
+    }
+
+    .cloud-1 {
+      top: 6%;
+      left: 6%;
+      width: clamp(105px, 12.5vw, 175px);
+      animation: cloudDrift 28s ease-in-out infinite alternate;
+    }
+
+    .cloud-2 {
+      top: 14%;
+      right: 18%;
+      width: clamp(82px, 9.5vw, 136px);
+      animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+    }
+
+    .floating-letter {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      color: rgba(255, 160, 80, 0.14);
+      animation: floatLetter 7s ease-in-out infinite;
+    }
+
+    .fl-1 { top: 24%; left: 3%; animation-delay: 0s; color: rgba(255, 130, 67, 0.15); }
+    .fl-2 { top: 64%; left: 2.5%; animation-delay: 1.4s; color: rgba(39, 179, 161, 0.15); }
+    .fl-3 { top: 30%; right: 3%; animation-delay: 0.8s; color: rgba(39, 179, 161, 0.14); }
+    .fl-4 { top: 66%; right: 4%; animation-delay: 2.2s; color: rgba(255, 130, 67, 0.14); }
+
+    .meadow-hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(90px, 17vh, 165px);
+    }
+
+    /* ===== Main Single-Screen App Shell ===== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(12px, 2vh, 22px) clamp(16px, 2.5vw, 32px) clamp(12px, 1.8vh, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(12px, 1.8vh, 20px);
+    }
+
+    /* ===== Top Header Bar ===== */
+    .top-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 3px solid #FFD166;
+      box-shadow: 0 5px 0 #E0A82E, 0 8px 16px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      font-weight: 700;
+      color: #9A5B00;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .back-home-btn:active,
+    .back-home-btn.is-pressed {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #E0A82E;
+    }
+
+    .title-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .title-center h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #2B3452;
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .music-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      min-width: 146px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 3px solid #C4AEF7;
+      background: #F4EEFF;
+      box-shadow: 0 5px 0 #8B6CD9, 0 8px 16px rgba(102, 74, 179, 0.14);
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      font-weight: 700;
+      color: #4F3693;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+
+    .music-toggle.is-muted {
+      border-color: #CCD4E3;
+      box-shadow: 0 5px 0 #AAB4C8;
+      color: #6B748C;
+      background: #F4F6FA;
+    }
+
+    .music-toggle:active,
+    .music-toggle.is-pressed {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #8B6CD9;
+    }
+
+    .music-toggle.is-muted:active,
+    .music-toggle.is-muted.is-pressed {
+      box-shadow: 0 1px 0 #AAB4C8;
+    }
+
+    /* ===== Two Giant Tactile Main Menu Cards ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.6vw, 32px);
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .menu-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink-main);
+      border-radius: 34px;
+      padding: clamp(18px, 2.4vh, 28px) clamp(18px, 2.4vw, 30px);
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .menu-card--lessons {
+      background: linear-gradient(180deg, var(--lessons-top) 0%, var(--lessons-surface) 42%, #FFF5E8 100%);
+      border: 4px solid var(--lessons-border);
+      box-shadow: 0 12px 0 var(--lessons-base), 0 18px 34px rgba(224, 122, 47, 0.16);
+    }
+
+    .menu-card--lessons:active,
+    .menu-card--lessons.is-pressed {
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 var(--lessons-base), 0 8px 18px rgba(224, 122, 47, 0.16);
+    }
+
+    .menu-card--games {
+      background: linear-gradient(180deg, var(--games-top) 0%, var(--games-surface) 42%, #E7FBF7 100%);
+      border: 4px solid var(--games-border);
+      box-shadow: 0 12px 0 var(--games-base), 0 18px 34px rgba(30, 148, 133, 0.16);
+    }
+
+    .menu-card--games:active,
+    .menu-card--games.is-pressed {
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 var(--games-base), 0 8px 18px rgba(30, 148, 133, 0.16);
+    }
+
+    .card-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .lesson-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: clamp(0.92rem, 1.25vw, 1.08rem);
+      font-weight: 700;
+    }
+
+    .menu-card--lessons .lesson-pill {
+      background: var(--lessons-pill-bg);
+      color: #B94E0A;
+      border: 2px solid #FFC994;
+    }
+
+    .menu-card--games .lesson-pill {
+      background: var(--games-pill-bg);
+      color: #116D61;
+      border: 2px solid #96E6DA;
+    }
+
+    .soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: clamp(0.88rem, 1.15vw, 1rem);
+      font-weight: 700;
+      background: #FFF7D4;
+      color: #946308;
+      border: 2px solid #F6D258;
+    }
+
+    /* ===== Character Medallions ===== */
+    .portrait-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(6px, 1.2vh, 14px) 0;
+      min-height: clamp(128px, 23vh, 200px);
+    }
+
+    .medallion {
+      width: clamp(114px, 14.5vw, 174px);
+      height: clamp(114px, 14.5vw, 174px);
+      border-radius: 50%;
+      background: var(--cream-canvas);
+      overflow: hidden;
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 8px 18px rgba(45, 49, 66, 0.14);
+      flex-shrink: 0;
+    }
+
+    .medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .medallion--left {
+      z-index: 2;
+      transform: translateX(14px) rotate(-3deg);
+    }
+
+    .medallion--right {
+      z-index: 1;
+      transform: translateX(-14px) rotate(4deg);
+      width: clamp(104px, 13vw, 158px);
+      height: clamp(104px, 13vw, 158px);
+    }
+
+    .menu-card--lessons .medallion {
+      outline: 4px solid #FFC994;
+    }
+
+    .menu-card--games .medallion {
+      outline: 4px solid #96E6DA;
+    }
+
+    .img-pos-human {
+      object-position: center 12%;
+    }
+
+    .img-pos-dog {
+      object-position: center 35%;
+    }
+
+    .letter-tiles {
+      position: absolute;
+      bottom: -4px;
+      right: -28px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .letter-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2.5px solid #FFC994;
+      box-shadow: 0 3px 0 #E07A2F;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .letter-tile:nth-child(1) { color: #E26B2B; transform: rotate(-6deg); }
+    .letter-tile:nth-child(2) { color: #229285; transform: translateY(-6px) rotate(3deg); }
+    .letter-tile:nth-child(3) { color: #4A68C8; transform: rotate(6deg); }
+
+    .game-badge-cluster {
+      position: absolute;
+      bottom: -4px;
+      right: -36px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .mini-game-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2.5px solid #FFD166;
+      box-shadow: 0 3px 0 #E0A82E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .mini-game-badge:nth-child(2) {
+      transform: translateY(-6px) rotate(6deg);
+      border-color: #67E8F9;
+      box-shadow: 0 3px 0 #0891B2;
+    }
+
+    .mini-game-badge:nth-child(3) {
+      transform: rotate(-5deg);
+      border-color: #C4B5FD;
+      box-shadow: 0 3px 0 #7C3AED;
+    }
+
+    /* ===== Card Text & CTA ===== */
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .card-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-main);
+    }
+
+    .card-desc {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.3vw, 1.14rem);
+      font-weight: 500;
+      color: var(--ink-soft);
+      line-height: 1.48;
+      max-width: 36ch;
+    }
+
+    .card-cta {
+      margin-top: clamp(8px, 1.2vh, 14px);
+      width: 100%;
+      max-width: 315px;
+      min-height: 60px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: clamp(1.15rem, 1.65vw, 1.42rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      z-index: 2;
+    }
+
+    .menu-card--lessons .card-cta {
+      background: linear-gradient(180deg, #FF9457 0%, #F26D21 100%);
+      box-shadow: 0 5px 0 #BD4A09;
+    }
+
+    .menu-card--games .card-cta {
+      background: linear-gradient(180deg, #34C8B4 0%, #1CA392 100%);
+      box-shadow: 0 5px 0 #127063;
+    }
+
+    /* ===== Footer Bar ===== */
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #BDE0A8;
+      box-shadow: 0 5px 0 #82B964;
+      border-radius: 999px;
+      padding: 8px 22px;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.22vw, 1.05rem);
+      font-weight: 700;
+      color: #2E4B23;
+      text-align: center;
+    }
+
+    .music-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(167, 198, 214, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5E6B84;
+      text-align: center;
+    }
+
+    /* ===== Coming Soon Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(34, 43, 69, 0.48);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #FFFDF9;
+      border: 4px solid #FFB36B;
+      border-radius: 32px;
+      box-shadow: 0 12px 0 #E07A2F, 0 28px 60px rgba(24, 34, 62, 0.28);
+      padding: 28px 26px 26px;
+      text-align: center;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-avatar {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFF4E6;
+      border: 4px solid #FFC994;
+      box-shadow: 0 8px 18px rgba(224, 122, 47, 0.16);
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.62rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-family: var(--font-body);
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      appearance: none;
+      text-decoration: none;
+      min-height: 54px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .modal-btn:active {
+      transform: translateY(4px);
+    }
+
+    .modal-btn--primary {
+      background: linear-gradient(180deg, #34C8B4 0%, #1CA392 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #127063;
+    }
+
+    .modal-btn--close {
+      background: #FFF0DF;
+      color: #B94E0A;
+      border: 2.5px solid #FFC994;
+      box-shadow: 0 5px 0 #E07A2F;
+    }
+
+    /* ===== Tap Sparkle Burst ===== */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 1.25rem;
+      animation: sparkleFly 0.58s ease-out forwards;
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(26px); }
+    }
+
+    @keyframes floatLetter {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(28deg); }
+    }
+
+    @media (max-width: 860px) {
+      .top-bar {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "back music"
+          "title title";
+      }
+      .back-home-btn { grid-area: back; justify-self: start; }
+      .music-toggle { grid-area: music; justify-self: end; }
+      .title-center { grid-area: title; }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-height: 700px) and (min-width: 861px) {
+      .app-shell {
+        padding: 10px 22px 10px;
+        gap: 10px;
+      }
+      .portrait-stage {
+        min-height: 112px;
+        margin: 2px 0;
+      }
+      .medallion {
+        width: 104px;
+        height: 104px;
+      }
+      .medallion--right {
+        width: 94px;
+        height: 94px;
+      }
+      .card-cta {
+        min-height: 52px;
+        padding: 9px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-wrap,
+      .cloud,
+      .floating-letter,
+      .tap-sparkle {
+        animation: none !important;
+      }
+      .menu-card,
+      .back-home-btn,
+      .music-toggle,
+      .modal-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="sun-wrap" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="30" fill="#FFE066"/>
+      <g stroke="#FFD166" stroke-width="6" stroke-linecap="round">
+        <line x1="60" y1="8" x2="60" y2="20"/>
+        <line x1="60" y1="100" x2="60" y2="112"/>
+        <line x1="8" y1="60" x2="20" y2="60"/>
+        <line x1="100" y1="60" x2="112" y2="60"/>
+        <line x1="23" y1="23" x2="32" y2="32"/>
+        <line x1="88" y1="88" x2="97" y2="97"/>
+        <line x1="97" y1="23" x2="88" y2="32"/>
+        <line x1="32" y1="88" x2="23" y2="97"/>
+      </g>
+    </svg>
+
+    <svg class="cloud cloud-1" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+
+    <svg class="cloud cloud-2" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+
+    <span class="floating-letter fl-1">ก</span>
+    <span class="floating-letter fl-2">ข</span>
+    <span class="floating-letter fl-3">ค</span>
+    <span class="floating-letter fl-4">ง</span>
+
+    <svg class="meadow-hills" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none">
+      <path d="M0 95C280 20 560 140 860 75C1120 18 1300 45 1440 80V180H0V95Z" fill="#C9ECAA"/>
+      <path d="M0 125C360 65 700 155 1040 102C1230 72 1350 96 1440 112V180H0V125Z" fill="#B2E289"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <a href="../index.html" class="back-home-btn" aria-label="กลับหน้าหลัก" draggable="false">⬅ กลับหน้าหลัก</a>
+
+      <div class="title-center">
+        <h1>เรียนรู้ไวยากรณ์พื้นฐาน</h1>
+      </div>
+
+      <button type="button" class="music-toggle" id="musicToggle" aria-pressed="true">
+        <span id="musicIcon" aria-hidden="true">🎵</span>
+        <span id="musicLabel">เพลง: เปิด</span>
+      </button>
+    </header>
+
+    <main class="menu-grid" aria-label="เมนูไวยากรณ์พื้นฐาน">
+      <a id="menu-grammar-lessons" class="menu-card menu-card--lessons" href="#lesson-coming-soon" draggable="false">
+        <div class="card-top-row">
+          <span class="lesson-pill">📚 บทเรียนไวยากรณ์</span>
+          <span id="lessonSoonTag" class="soon-pill">✨ เร็วๆ นี้</span>
+        </div>
+
+        <div class="portrait-stage">
+          <div class="medallion medallion--left">
+            <img class="img-pos-human" src="../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ครูดาว.png" alt="ครูดาว" draggable="false">
+          </div>
+          <div class="medallion medallion--right">
+            <img class="img-pos-human" src="../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ต้นกล้า.png" alt="ต้นกล้า" draggable="false">
+          </div>
+          <div class="letter-tiles" aria-hidden="true">
+            <span class="letter-tile">ก</span>
+            <span class="letter-tile">ข</span>
+            <span class="letter-tile">ค</span>
+          </div>
+        </div>
+
+        <div class="card-text">
+          <h2 class="card-title">บทเรียนไวยากรณ์พื้นฐาน</h2>
+          <p class="card-desc">เรียนรู้เรื่องอักษรนำ คำ รร คำควบกล้ำ ตัวการันต์ และมาตราตัวสะกดกับครูดาว</p>
+        </div>
+
+        <div class="card-cta">เข้าสู่บทเรียน ▶</div>
+      </a>
+
+      <a id="menu-grammar-games" class="menu-card menu-card--games" href="Game/index.html" draggable="false">
+        <div class="card-top-row">
+          <span class="lesson-pill">🎪 7 เกมตลาดภาษาไทย</span>
+        </div>
+
+        <div class="portrait-stage">
+          <div class="medallion medallion--left">
+            <img class="img-pos-human" src="../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ใบพลู.png" alt="ใบพลู" draggable="false">
+          </div>
+          <div class="medallion medallion--right">
+            <img class="img-pos-dog" src="../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/เจ้าแต้ม.png" alt="เจ้าแต้ม" draggable="false">
+          </div>
+          <div class="game-badge-cluster" aria-hidden="true">
+            <span class="mini-game-badge">🎯</span>
+            <span class="mini-game-badge">🧺</span>
+            <span class="mini-game-badge">🏆</span>
+          </div>
+        </div>
+
+        <div class="card-text">
+          <h2 class="card-title">เกมสนุกไวยากรณ์พื้นฐาน</h2>
+          <p class="card-desc">เลือกเล่นเกมตลาดภาษาไทยทั้ง 7 เกม มีทั้งโหมดแตะจอ โหมด AR และแข่ง 2 ทีม!</p>
+        </div>
+
+        <div class="card-cta">ไปเล่นเกมเลย ▶</div>
+      </a>
+    </main>
+
+    <footer class="footer-stack">
+      <div class="info-pill">
+        🎪 สนุกกับตลาดภาษาไทย 7 เกม ทั้งโหมดแตะจอ AR จับมือ และแข่ง 2 ทีม!
+      </div>
+      <p class="music-credit">🎵 Music track: Happy Feet by Aetheric · Source: https://freetouse.com/music · Free To Use Music for Video</p>
+    </footer>
+  </div>
+
+  <div
+    id="lessonComingSoonModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card">
+      <div class="modal-avatar">
+        <img src="../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ครูดาว.png" alt="ครูดาว" draggable="false">
+      </div>
+      <h2 id="modalTitle" class="modal-title">บทเรียนไวยากรณ์กำลังมาเร็วๆ นี้!</h2>
+      <p class="modal-text">
+        ครูดาวและต้นกล้ากำลังจัดเตรียมหน้าบทเรียนไวยากรณ์ให้อยู่นะจ๊ะ
+        ระหว่างรอ กดไปสนุกกับ 7 เกมตลาดภาษาไทยได้เลย!
+      </p>
+      <div class="modal-actions">
+        <a id="modalGamesLink" class="modal-btn modal-btn--primary" href="Game/index.html" draggable="false">
+          ไปเล่นเกมเลย ▶
+        </a>
+        <button id="closeModalBtn" class="modal-btn modal-btn--close" type="button">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../bgm.js"></script>
+  <script>
+    // กำหนดลิงก์ปลายทางของบทเรียนไวยากรณ์ (ใส่ลิงก์ที่ lesson เมื่อสร้างไฟล์บทเรียนเสร็จแล้ว)
+    const GRAMMAR_LINKS = {
+      lesson: '',
+      games: 'Game/index.html'
+    };
+
+    (function initGrammarHub() {
+      const lessonCard = document.getElementById('menu-grammar-lessons');
+      const gamesCard = document.getElementById('menu-grammar-games');
+      const lessonSoonTag = document.getElementById('lessonSoonTag');
+      const modalGamesLink = document.getElementById('modalGamesLink');
+      const modal = document.getElementById('lessonComingSoonModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function configureLinks() {
+        gamesCard.href = GRAMMAR_LINKS.games;
+        modalGamesLink.href = GRAMMAR_LINKS.games;
+
+        const hasLessonLink = Boolean(GRAMMAR_LINKS.lesson && GRAMMAR_LINKS.lesson.trim());
+        if (hasLessonLink) {
+          lessonCard.href = GRAMMAR_LINKS.lesson.trim();
+          lessonSoonTag.hidden = true;
+        } else {
+          lessonCard.href = '#lesson-coming-soon';
+          lessonSoonTag.hidden = false;
+        }
+      }
+
+      function spawnSparkles(x, y) {
+        if (!x && !y) return;
+        const symbols = ['✨', '⭐', '🌟', '💛', '🎈'];
+        const offsets = [
+          [-26, -28],
+          [28, -24],
+          [-32, 16],
+          [30, 18],
+          [0, -36]
+        ];
+
+        offsets.forEach(([dx, dy], idx) => {
+          const star = document.createElement('span');
+          star.className = 'tap-sparkle';
+          star.textContent = symbols[idx % symbols.length];
+          star.style.left = x + 'px';
+          star.style.top = y + 'px';
+          star.style.setProperty('--tx', dx + 'px');
+          star.style.setProperty('--ty', dy + 'px');
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 600);
+        });
+      }
+
+      function openModal() {
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+      }
+
+      const pressables = document.querySelectorAll('.menu-card, .back-home-btn, .music-toggle');
+      pressables.forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          el.classList.add('is-pressed');
+          spawnSparkles(e.clientX, e.clientY);
+        });
+
+        const clearPress = () => el.classList.remove('is-pressed');
+        el.addEventListener('pointerup', clearPress);
+        el.addEventListener('pointercancel', clearPress);
+        el.addEventListener('pointerleave', clearPress);
+      });
+
+      lessonCard.addEventListener('click', (e) => {
+        const hasLessonLink = Boolean(GRAMMAR_LINKS.lesson && GRAMMAR_LINKS.lesson.trim());
+        if (!hasLessonLink) {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      configureLinks();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+
+Music track: OSAKA by tubebackr & Tetuano
+Source: https://freetouse.com/music
+Music for Videos (Free Download)
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏎️ 3D วิ่งทะลุประตูคำศัพท์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Mali', 'Prompt', 'Leelawadee UI', 'Sarabun', sans-serif;
+            --font-body: 'Prompt', 'Mali', 'Leelawadee UI', 'Sarabun', sans-serif;
+            --ink-main: #2B3452;
+            --ink-soft: #5A6075;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: var(--font-display);
+            color: var(--ink-main);
+            background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 55%, #86EFAC 100%);
+            touch-action: manipulation;
+            user-select: none;
+        }
+        button, a, select { font-family: inherit; color: inherit; text-decoration: none; }
+
+        #stageWrap {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+        #stageWrap canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== Top Bar ===== */
+        .top-hud {
+            position: fixed;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            z-index: 35;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .top-hud > * { pointer-events: auto; }
+
+        .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pill-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 42px; padding: 6px 14px; border-radius: 999px;
+            font-size: 0.92rem; font-weight: 700; cursor: pointer;
+            border: 2.5px solid #CBD5E1; background: rgba(255,255,255,0.95);
+            box-shadow: 0 4px 0 #94A3B8;
+        }
+        .pill-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #94A3B8; }
+        .pill-btn--back { border-color: #FFB36B; box-shadow: 0 4px 0 #E07A2F; color: #9A420A; background: #FFF7ED; }
+        .pill-btn--sound { border-color: #6DD5C5; box-shadow: 0 4px 0 #1E9485; color: #136B60; background: #F0FDFA; }
+        .pill-btn--music { border-color: #C4B5FD; box-shadow: 0 4px 0 #7C3AED; color: #5B21B6; background: #F5F3FF; }
+        .pill-btn.is-muted { border-color: #CBD5E1; box-shadow: 0 4px 0 #94A3B8; color: #64748B; background: #F8FAFC; }
+
+        .stat-chip {
+            padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+            background: rgba(255,255,255,0.95); border: 2.5px solid #E2E8F0; box-shadow: 0 4px 0 #94A3B8;
+        }
+        .stat-chip--fever.is-fever {
+            background: linear-gradient(90deg, #FF6B9D, #F59E0B);
+            color: #FFFFFF; border-color: #FFFFFF;
+        }
+
+        /* ===== Clue Card Overlay ===== */
+        .clue-dock {
+            position: fixed;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            width: min(94vw, 720px);
+            display: none;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 253, 248, 0.95);
+            backdrop-filter: blur(8px);
+            border: 3.5px solid #FFD166;
+            box-shadow: 0 7px 0 #E0A82E, 0 12px 24px rgba(0,0,0,0.18);
+            border-radius: 24px;
+            padding: 10px 14px;
+        }
+        .clue-dock.is-visible { display: flex; }
+        .clue-dock.is-picture-mode {
+            width: auto;
+            max-width: min(92vw, 420px);
+            padding: 8px;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .clue-dock.is-picture-mode .clue-body { display: none; }
+        .clue-dock.is-picture-mode .clue-thumb-wrap { width: clamp(250px, 36vw, 380px); }
+        .clue-pan-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: 0 0;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .clue-book-chip {
+            display: none;
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            background: rgba(255, 253, 248, 0.92);
+            color: #136B60;
+            border: 2px solid #96E6DA;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .clue-dock.is-picture-mode .clue-book-chip { display: inline-block; }
+
+        .clue-thumb-wrap {
+            position: relative;
+            width: clamp(150px, 28vw, 240px);
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2.5px solid #E2E8F0;
+            flex-shrink: 0;
+            background: #F1F5F9;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .clue-thumb-wrap:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        }
+        .clue-zoom-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .clue-thumb-wrap img { width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; }
+        .clue-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid #FACC15;
+            background: rgba(250, 204, 21, 0.22);
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 14px #FACC15;
+            min-width: 24px; min-height: 24px;
+            animation: pulseRing 1.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .clue-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .clue-tag {
+            font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; color: #1E9485;
+        }
+        .clue-text {
+            font-family: var(--font-body); font-size: clamp(0.88rem, 1.5vw, 1.02rem); line-height: 1.45;
+            max-height: 96px; overflow-y: auto;
+        }
+        .blank-slot {
+            display: inline-block; padding: 0 8px; border-radius: 8px;
+            background: #FEF3C7; border: 2px dashed #D97706; color: #B45309; font-weight: 700;
+        }
+        .clue-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .zoom-hint-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 12px; border-radius: 999px;
+            background: #EFF6FF; border: 2px solid #93C5FD; color: #1D4ED8;
+            font-family: var(--font-body); font-size: 0.8rem; font-weight: 700;
+            cursor: pointer;
+        }
+        .zoom-hint-btn:hover { background: #DBEAFE; }
+
+        /* ===== Bottom 3D Controls ===== */
+        .controls-bar {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: min(94vw, 560px);
+        }
+        .controls-bar.is-visible { display: flex; }
+
+        .ctrl-btn {
+            flex: 1;
+            min-height: 62px;
+            border-radius: 22px;
+            border: 3px solid #FFFFFF;
+            font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.08s ease;
+        }
+        .ctrl-btn--lane {
+            background: linear-gradient(180deg, #38BDF8, #0284C7);
+            box-shadow: 0 7px 0 #0369A1, 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .ctrl-btn--lane:active { transform: translateY(4px); box-shadow: 0 3px 0 #0369A1; }
+        .ctrl-btn--boost {
+            flex: 1.2;
+            background: linear-gradient(180deg, #FF9457, #EA580C);
+            box-shadow: 0 7px 0 #9A3412, 0 10px 20px rgba(0,0,0,0.22);
+        }
+        .ctrl-btn--boost:active { transform: translateY(4px); box-shadow: 0 3px 0 #9A3412; }
+
+        /* ===== Feedback Toast ===== */
+        .gate-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            z-index: 25;
+            padding: 14px 28px;
+            border-radius: 26px;
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            text-align: center;
+        }
+        .gate-toast.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .gate-toast--ok { background: linear-gradient(135deg, #22C55E, #16A34A); }
+        .gate-toast--err { background: linear-gradient(135deg, #FB7185, #E11D48); }
+
+        /* ===== Modal Overlays (Lobby & Results) ===== */
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 14px 20px;
+            overflow-y: auto;
+        }
+        .overlay-backdrop.is-open { display: flex; }
+
+        .modal-panel {
+            width: min(96vw, 760px);
+            max-height: 86dvh;
+            overflow-y: auto;
+            background: #FFFDF8;
+            border: 4px solid #22D3EE;
+            box-shadow: 0 12px 0 #0891B2, 0 24px 48px rgba(0,0,0,0.28);
+            border-radius: 30px;
+            padding: clamp(16px, 2.5vw, 26px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .modal-panel h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); color: #0E7490; text-align: center; }
+        .sub-title { font-family: var(--font-body); font-size: 0.95rem; color: var(--ink-soft); text-align: center; }
+
+        .opt-label { font-weight: 700; font-size: 1rem; margin-bottom: 6px; color: var(--ink-main); }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip-btn {
+            min-height: 44px; padding: 7px 14px; border-radius: 999px;
+            background: #FFFFFF; border: 2.5px solid #CBD5E1; box-shadow: 0 4px 0 #94A3B8;
+            font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; cursor: pointer;
+        }
+        .chip-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #94A3B8; }
+        .chip-btn.is-selected { background: #ECFEFF; border-color: #22D3EE; box-shadow: 0 4px 0 #0891B2; color: #0E7490; font-weight: 700; }
+
+        .scope-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+        .books-grid-mini {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+            max-height: 220px; overflow-y: auto; padding: 4px;
+        }
+        .book-tile-mini {
+            display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 14px;
+            background: #FFFFFF; border: 2px solid #E2E8F0; box-shadow: 0 3px 0 #CBD5E1;
+            text-align: left; cursor: pointer; font-family: var(--font-body); font-size: 0.82rem;
+        }
+        .book-tile-mini.is-selected { background: #ECFEFF; border-color: #22D3EE; box-shadow: 0 3px 0 #0891B2; }
+        .book-tile-mini-top { display: flex; justify-content: space-between; font-weight: 700; color: #0E7490; }
+        .hof-save-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+            padding: 8px 12px; border-radius: 16px; background: #FFFBEB; border: 2px solid #FDE68A;
+        }
+        .hof-name-input {
+            padding: 7px 12px; border-radius: 999px; border: 2px solid #CBD5E1;
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; min-width: 165px;
+        }
+
+        .cta-btn {
+            min-height: 58px; padding: 12px 30px; border-radius: 999px;
+            border: 3px solid #FFFFFF; background: linear-gradient(180deg, #FF9457, #EA580C);
+            box-shadow: 0 7px 0 #9A3412; color: #FFFFFF; font-size: 1.2rem; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .cta-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #9A3412; }
+        .cta-btn--teal { background: linear-gradient(180deg, #34C8B4, #1CA392); box-shadow: 0 7px 0 #127063; }
+        .cta-btn--purple { background: linear-gradient(180deg, #9F7AEA, #7C3AED); box-shadow: 0 7px 0 #5B21B6; }
+
+        /* ===== 3-Step Setup Wizard ===== */
+        .wizard-stepper {
+            display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+        }
+        .step-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 5px 12px; border-radius: 999px;
+            background: #F1F5F9; border: 2px solid #CBD5E1; color: #64748B;
+            font-family: var(--font-body); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+        }
+        .step-pill.is-active { background: #ECFEFF; border-color: #22D3EE; color: #0E7490; box-shadow: 0 3px 0 #0891B2; }
+        .step-pill.is-done { background: #DCFCE7; border-color: #4ADE80; color: #166534; }
+        .wizard-pane { display: none; flex-direction: column; gap: 12px; }
+        .wizard-pane.is-active { display: flex; }
+        .wizard-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        .tips-box {
+            padding: 10px 14px; border-radius: 18px;
+            background: #EFF6FF; border: 2px solid #BFDBFE;
+            font-family: var(--font-body); font-size: 0.88rem; line-height: 1.55; color: #1E3A8A;
+        }
+        .summary-pill {
+            padding: 10px 14px; border-radius: 18px;
+            background: #FFFBEB; border: 2px solid #FDE68A;
+            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: #92400E; text-align: center;
+        }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+        .review-card {
+            background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 14px; padding: 8px 10px;
+            cursor: pointer; text-align: left; font-size: 0.96rem; font-weight: 700;
+        }
+        .review-card.is-ok { background: #F0FDF4; border-color: #86EFAC; }
+        .review-card.is-miss { background: #FFF1F2; border-color: #FDA4AF; }
+        .review-meta { font-family: var(--font-body); font-size: 0.74rem; color: var(--ink-soft); font-weight: 500; }
+
+        /* ===== Zoom Lightbox Modal (Auto-Pause) ===== */
+        .zoom-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(7px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .zoom-backdrop.is-open { display: flex; }
+        .zoom-card {
+            width: min(94vw, 940px);
+            max-height: 92dvh;
+            overflow-y: auto;
+            background: #FFFDF8;
+            border: 4px solid #FFD166;
+            box-shadow: 0 12px 0 #E0A82E, 0 24px 50px rgba(0, 0, 0, 0.45);
+            border-radius: 28px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .zoom-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: #FEF3C7;
+            border: 2px solid #F59E0B;
+            color: #92400E;
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+        .zoom-img-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid #E2E8F0;
+            background: #F1F5F9;
+        }
+        .zoom-img-wrap img {
+            width: 100%;
+            max-height: 62dvh;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .zoom-story-box {
+            width: 100%;
+            background: #FFFDF5;
+            border: 2.5px solid #FDE68A;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--ink-main);
+        }
+
+        @keyframes pulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    </style>
+</head>
+<body>
+    <div id="stageWrap"></div>
+
+    <!-- Top HUD -->
+    <div class="top-hud">
+        <div class="hud-group">
+            <a class="pill-btn pill-btn--back" id="backHubLink" href="index.html">🎡 สวนสนุกคำศัพท์</a>
+            <button type="button" class="pill-btn pill-btn--music" id="musicToggle" aria-pressed="true">🎵 เพลง: เปิด</button>
+            <button type="button" class="pill-btn pill-btn--sound is-muted" id="sfxToggle" aria-pressed="false" title="เสียงเอฟเฟกต์และเสียงอ่าน (สำหรับอุปกรณ์ที่มีลำโพง/หูฟัง)">🔇 เอฟเฟกต์: ปิด</button>
+            <button type="button" class="pill-btn" id="creditBtn">📜 เครดิตเพลง</button>
+        </div>
+        <div class="hud-group" id="gameplayStats" style="display: none;">
+            <span class="stat-chip" id="hudGate">🚪 1/12</span>
+            <span class="stat-chip" id="hudHearts">❤️❤️❤️</span>
+            <span class="stat-chip" id="hudScore">⭐ 0</span>
+            <span class="stat-chip stat-chip--fever" id="hudStreak">🔥 x0</span>
+        </div>
+    </div>
+
+    <!-- Floating Clue Card -->
+    <div class="clue-dock" id="clueDock">
+        <div class="clue-thumb-wrap" id="clueThumbWrap" role="button" tabindex="0" aria-label="แตะเพื่อสลับมุมมองซูมใกล้หรือภาพเต็ม">
+            <div class="clue-pan-layer" id="cluePanLayer">
+                <img id="clueImg" src="" alt="ภาพคำใบ้">
+                <div class="clue-ring" id="clueRing"></div>
+            </div>
+            <span class="clue-book-chip" id="clueBookChip"></span>
+            <span class="clue-zoom-badge" id="clueZoomBadge">🔍 ซูมใกล้ · แตะดูภาพเต็ม</span>
+        </div>
+        <div class="clue-body">
+            <div class="clue-tag" id="clueTag">เล่มที่ 1 · ฉากที่ 1</div>
+            <div class="clue-text" id="clueText">ดูวงกลมสีทองในภาพ (แตะภาพเพื่อขยายใหญ่ได้) แล้ววิ่งชนประตูคำศัพท์ที่ตรงกัน!</div>
+            <div class="clue-actions">
+                <button type="button" class="zoom-hint-btn" id="zoomHintBtn">🔍 แตะที่ภาพเพื่อขยายใหญ่ (หยุดเกมชั่วคราว)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Lane Controls -->
+    <div class="controls-bar" id="controlsBar">
+        <button type="button" class="ctrl-btn ctrl-btn--lane" id="btnLeft">⬅️ ซ้าย</button>
+        <button type="button" class="ctrl-btn ctrl-btn--boost" id="btnBoost">⚡ พุ่งชนเลย!</button>
+        <button type="button" class="ctrl-btn ctrl-btn--lane" id="btnRight">ขวา ➡️</button>
+    </div>
+
+    <div class="gate-toast" id="gateToast"></div>
+
+    <!-- Lobby Overlay (3-Step Wizard) -->
+    <div class="overlay-backdrop is-open" id="lobbyModal">
+        <div class="modal-panel">
+            <h2>🏎️ 3D วิ่งทะลุประตูคำศัพท์</h2>
+            <div class="wizard-stepper" id="d3Stepper">
+                <button type="button" class="step-pill is-active" data-step="1">① ตัวละคร & ความเร็ว</button>
+                <button type="button" class="step-pill" data-step="2">② รูปแบบ & ประตู</button>
+                <button type="button" class="step-pill" data-step="3">③ เลือกเล่มคำศัพท์</button>
+            </div>
+
+            <!-- Step 1: Runner + Speed + Tips -->
+            <div class="wizard-pane is-active" id="d3Step1">
+                <div>
+                    <div class="opt-label">1️⃣ เลือกตัวละครนักวิ่ง 3D</div>
+                    <div class="chip-row" id="runnerGroup">
+                        <button type="button" class="chip-btn is-selected" data-runner="dog">🐶 เจ้าแต้ม</button>
+                        <button type="button" class="chip-btn" data-runner="baiploo">👧 ใบพลู</button>
+                        <button type="button" class="chip-btn" data-runner="tonkla">👦 ต้นกล้า</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="opt-label">2️⃣ ความเร็วในการวิ่ง</div>
+                    <div class="chip-row" id="speedGroup">
+                        <button type="button" class="chip-btn is-selected" data-speed="slow">🐢 ช้าสบายๆ</button>
+                        <button type="button" class="chip-btn" data-speed="normal">🐇 ปกติสนุกๆ</button>
+                        <button type="button" class="chip-btn" data-speed="fast">🚀 เร็วสุดมันส์!</button>
+                    </div>
+                </div>
+                <div class="tips-box">
+                    💡 <strong>วิธีเล่น:</strong> กด ⬅️ ➡️ (หรือ A/D / ปัดจอ) เพื่อย้ายเลน · กด ⚡ พุ่งชนเลย! (หรือ Spacebar)<br>
+                    🔍 <strong>ภาพเล็กไป? แตะที่รูปภาพด้านบนเพื่อขยายดูภาพใหญ่ — เกมจะหยุดพักให้อัตโนมัติ!</strong>
+                </div>
+                <div class="wizard-nav">
+                    <a class="pill-btn pill-btn--back" id="d3BackHubBtn" href="index.html">🎡 เปลี่ยนเกม</a>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="cta-btn" id="d3QuickStartBtn" style="min-height:48px; padding:8px 20px; font-size:1.05rem;">⚡ ออกวิ่งด่วนเลย!</button>
+                        <button type="button" class="cta-btn cta-btn--teal" id="d3Step1Next">ถัดไป ➡️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Prompt Type + Gate Count -->
+            <div class="wizard-pane" id="d3Step2">
+                <div>
+                    <div class="opt-label">3️⃣ รูปแบบคำใบ้</div>
+                    <div class="chip-row" id="promptGroup">
+                        <button type="button" class="chip-btn is-selected" data-prompt="listen">🖼️ ดูภาพทายคำศัพท์</button>
+                        <button type="button" class="chip-btn" data-prompt="story">📖 เติมคำในนิทาน</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="opt-label">4️⃣ จำนวนประตูคำศัพท์</div>
+                    <div class="chip-row" id="lenGroup">
+                        <button type="button" class="chip-btn" data-len="8">8 ประตู</button>
+                        <button type="button" class="chip-btn is-selected" data-len="12">12 ประตู</button>
+                        <button type="button" class="chip-btn" data-len="15">15 ประตู</button>
+                    </div>
+                </div>
+                <div class="wizard-nav">
+                    <button type="button" class="pill-btn" id="d3Step2Back">⬅️ ย้อนกลับ</button>
+                    <button type="button" class="cta-btn cta-btn--teal" id="d3Step2Next">ถัดไป ➡️</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Book Scope + Summary + Start -->
+            <div class="wizard-pane" id="d3Step3">
+                <div>
+                    <div class="opt-label">5️⃣ เลือกเล่มคำศัพท์ (แต่ละโซนเปลี่ยนบรรยากาศฉาก 3D!)</div>
+                    <div class="scope-presets" id="d3ScopePresets">
+                        <button type="button" class="chip-btn is-selected" data-scope="all">🌟 รวมทุกเล่ม (1–24)</button>
+                        <button type="button" class="chip-btn" data-scope="1-6">🌳 เล่ม 1–6</button>
+                        <button type="button" class="chip-btn" data-scope="7-12">🏖️ เล่ม 7–12</button>
+                        <button type="button" class="chip-btn" data-scope="13-18">🌾 เล่ม 13–18</button>
+                        <button type="button" class="chip-btn" data-scope="19-24">🎪 เล่ม 19–24</button>
+                    </div>
+                    <div class="books-grid-mini" id="d3BooksGrid"></div>
+                </div>
+                <div class="summary-pill" id="d3Summary"></div>
+                <div class="wizard-nav">
+                    <button type="button" class="pill-btn" id="d3Step3Back">⬅️ ย้อนกลับ</button>
+                    <button type="button" class="cta-btn" id="start3dBtn">🚀 ออกวิ่ง 3D เลย!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Overlay -->
+    <div class="overlay-backdrop" id="resultModal">
+        <div class="modal-panel">
+            <div style="text-align:center; font-size:2.8rem;" id="resStars">⭐⭐⭐</div>
+            <h2 id="resTitle">เส้นชัยแล้ว! เก่งมาก!</h2>
+            <p class="sub-title" id="resSub"></p>
+            <div class="hof-save-row" id="hofSaveRow">
+                <input type="text" class="hof-name-input" id="hofNameInput" maxlength="20" placeholder="ใส่ชื่อเล่นของหนู...">
+                <button type="button" class="pill-btn" id="hofSaveBtn" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E;">🏆 บันทึกลงบอร์ดสถิติ</button>
+                <button type="button" class="pill-btn" id="hofViewBtn">📋 ดูบอร์ดสถิติ</button>
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="cta-btn cta-btn--purple" id="resRetryMissedBtn" style="display:none;">🔁 แก้มือข้อที่ผิด</button>
+                <button type="button" class="cta-btn" id="resReplayBtn">▶ วิ่งอีกรอบ</button>
+                <button type="button" class="cta-btn cta-btn--teal" id="resSetupBtn">⚙️ ตั้งค่าใหม่</button>
+                <a class="cta-btn cta-btn--teal" id="resHubBtn" href="index.html">🎡 กลับสวนสนุกคำศัพท์</a>
+            </div>
+            <div class="opt-label" style="margin-top:4px;">📝 คำศัพท์ในรอบนี้ (แตะเพื่อดูภาพเฉลย)</div>
+            <div class="review-grid" id="resReviewGrid"></div>
+        </div>
+    </div>
+
+    <!-- Zoom Lightbox Modal (Auto-Pause) -->
+    <div class="zoom-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-label="ภาพขยายใหญ่">
+        <div class="zoom-card">
+            <div class="zoom-status-pill">⏸️ เกมหยุดพักชั่วคราว — ดูรายละเอียดในภาพให้ชัดๆ</div>
+            <div class="zoom-img-wrap">
+                <img id="zoomImg" src="" alt="ภาพคำใบ้ขนาดใหญ่">
+                <div class="clue-ring" id="zoomRing"></div>
+            </div>
+            <div class="zoom-story-box" id="zoomStory" style="display:none;"></div>
+            <button type="button" class="cta-btn cta-btn--teal" id="zoomResumeBtn">▶ กลับไปวิ่งต่อ!</button>
+        </div>
+    </div>
+
+    <script src="vocab-data.js"></script>
+    <script src="game-core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script>
+        (function initGame3D() {
+            const { Data, Audio, FX, Utils } = window.VocabArcade;
+
+            const LANES = [-3.2, 0, 3.2];
+            const SPEEDS = { slow: 8.5, normal: 12.2, fast: 16.5 };
+
+            const cfg = {
+                runner: 'dog',
+                speedKey: 'slow',
+                promptType: 'listen',
+                roundLen: 12,
+                scope: Data.parseScopeFromUrl()
+            };
+
+            const run = {
+                active: false,
+                paused: false,
+                lane: 1,
+                targetX: 0,
+                runnerX: 0,
+                boost: false,
+                flipTimer: 0,
+                wobbleTimer: 0,
+                questions: [],
+                qIdx: 0,
+                score: 0,
+                coins: 0,
+                hearts: 3,
+                streak: 0,
+                maxStreak: 0,
+                correctCount: 0,
+                results: [],
+                missed: [],
+                isReview: false,
+                gateZ: -55,
+                gateResolved: false,
+                gateWords: [],
+                gateCorrectLane: 1,
+                coinEntities: [],
+                spokenOnce: false
+            };
+
+            // ===== DOM Refs =====
+            const stageWrap = document.getElementById('stageWrap');
+            const backHubLink = document.getElementById('backHubLink');
+            const musicToggle = document.getElementById('musicToggle');
+            const sfxToggle = document.getElementById('sfxToggle');
+            const creditBtn = document.getElementById('creditBtn');
+            const d3BackHubBtn = document.getElementById('d3BackHubBtn');
+            const d3QuickStartBtn = document.getElementById('d3QuickStartBtn');
+            const resHubBtn = document.getElementById('resHubBtn');
+            const resSetupBtn = document.getElementById('resSetupBtn');
+            const d3Summary = document.getElementById('d3Summary');
+            const d3ScopePresets = document.getElementById('d3ScopePresets');
+            const d3BooksGrid = document.getElementById('d3BooksGrid');
+            const hofNameInput = document.getElementById('hofNameInput');
+            const hofSaveBtn = document.getElementById('hofSaveBtn');
+            const hofViewBtn = document.getElementById('hofViewBtn');
+            const gameplayStats = document.getElementById('gameplayStats');
+            const hudGate = document.getElementById('hudGate');
+            const hudHearts = document.getElementById('hudHearts');
+            const hudScore = document.getElementById('hudScore');
+            const hudStreak = document.getElementById('hudStreak');
+            const clueDock = document.getElementById('clueDock');
+            const clueThumbWrap = document.getElementById('clueThumbWrap');
+            const cluePanLayer = document.getElementById('cluePanLayer');
+            const clueImg = document.getElementById('clueImg');
+            const clueRing = document.getElementById('clueRing');
+            const clueBookChip = document.getElementById('clueBookChip');
+            const clueZoomBadge = document.getElementById('clueZoomBadge');
+            const clueTag = document.getElementById('clueTag');
+            const clueText = document.getElementById('clueText');
+            let clueCloseUp = true;
+            const zoomHintBtn = document.getElementById('zoomHintBtn');
+            const zoomModal = document.getElementById('zoomModal');
+            const zoomImg = document.getElementById('zoomImg');
+            const zoomRing = document.getElementById('zoomRing');
+            const zoomStory = document.getElementById('zoomStory');
+            const zoomResumeBtn = document.getElementById('zoomResumeBtn');
+            const controlsBar = document.getElementById('controlsBar');
+            const gateToast = document.getElementById('gateToast');
+
+            const lobbyModal = document.getElementById('lobbyModal');
+            const resultModal = document.getElementById('resultModal');
+            const start3dBtn = document.getElementById('start3dBtn');
+            const resStars = document.getElementById('resStars');
+            const resTitle = document.getElementById('resTitle');
+            const resSub = document.getElementById('resSub');
+            const resRetryMissedBtn = document.getElementById('resRetryMissedBtn');
+            const resReplayBtn = document.getElementById('resReplayBtn');
+            const resReviewGrid = document.getElementById('resReviewGrid');
+
+            function renderScopeCards() {
+                const sv = Data.getSaved();
+                if (d3ScopePresets) {
+                    d3ScopePresets.querySelectorAll('.chip-btn').forEach(btn => {
+                        const sc = btn.dataset.scope;
+                        const match = (sc === 'all' && cfg.scope.type === 'all') ||
+                            (cfg.scope.type === 'range' && sc === cfg.scope.range.join('-'));
+                        btn.classList.toggle('is-selected', match);
+                    });
+                }
+                if (d3BooksGrid) {
+                    d3BooksGrid.innerHTML = '';
+                    Data.BOOKS.forEach(b => {
+                        const stars = Number(sv.bookStars[String(b.id)] || 0);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const isSel = cfg.scope.type === 'book' && Number(cfg.scope.bookId) === b.id;
+                        btn.className = 'book-tile-mini' + (isSel ? ' is-selected' : '');
+                        btn.innerHTML = `
+                            <div class="book-tile-mini-top"><span>เล่มที่ ${b.id}</span><span>${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span></div>
+                            <div>${Utils.escapeHtml(b.shortTitle)}</div>
+                        `;
+                        btn.addEventListener('click', () => {
+                            Audio.pop();
+                            cfg.scope = { type: 'book', bookId: b.id };
+                            renderScopeCards();
+                            syncHubLinks();
+                        });
+                        d3BooksGrid.appendChild(btn);
+                    });
+                }
+                syncHubLinks();
+            }
+
+            if (d3ScopePresets) {
+                d3ScopePresets.querySelectorAll('.chip-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        Audio.pop();
+                        const sc = btn.dataset.scope;
+                        if (sc === 'all') cfg.scope = { type: 'all' };
+                        else cfg.scope = { type: 'range', range: sc.split('-').map(Number) };
+                        renderScopeCards();
+                    });
+                });
+            }
+
+            FX.bindAudioButtons(musicToggle, sfxToggle);
+
+            creditBtn.addEventListener('click', () => {
+                Audio.pop();
+                FX.showMusicCreditModal();
+            });
+
+            function syncHubLinks() {
+                const q = Data.buildScopeQuery(cfg.scope);
+                backHubLink.href = 'index.html' + q;
+                if (d3BackHubBtn) d3BackHubBtn.href = 'index.html' + q;
+                resHubBtn.href = 'index.html' + q;
+                update3dSummary();
+            }
+
+            const RUNNER_LBL = { dog: '🐶 เจ้าแต้ม', baiploo: '👧 ใบพลู', tonkla: '👦 ต้นกล้า' };
+            const SPEED_LBL = { slow: '🐢 ช้าสบายๆ', normal: '🐇 ปกติ', fast: '🚀 เร็วสุดมันส์' };
+            const PROMPT_LBL = { listen: '🖼️ ดูภาพทายคำ', story: '📖 เติมคำนิทาน' };
+
+            function update3dSummary() {
+                if (!d3Summary) return;
+                d3Summary.textContent = `สรุป: ${RUNNER_LBL[cfg.runner] || ''} · ${SPEED_LBL[cfg.speedKey] || ''} · ${PROMPT_LBL[cfg.promptType] || ''} · ${cfg.roundLen} ประตู · ${Data.describeScope(cfg.scope)}`;
+            }
+
+            function goTo3dStep(stepNum) {
+                [1, 2, 3].forEach(n => {
+                    const pane = document.getElementById('d3Step' + n);
+                    if (pane) pane.classList.toggle('is-active', n === stepNum);
+                });
+                document.querySelectorAll('#d3Stepper .step-pill').forEach(p => {
+                    const n = Number(p.dataset.step);
+                    p.classList.toggle('is-active', n === stepNum);
+                    p.classList.toggle('is-done', n < stepNum);
+                });
+                update3dSummary();
+            }
+
+            document.getElementById('d3Step1Next').addEventListener('click', () => { Audio.pop(); goTo3dStep(2); });
+            document.getElementById('d3Step2Back').addEventListener('click', () => { Audio.pop(); goTo3dStep(1); });
+            document.getElementById('d3Step2Next').addEventListener('click', () => { Audio.pop(); goTo3dStep(3); });
+            document.getElementById('d3Step3Back').addEventListener('click', () => { Audio.pop(); goTo3dStep(2); });
+            document.querySelectorAll('#d3Stepper .step-pill').forEach(p => {
+                p.addEventListener('click', () => { Audio.pop(); goTo3dStep(Number(p.dataset.step) || 1); });
+            });
+            if (d3QuickStartBtn) {
+                d3QuickStartBtn.addEventListener('click', () => {
+                    Audio.unlock();
+                    startRun(null);
+                });
+            }
+            resSetupBtn.addEventListener('click', () => {
+                Audio.pop();
+                resultModal.classList.remove('is-open');
+                lobbyModal.classList.add('is-open');
+                goTo3dStep(1);
+            });
+
+            function bindChipGroup(id, attr, onSelect) {
+                document.querySelectorAll(`#${id} .chip-btn`).forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        Audio.pop();
+                        document.querySelectorAll(`#${id} .chip-btn`).forEach(b => b.classList.remove('is-selected'));
+                        btn.classList.add('is-selected');
+                        onSelect(btn.getAttribute(attr));
+                    });
+                });
+            }
+
+            bindChipGroup('runnerGroup', 'data-runner', v => { cfg.runner = v; worldEngine.setRunnerLook(v); update3dSummary(); });
+            bindChipGroup('speedGroup', 'data-speed', v => { cfg.speedKey = v; update3dSummary(); });
+            bindChipGroup('promptGroup', 'data-prompt', v => { cfg.promptType = v; update3dSummary(); });
+            bindChipGroup('lenGroup', 'data-len', v => { cfg.roundLen = Number(v) || 12; update3dSummary(); });
+
+            const THEMES = [
+                { sky: 0x87CEEB, skyCss: ['#38BDF8', '#BAE6FD'], grass: 0x6EE787, grassCss: '#4ADE80', road: 0xFDE68A, roadCss: '#FDE68A', roadFever: 0xFDE047, roadFeverCss: '#FDE047', leaf1: 0x22C55E, leaf2: 0x16A34A },
+                { sky: 0x7DD3FC, skyCss: ['#0284C7', '#BAE6FD'], grass: 0xFEF08A, grassCss: '#FDE047', road: 0xFED7AA, roadCss: '#FED7AA', roadFever: 0xFACC15, roadFeverCss: '#FACC15', leaf1: 0x10B981, leaf2: 0x059669 },
+                { sky: 0xBFDBFE, skyCss: ['#60A5FA', '#EFF6FF'], grass: 0xBEF264, grassCss: '#A3E635', road: 0xFDE68A, roadCss: '#FDE68A', roadFever: 0xFACC15, roadFeverCss: '#FACC15', leaf1: 0x65A30D, leaf2: 0x4D7C0F },
+                { sky: 0xFBCFE8, skyCss: ['#F472B6', '#FDE68A'], grass: 0x86EFAC, grassCss: '#4ADE80', road: 0xDDD6FE, roadCss: '#DDD6FE', roadFever: 0xFDE047, roadFeverCss: '#FDE047', leaf1: 0xEC4899, leaf2: 0x8B5CF6 }
+            ];
+
+            // ===== 3D Engine (Three.js Primary + Perspective Canvas2D Fallback) =====
+            const worldEngine = (function createWorldEngine() {
+                if (window.THREE) {
+                    try {
+                        return createThreeWorld();
+                    } catch (err) {
+                        console.warn('Three.js fallback to Canvas3D:', err);
+                        stageWrap.innerHTML = '';
+                    }
+                }
+                return createCanvas3DWorld();
+            })();
+
+            function makeWordSignCanvas(word, laneIdx) {
+                const cvs = document.createElement('canvas');
+                cvs.width = 1024;
+                cvs.height = 512;
+                const ctx = cvs.getContext('2d');
+                const palettes = [
+                    ['#FFF7ED', '#FB923C', '#9A3412'],
+                    ['#EFF6FF', '#38BDF8', '#1E3A8A'],
+                    ['#F5F3FF', '#A78BFA', '#5B21B6']
+                ];
+                const [bg, border, ink] = palettes[laneIdx % 3];
+
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 1024, 512);
+                ctx.lineWidth = 28;
+                ctx.strokeStyle = border;
+                ctx.strokeRect(14, 14, 996, 484);
+
+                let fontSize = 150;
+                if (word.length > 6) fontSize = 118;
+                if (word.length > 9) fontSize = 92;
+                ctx.font = `700 ${fontSize}px "Mali", "Prompt", "Leelawadee UI", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.fillText(word, 512, 272, 900);
+                ctx.fillStyle = ink;
+                ctx.fillText(word, 512, 264, 900);
+                return cvs;
+            }
+
+            function createThreeWorld() {
+                const THREE = window.THREE;
+                const scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x87CEEB);
+                scene.fog = new THREE.Fog(0x87CEEB, 54, 118);
+
+                const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
+                camera.position.set(0, 4.4, 8.8);
+                camera.lookAt(0, 1.5, -14);
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                stageWrap.appendChild(renderer.domElement);
+
+                // Lights
+                scene.add(new THREE.HemisphereLight(0xFFFBEB, 0x4ADE80, 0.92));
+                const sunLight = new THREE.DirectionalLight(0xFFF7D6, 0.95);
+                sunLight.position.set(10, 22, 12);
+                scene.add(sunLight);
+
+                // Meadow & Road
+                const grassMat = new THREE.MeshLambertMaterial({ color: 0x6EE787 });
+                const grass = new THREE.Mesh(
+                    new THREE.PlaneGeometry(180, 160),
+                    grassMat
+                );
+                grass.rotation.x = -Math.PI / 2;
+                grass.position.set(0, -0.05, -45);
+                scene.add(grass);
+
+                const roadMat = new THREE.MeshLambertMaterial({ color: 0xFDE68A });
+                const road = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.12, 140), roadMat);
+                road.position.set(0, 0, -45);
+                scene.add(road);
+
+                // Lane divider dashes
+                const dashMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+                const dashes = [];
+                [-1.6, 1.6].forEach(lx => {
+                    for (let z = 6; z > -100; z -= 6) {
+                        const d = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 2.5), dashMat);
+                        d.position.set(lx, 0.08, z);
+                        scene.add(d);
+                        dashes.push(d);
+                    }
+                });
+
+                // Scrolling 3D Trees
+                const props = [];
+                const trunkMat = new THREE.MeshLambertMaterial({ color: 0x92400E });
+                const leafMat1 = new THREE.MeshLambertMaterial({ color: 0x22C55E });
+                const leafMat2 = new THREE.MeshLambertMaterial({ color: 0x16A34A });
+                for (let i = 0; i < 24; i++) {
+                    const side = i % 2 === 0 ? -1 : 1;
+                    const tree = new THREE.Group();
+                    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 1.6, 7), trunkMat);
+                    trunk.position.y = 0.8;
+                    const crown = new THREE.Mesh(new THREE.ConeGeometry(1.4, 2.8, 7), i % 3 === 0 ? leafMat2 : leafMat1);
+                    crown.position.y = 2.6;
+                    tree.add(trunk, crown);
+                    tree.position.set(side * (7.5 + (i % 4) * 2.2), 0, -i * 4.6 + 4);
+                    scene.add(tree);
+                    props.push(tree);
+                }
+
+                let activeTheme = THEMES[0];
+                function applyTheme(bookId) {
+                    const idx = Math.max(0, ((Number(bookId) || 1) - 1) % THEMES.length);
+                    activeTheme = THEMES[idx];
+                    scene.background.setHex(activeTheme.sky);
+                    scene.fog.color.setHex(activeTheme.sky);
+                    grassMat.color.setHex(activeTheme.grass);
+                    leafMat1.color.setHex(activeTheme.leaf1);
+                    leafMat2.color.setHex(activeTheme.leaf2);
+                }
+
+                // Runner Character Group
+                const runnerGroup = new THREE.Group();
+                scene.add(runnerGroup);
+                let runnerParts = {};
+
+                function buildRunnerModel(kind) {
+                    while (runnerGroup.children.length) runnerGroup.remove(runnerGroup.children[0]);
+                    const skinMat = new THREE.MeshLambertMaterial({ color: 0xFDBA74 });
+                    const shoeMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+
+                    if (kind === 'dog') {
+                        const body = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.85, 1.15), new THREE.MeshLambertMaterial({ color: 0xF59E0B }));
+                        body.position.y = 1.05;
+                        const spot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.45), new THREE.MeshLambertMaterial({ color: 0x78350F }));
+                        spot.position.set(0.32, 1.15, -0.2);
+                        const head = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.84, 0.88), new THREE.MeshLambertMaterial({ color: 0xFDE68A }));
+                        head.position.set(0, 1.85, -0.22);
+                        const snout = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.34, 0.32), new THREE.MeshLambertMaterial({ color: 0xFFFBEB }));
+                        snout.position.set(0, 1.72, -0.72);
+                        const nose = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.12), new THREE.MeshLambertMaterial({ color: 0x1E293B }));
+                        nose.position.set(0, 1.8, -0.88);
+                        const earL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.44, 0.24), new THREE.MeshLambertMaterial({ color: 0x78350F }));
+                        const earR = earL.clone();
+                        earL.position.set(-0.52, 2.08, -0.18);
+                        earR.position.set(0.52, 2.08, -0.18);
+                        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.62, 0.3), new THREE.MeshLambertMaterial({ color: 0xD97706 }));
+                        const legR = legL.clone();
+                        legL.position.set(-0.28, 0.32, -0.22);
+                        legR.position.set(0.28, 0.32, -0.22);
+                        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.56), new THREE.MeshLambertMaterial({ color: 0x78350F }));
+                        tail.position.set(0, 1.18, 0.68);
+                        runnerGroup.add(body, spot, head, snout, nose, earL, earR, legL, legR, tail);
+                        runnerParts = { legL, legR, tail, head };
+                    } else if (kind === 'baiploo') {
+                        const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.72, 0.56), new THREE.MeshLambertMaterial({ color: 0xFFFFFF }));
+                        shirt.position.y = 1.38;
+                        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.68, 0.5, 10), new THREE.MeshLambertMaterial({ color: 0x1E3A8A }));
+                        skirt.position.y = 0.85;
+                        const pack = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.28), new THREE.MeshLambertMaterial({ color: 0xFACC15 }));
+                        pack.position.set(0, 1.36, 0.36);
+                        const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.82, 0.82), skinMat);
+                        head.position.y = 2.18;
+                        const hair = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.42, 0.88), new THREE.MeshLambertMaterial({ color: 0x1E293B }));
+                        hair.position.set(0, 2.48, 0.04);
+                        const bunGeo = new THREE.SphereGeometry(0.26, 10, 10);
+                        const hairMat = new THREE.MeshLambertMaterial({ color: 0x1E293B });
+                        const ribMat = new THREE.MeshLambertMaterial({ color: 0xF472B6 });
+                        const bunL = new THREE.Mesh(bunGeo, hairMat); bunL.position.set(-0.56, 2.38, 0.14);
+                        const bunR = new THREE.Mesh(bunGeo, hairMat); bunR.position.set(0.56, 2.38, 0.14);
+                        const ribL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), ribMat); ribL.position.set(-0.46, 2.54, 0.14);
+                        const ribR = ribL.clone(); ribR.position.set(0.46, 2.54, 0.14);
+                        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.62, 0.28), skinMat);
+                        const legR = legL.clone();
+                        legL.position.set(-0.22, 0.32, 0);
+                        legR.position.set(0.22, 0.32, 0);
+                        const shL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.36), shoeMat); shL.position.set(-0.22, 0.09, -0.04);
+                        const shR = shL.clone(); shR.position.set(0.22, 0.09, -0.04);
+                        runnerGroup.add(shirt, skirt, pack, head, hair, bunL, bunR, ribL, ribR, legL, legR, shL, shR);
+                        runnerParts = { legL, legR, tail: null, head };
+                    } else {
+                        const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.72, 0.56), new THREE.MeshLambertMaterial({ color: 0xFFFFFF }));
+                        shirt.position.y = 1.38;
+                        const shorts = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.42, 0.56), new THREE.MeshLambertMaterial({ color: 0x1E3A8A }));
+                        shorts.position.y = 0.84;
+                        const pack = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.28), new THREE.MeshLambertMaterial({ color: 0xFB7185 }));
+                        pack.position.set(0, 1.36, 0.36);
+                        const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.82, 0.82), skinMat);
+                        head.position.y = 2.18;
+                        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.32, 0.9), new THREE.MeshLambertMaterial({ color: 0x0EA5E9 }));
+                        cap.position.set(0, 2.52, 0.02);
+                        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.1, 0.36), new THREE.MeshLambertMaterial({ color: 0x0369A1 }));
+                        visor.position.set(0, 2.4, -0.52);
+                        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.62, 0.28), skinMat);
+                        const legR = legL.clone();
+                        legL.position.set(-0.24, 0.32, 0);
+                        legR.position.set(0.24, 0.32, 0);
+                        const shL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.36), shoeMat); shL.position.set(-0.24, 0.09, -0.04);
+                        const shR = shL.clone(); shR.position.set(0.24, 0.09, -0.04);
+                        runnerGroup.add(shirt, shorts, pack, head, cap, visor, legL, legR, shL, shR);
+                        runnerParts = { legL, legR, tail: null, head };
+                    }
+                }
+                buildRunnerModel(cfg.runner);
+
+                // 3 Gate Archways (Larger & Easier to Read)
+                const gateGroup = new THREE.Group();
+                scene.add(gateGroup);
+                const gateSlots = [];
+                const pillarMat = new THREE.MeshLambertMaterial({ color: 0xFFFFFF });
+                for (let i = 0; i < 3; i++) {
+                    const g = new THREE.Group();
+                    g.position.set(LANES[i], 0, 0);
+                    const pL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 3.7, 0.3), pillarMat);
+                    pL.position.set(-1.62, 1.85, 0);
+                    const pR = pL.clone();
+                    pR.position.set(1.62, 1.85, 0);
+                    const signMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+                    const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.95), signMat);
+                    sign.position.set(0, 2.6, 0.05);
+                    g.add(pL, pR, sign);
+                    gateGroup.add(g);
+                    gateSlots.push({ group: g, signMat, tex: null });
+                }
+
+                // Coin Meshes Pool
+                const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 14);
+                coinGeo.rotateX(Math.PI / 2);
+                const coinMat = new THREE.MeshLambertMaterial({ color: 0xFACC15, emissive: 0xCA8A04, emissiveIntensity: 0.35 });
+                const coinMeshes = [];
+                for (let i = 0; i < 6; i++) {
+                    const m = new THREE.Mesh(coinGeo, coinMat);
+                    m.visible = false;
+                    scene.add(m);
+                    coinMeshes.push(m);
+                }
+
+                // Explosion Particles
+                const particles = [];
+                const partGeo = new THREE.BoxGeometry(0.28, 0.28, 0.28);
+
+                function spawnBurst3D(x, y, z, color) {
+                    const mat = new THREE.MeshBasicMaterial({ color });
+                    for (let i = 0; i < 16; i++) {
+                        const p = new THREE.Mesh(partGeo, mat);
+                        p.position.set(x, y, z);
+                        scene.add(p);
+                        particles.push({
+                            mesh: p,
+                            vx: (Math.random() - 0.5) * 10,
+                            vy: 3 + Math.random() * 7,
+                            vz: (Math.random() - 0.5) * 8,
+                            life: 0.75
+                        });
+                    }
+                }
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                return {
+                    setTheme: applyTheme,
+                    setRunnerLook: buildRunnerModel,
+                    setGateWords(words) {
+                        gateSlots.forEach((slot, idx) => {
+                            if (slot.tex) slot.tex.dispose();
+                            const cvs = makeWordSignCanvas(words[idx] || '', idx);
+                            const tex = new THREE.CanvasTexture(cvs);
+                            tex.minFilter = THREE.LinearFilter;
+                            tex.generateMipmaps = false;
+                            slot.tex = tex;
+                            slot.signMat.map = tex;
+                            slot.signMat.needsUpdate = true;
+                        });
+                    },
+                    spawnBurst(laneIdx, ok) {
+                        spawnBurst3D(LANES[laneIdx], 2.0, 0, ok ? 0x22C55E : 0xF43F5E);
+                    },
+                    update(dt, timeSec, worldSpeed, fever) {
+                        // Fever road glow
+                        roadMat.color.setHex(fever ? activeTheme.roadFever : activeTheme.road);
+
+                        // Scroll dashes & trees
+                        dashes.forEach(d => {
+                            d.position.z += worldSpeed * dt;
+                            if (d.position.z > 10) d.position.z -= 108;
+                        });
+                        props.forEach(t => {
+                            t.position.z += worldSpeed * dt;
+                            if (t.position.z > 10) t.position.z -= 110;
+                        });
+
+                        // Runner position & animation
+                        runnerGroup.position.x = run.runnerX;
+                        const tilt = (run.targetX - run.runnerX) * -0.1;
+                        runnerGroup.rotation.z = tilt;
+
+                        if (run.flipTimer > 0) {
+                            const prog = 1 - run.flipTimer / 0.55;
+                            runnerGroup.position.y = Math.sin(prog * Math.PI) * 2.1;
+                            runnerGroup.rotation.x = -prog * Math.PI * 2;
+                        } else if (run.wobbleTimer > 0) {
+                            runnerGroup.position.y = 0;
+                            runnerGroup.rotation.x = 0;
+                            runnerGroup.rotation.z = Math.sin(timeSec * 36) * 0.35;
+                        } else {
+                            runnerGroup.position.y = Math.abs(Math.sin(timeSec * 11)) * 0.18;
+                            runnerGroup.rotation.x = 0;
+                        }
+
+                        if (runnerParts.legL) {
+                            const swing = Math.sin(timeSec * 14) * 0.55;
+                            runnerParts.legL.rotation.x = swing;
+                            runnerParts.legR.rotation.x = -swing;
+                            if (runnerParts.tail) runnerParts.tail.rotation.y = Math.sin(timeSec * 18) * 0.4;
+                        }
+
+                        // Gate position
+                        gateGroup.visible = run.active;
+                        gateGroup.position.z = run.gateZ;
+
+                        // Coins
+                        coinMeshes.forEach((m, i) => {
+                            const ce = run.coinEntities[i];
+                            if (run.active && ce && !ce.collected) {
+                                m.visible = true;
+                                m.position.set(LANES[ce.lane], 1.1 + Math.sin(timeSec * 5 + i) * 0.18, ce.z);
+                                m.rotation.y = timeSec * 4;
+                            } else {
+                                m.visible = false;
+                            }
+                        });
+
+                        // Particles
+                        for (let i = particles.length - 1; i >= 0; i--) {
+                            const p = particles[i];
+                            p.life -= dt;
+                            p.vy -= 18 * dt;
+                            p.mesh.position.x += p.vx * dt;
+                            p.mesh.position.y += p.vy * dt;
+                            p.mesh.position.z += p.vz * dt;
+                            p.mesh.rotation.x += 6 * dt;
+                            if (p.life <= 0) {
+                                scene.remove(p.mesh);
+                                particles.splice(i, 1);
+                            }
+                        }
+
+                        // Gentle idle camera sway in lobby
+                        camera.position.x = run.active ? run.runnerX * 0.25 : Math.sin(timeSec * 0.6) * 1.2;
+                        camera.lookAt(camera.position.x * 0.4, 1.5, -14);
+                        renderer.render(scene, camera);
+                    }
+                };
+            }
+
+            // Built-in Perspective 3D HTML5 Canvas Fallback (when Three.js CDN is offline)
+            function createCanvas3DWorld() {
+                const cvs = document.createElement('canvas');
+                stageWrap.appendChild(cvs);
+                const ctx = cvs.getContext('2d');
+                let gateWordList = ['', '', ''];
+                let runnerKind = cfg.runner || 'dog';
+                let runnerEmoji = '🐶';
+                let activeTheme = THEMES[0];
+                const charImgs = {};
+                ['dog', 'baiploo', 'tonkla'].forEach(k => {
+                    const im = new Image();
+                    im.src = k === 'dog' ? '../บทเรียน/ตัวละคร/เจ้าแต้ม.png' : k === 'baiploo' ? '../บทเรียน/ตัวละคร/ใบพลู.png' : '../บทเรียน/ตัวละคร/ต้นกล้า.png';
+                    charImgs[k] = im;
+                });
+                const particles = [];
+
+                function resize() {
+                    cvs.width = window.innerWidth;
+                    cvs.height = window.innerHeight;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                function project(x3, y3, z3) {
+                    const camZ = 8;
+                    const dz = Math.max(1.2, camZ - z3);
+                    const scale = (cvs.height * 0.72) / dz;
+                    return {
+                        sx: cvs.width / 2 + x3 * scale,
+                        sy: cvs.height * 0.56 - (y3 - 2.6) * scale,
+                        scale
+                    };
+                }
+
+                return {
+                    setTheme(bookId) {
+                        const idx = Math.max(0, ((Number(bookId) || 1) - 1) % THEMES.length);
+                        activeTheme = THEMES[idx];
+                    },
+                    setRunnerLook(kind) {
+                        runnerKind = kind;
+                        runnerEmoji = kind === 'dog' ? '🐶' : kind === 'baiploo' ? '👧' : '👦';
+                    },
+                    setGateWords(words) {
+                        gateWordList = words.slice();
+                    },
+                    spawnBurst(laneIdx, ok) {
+                        const base = project(LANES[laneIdx], 1.8, 0);
+                        for (let i = 0; i < 16; i++) {
+                            particles.push({
+                                x: base.sx, y: base.sy,
+                                vx: (Math.random() - 0.5) * 420,
+                                vy: -120 - Math.random() * 260,
+                                color: ok ? '#22C55E' : '#F43F5E',
+                                life: 0.7
+                            });
+                        }
+                    },
+                    update(dt, timeSec, worldSpeed, fever) {
+                        const W = cvs.width, H = cvs.height;
+                        const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+                        skyGrad.addColorStop(0, activeTheme.skyCss[0]);
+                        skyGrad.addColorStop(1, activeTheme.skyCss[1]);
+                        ctx.fillStyle = skyGrad;
+                        ctx.fillRect(0, 0, W, H * 0.56);
+
+                        ctx.fillStyle = activeTheme.grassCss;
+                        ctx.fillRect(0, H * 0.56, W, H * 0.44);
+
+                        // Perspective Road Trapezoid
+                        const farL = project(-5.2, 0, -70);
+                        const farR = project(5.2, 0, -70);
+                        const nearL = project(-5.4, 0, 5);
+                        const nearR = project(5.4, 0, 5);
+                        ctx.fillStyle = fever ? (activeTheme.roadFeverCss || '#FDE047') : (activeTheme.roadCss || '#FDE68A');
+                        ctx.beginPath();
+                        ctx.moveTo(farL.sx, farL.sy); ctx.lineTo(farR.sx, farR.sy);
+                        ctx.lineTo(nearR.sx, nearR.sy); ctx.lineTo(nearL.sx, nearL.sy);
+                        ctx.closePath(); ctx.fill();
+
+                        // Coins
+                        if (run.active) {
+                            run.coinEntities.forEach(ce => {
+                                if (ce.collected || ce.z < -70 || ce.z > 5) return;
+                                const p = project(LANES[ce.lane], 1.0, ce.z);
+                                ctx.fillStyle = '#FACC15';
+                                ctx.beginPath();
+                                ctx.arc(p.sx, p.sy, Math.max(8, p.scale * 0.4), 0, Math.PI * 2);
+                                ctx.fill();
+                                ctx.strokeStyle = '#CA8A04';
+                                ctx.lineWidth = 3;
+                                ctx.stroke();
+                            });
+
+                            // 3 Gates
+                            if (run.gateZ < 4 && run.gateZ > -70) {
+                                LANES.forEach((lx, idx) => {
+                                    const p = project(lx, 2.35, run.gateZ);
+                                    const gw = p.scale * 3.1;
+                                    const gh = p.scale * 1.8;
+                                    ctx.fillStyle = '#FFFFFF';
+                                    ctx.strokeStyle = ['#FB923C', '#38BDF8', '#A78BFA'][idx];
+                                    ctx.lineWidth = Math.max(3, p.scale * 0.16);
+                                    ctx.fillRect(p.sx - gw / 2, p.sy - gh / 2, gw, gh);
+                                    ctx.strokeRect(p.sx - gw / 2, p.sy - gh / 2, gw, gh);
+
+                                    const fs = Math.max(16, Math.round(p.scale * 0.65));
+                                    ctx.font = `700 ${fs}px "Mali", "Prompt", sans-serif`;
+                                    ctx.fillStyle = '#1E293B';
+                                    ctx.textAlign = 'center';
+                                    ctx.textBaseline = 'middle';
+                                    ctx.fillText(gateWordList[idx] || '', p.sx, p.sy, gw * 0.9);
+                                });
+                            }
+                        }
+
+                        // Runner Avatar (Portrait with Emoji Fallback)
+                        const rp = project(run.runnerX, 0.9 + Math.abs(Math.sin(timeSec * 10)) * 0.15, 0);
+                        const avImg = charImgs[runnerKind];
+                        let drewPortrait = false;
+                        if (avImg && avImg.complete && avImg.naturalWidth > 0) {
+                            try {
+                                const r = Math.max(28, rp.scale * 0.68);
+                                ctx.save();
+                                ctx.beginPath();
+                                ctx.arc(rp.sx, rp.sy, r, 0, Math.PI * 2);
+                                ctx.fillStyle = '#FFFDF8';
+                                ctx.fill();
+                                ctx.lineWidth = 4;
+                                ctx.strokeStyle = '#FFFFFF';
+                                ctx.stroke();
+                                ctx.clip();
+                                ctx.drawImage(avImg, rp.sx - r, rp.sy - r, r * 2, r * 2);
+                                ctx.restore();
+                                drewPortrait = true;
+                            } catch (_) {
+                                try { ctx.restore(); } catch (__) {}
+                            }
+                        }
+                        if (!drewPortrait) {
+                            ctx.font = `${Math.round(Math.max(46, rp.scale * 1.25))}px sans-serif`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(runnerEmoji, rp.sx, rp.sy);
+                        }
+
+                        // Particles
+                        for (let i = particles.length - 1; i >= 0; i--) {
+                            const pt = particles[i];
+                            pt.life -= dt;
+                            pt.vy += 650 * dt;
+                            pt.x += pt.vx * dt;
+                            pt.y += pt.vy * dt;
+                            ctx.fillStyle = pt.color;
+                            ctx.fillRect(pt.x - 5, pt.y - 5, 10, 10);
+                            if (pt.life <= 0) particles.splice(i, 1);
+                        }
+                    }
+                };
+            }
+
+            // ===== Game Flow =====
+            function buildRunQuestions(customList = null) {
+                if (customList && customList.length) return customList.slice();
+                const pool = Utils.shuffle(Data.getScopedItems(cfg.scope));
+                return pool.slice(0, Math.min(cfg.roundLen, pool.length));
+            }
+
+            function spawnNextGate() {
+                if (run.qIdx >= run.questions.length || run.hearts <= 0) {
+                    finishRun();
+                    return;
+                }
+                const it = run.questions[run.qIdx];
+                run.gateZ = -48;
+                run.gateResolved = false;
+                run.boost = false;
+                run.spokenOnce = false;
+                if (worldEngine.setTheme) worldEngine.setTheme(it.bookId);
+
+                const distractors = Data.buildDistractors(it.word, it.bookId, 2);
+                const correctLane = Math.floor(Math.random() * 3);
+                const others = distractors.filter(w => w !== it.word);
+                const words = [0, 1, 2].map(i => (i === correctLane ? it.word : others.pop() || it.word));
+                run.gateCorrectLane = correctLane;
+                run.gateWords = words;
+                worldEngine.setGateWords(words);
+
+                // Spawn 3 collectible coins leading toward the gate
+                run.coinEntities = [
+                    { lane: Math.floor(Math.random() * 3), z: -18, collected: false },
+                    { lane: Math.floor(Math.random() * 3), z: -28, collected: false },
+                    { lane: correctLane, z: -38, collected: false }
+                ];
+
+                // Update Clue HUD
+                clueImg.src = it.image;
+                clueTag.textContent = `เล่มที่ ${it.bookId} · ฉากที่ ${it.sceneNumber}`;
+                if (clueBookChip) clueBookChip.textContent = `เล่ม ${it.bookId} · ฉาก ${it.sceneNumber}`;
+                if (cfg.promptType === 'story') {
+                    clueDock.classList.remove('is-picture-mode');
+                    clueCloseUp = false;
+                    clueRing.style.display = 'none';
+                    FX.applySmartClueZoom(cluePanLayer, clueRing, null, false);
+                    if (clueZoomBadge) clueZoomBadge.textContent = '🔍 ขยายภาพ';
+                    const { displayHtml } = Data.buildStoryBlank(it.storyHtml, it.word);
+                    clueText.innerHTML = displayHtml;
+                } else {
+                    clueDock.classList.add('is-picture-mode');
+                    clueCloseUp = true;
+                    clueRing.style.display = 'block';
+                    clueRing.style.top = it.hotspot.top + '%';
+                    clueRing.style.left = it.hotspot.left + '%';
+                    clueRing.style.width = it.hotspot.width + '%';
+                    clueRing.style.height = it.hotspot.height + '%';
+                    FX.applySmartClueZoom(cluePanLayer, clueRing, it.hotspot, true);
+                    if (clueZoomBadge) clueZoomBadge.textContent = '🔍 ซูมใกล้ · แตะดูภาพเต็ม';
+                    clueText.textContent = 'ดูวงกลมสีทองในภาพ แล้ววิ่งชนประตูคำศัพท์ที่ตรงกัน!';
+                }
+
+                updateHud();
+            }
+
+            function updateHud() {
+                hudGate.textContent = `🚪 ${Math.min(run.qIdx + 1, run.questions.length)}/${run.questions.length}`;
+                hudHearts.textContent = '❤️'.repeat(Math.max(0, run.hearts)) + '🖤'.repeat(Math.max(0, 3 - run.hearts));
+                hudScore.textContent = run.score;
+                const isFever = run.streak >= 3;
+                hudStreak.classList.toggle('is-fever', isFever);
+                hudStreak.textContent = isFever ? `🔥 FEVER x${run.streak}` : `🔥 x${run.streak}`;
+                FX.flashFever(isFever);
+            }
+
+            function showToast(msg, ok) {
+                gateToast.textContent = msg;
+                gateToast.className = 'gate-toast is-show ' + (ok ? 'gate-toast--ok' : 'gate-toast--err');
+                setTimeout(() => gateToast.classList.remove('is-show'), 1100);
+            }
+
+            function handleGateCollision() {
+                run.gateResolved = true;
+                const it = run.questions[run.qIdx];
+                const ok = run.lane === run.gateCorrectLane;
+
+                if (ok) {
+                    run.correctCount++;
+                    run.streak++;
+                    if (run.streak > run.maxStreak) run.maxStreak = run.streak;
+                    const pts = (run.streak >= 3 ? 150 : 100) + (run.boost ? 25 : 0);
+                    run.score += pts;
+                    run.coins += 10;
+                    Data.addCoins(10);
+                    Data.recordMastered(it.word);
+                    run.flipTimer = 0.55;
+                    worldEngine.spawnBurst(run.lane, true);
+                    Audio.correct();
+                    if (run.streak >= 2) Audio.combo(run.streak);
+                    FX.comicPop(window.innerWidth / 2, window.innerHeight * 0.34, run.streak >= 3 ? `🔥 FEVER! +${pts}` : `💥 ปัง! +${pts}`, '#16A34A');
+                    showToast(`✅ ${it.word} (+${pts})`, true);
+                } else {
+                    run.streak = 0;
+                    run.hearts = Math.max(0, run.hearts - 1);
+                    run.wobbleTimer = 0.55;
+                    run.missed.push(it);
+                    worldEngine.spawnBurst(run.lane, false);
+                    Audio.boing();
+                    Audio.wrong();
+                    FX.screenShake(document.body);
+                    FX.comicPop(window.innerWidth / 2, window.innerHeight * 0.34, '💫 เด้ง!', '#E11D48');
+                    showToast(`❗ คำที่ถูกคือ "${it.word}"`, false);
+                }
+
+                run.results.push({ word: it.word, bookId: it.bookId, sceneNumber: it.sceneNumber, ok });
+                updateHud();
+
+                setTimeout(() => {
+                    run.qIdx++;
+                    spawnNextGate();
+                }, 850);
+            }
+
+            function startRun(customList = null) {
+                Audio.unlock();
+                run.questions = buildRunQuestions(customList);
+                run.isReview = Boolean(customList && customList.length);
+                run.qIdx = 0;
+                run.score = 0;
+                run.coins = 0;
+                run.hearts = 3;
+                run.streak = 0;
+                run.maxStreak = 0;
+                run.correctCount = 0;
+                run.results = [];
+                run.missed = [];
+                run.lane = 1;
+                run.targetX = LANES[1];
+                run.runnerX = LANES[1];
+                run.paused = false;
+                run.active = true;
+                zoomModal.classList.remove('is-open');
+
+                lobbyModal.classList.remove('is-open');
+                resultModal.classList.remove('is-open');
+                gameplayStats.style.display = 'flex';
+                clueDock.classList.add('is-visible');
+                controlsBar.classList.add('is-visible');
+                Audio.setTrack('gameplay');
+                Audio.countdown(true);
+                spawnNextGate();
+            }
+
+            function finishRun() {
+                run.active = false;
+                run.paused = false;
+                zoomModal.classList.remove('is-open');
+                FX.flashFever(false);
+                Audio.setTrack('menu');
+                gameplayStats.style.display = 'none';
+                clueDock.classList.remove('is-visible');
+                controlsBar.classList.remove('is-visible');
+
+                const total = run.questions.length || 1;
+                const acc = Math.round((run.correctCount / total) * 100);
+                const stars = acc >= 85 ? 3 : acc >= 60 ? 2 : run.correctCount > 0 ? 1 : 0;
+
+                Data.incrementRounds();
+                Data.updateBestScore('game3d', run.score);
+                if (cfg.scope.type === 'book' && cfg.scope.bookId && !run.isReview) {
+                    Data.saveBookStars(cfg.scope.bookId, stars);
+                }
+
+                Audio.fanfare();
+                if (stars >= 2) FX.confetti(65);
+
+                resStars.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+                resTitle.textContent = run.hearts > 0 ? '🏁 ถึงเส้นชัยแล้ว! สุดยอด!' : '💪 พลังหมดแล้ว ลองวิ่งใหม่อีกทีนะ!';
+                resSub.textContent = `ผ่าน ${run.correctCount}/${total} ประตู (${acc}%) · คะแนน ${run.score} · เก็บเหรียญ +${run.coins} 🪙`;
+                if (hofSaveBtn) {
+                    hofSaveBtn.disabled = false;
+                    hofSaveBtn.textContent = '🏆 บันทึกลงบอร์ดสถิติ';
+                    hofSaveBtn.dataset.stars = String(stars);
+                }
+
+                if (run.missed.length > 0) {
+                    resRetryMissedBtn.style.display = 'inline-flex';
+                    resRetryMissedBtn.textContent = `🔁 แก้มือข้อที่ผิด (${run.missed.length} ข้อ)`;
+                } else {
+                    resRetryMissedBtn.style.display = 'none';
+                }
+
+                resReviewGrid.innerHTML = '';
+                run.results.forEach(r => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'review-card ' + (r.ok ? 'is-ok' : 'is-miss');
+                    b.innerHTML = `<div>${r.ok ? '✅' : '❗'} ${Utils.escapeHtml(r.word)}</div><div class="review-meta">เล่ม ${r.bookId} · ฉาก ${r.sceneNumber} · 🔍 แตะดูภาพ</div>`;
+                    b.addEventListener('click', () => FX.showVisualReviewCard(r));
+                    resReviewGrid.appendChild(b);
+                });
+
+                resultModal.classList.add('is-open');
+            }
+
+            // ===== Zoom Lightbox (Auto-Pause) =====
+            function openImageZoom() {
+                if (!run.active) return;
+                const it = run.questions[run.qIdx];
+                if (!it) return;
+                run.paused = true;
+                zoomImg.src = it.image;
+                if (cfg.promptType === 'story') {
+                    zoomRing.style.display = 'none';
+                    const { displayHtml } = Data.buildStoryBlank(it.storyHtml, it.word);
+                    zoomStory.innerHTML = displayHtml;
+                    zoomStory.style.display = 'block';
+                } else {
+                    zoomStory.style.display = 'none';
+                    zoomRing.style.display = 'block';
+                    zoomRing.style.top = it.hotspot.top + '%';
+                    zoomRing.style.left = it.hotspot.left + '%';
+                    zoomRing.style.width = it.hotspot.width + '%';
+                    zoomRing.style.height = it.hotspot.height + '%';
+                }
+                zoomModal.classList.add('is-open');
+                Audio.pop();
+            }
+
+            function closeImageZoom() {
+                if (!zoomModal.classList.contains('is-open')) return;
+                zoomModal.classList.remove('is-open');
+                lastTime = performance.now();
+                run.paused = false;
+                Audio.pop();
+            }
+
+            function toggleClueView() {
+                if (!run.active) return;
+                const it = run.questions[run.qIdx];
+                if (!it) return;
+                if (cfg.promptType === 'story') {
+                    openImageZoom();
+                    return;
+                }
+                clueCloseUp = !clueCloseUp;
+                FX.applySmartClueZoom(cluePanLayer, clueRing, it.hotspot, clueCloseUp);
+                if (clueZoomBadge) {
+                    clueZoomBadge.textContent = clueCloseUp ? '🔍 ซูมใกล้ · แตะดูภาพเต็ม' : '🖼️ ภาพเต็ม · แตะซูมใกล้';
+                }
+                Audio.pop();
+            }
+
+            clueThumbWrap.addEventListener('click', toggleClueView);
+            clueThumbWrap.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleClueView(); }
+            });
+            zoomHintBtn.addEventListener('click', openImageZoom);
+            zoomResumeBtn.addEventListener('click', closeImageZoom);
+            zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) closeImageZoom(); });
+
+            // ===== Controls =====
+            function moveLane(dir) {
+                if (!run.active || run.paused) return;
+                const next = Math.max(0, Math.min(2, run.lane + dir));
+                if (next !== run.lane) {
+                    run.lane = next;
+                    run.targetX = LANES[next];
+                    Audio.whoosh();
+                }
+            }
+
+            function triggerBoost() {
+                if (!run.active || run.paused || run.gateResolved) return;
+                run.boost = true;
+                Audio.pop();
+            }
+
+            document.getElementById('btnLeft').addEventListener('click', () => moveLane(-1));
+            document.getElementById('btnRight').addEventListener('click', () => moveLane(1));
+            document.getElementById('btnBoost').addEventListener('click', triggerBoost);
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && run.paused) { closeImageZoom(); return; }
+                if (!run.active || run.paused) return;
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveLane(-1);
+                else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveLane(1);
+                else if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); triggerBoost(); }
+            });
+
+            // Swipe & Direct Canvas Tap
+            let touchStartX = null;
+            stageWrap.addEventListener('pointerdown', (e) => {
+                if (!run.active || run.paused) return;
+                touchStartX = e.clientX;
+            });
+            stageWrap.addEventListener('pointerup', (e) => {
+                if (!run.active || run.paused || touchStartX === null) return;
+                const dx = e.clientX - touchStartX;
+                touchStartX = null;
+                if (Math.abs(dx) > 36) {
+                    moveLane(dx > 0 ? 1 : -1);
+                } else {
+                    const third = window.innerWidth / 3;
+                    const clickedLane = e.clientX < third ? 0 : e.clientX > third * 2 ? 2 : 1;
+                    if (clickedLane !== run.lane) {
+                        run.lane = clickedLane;
+                        run.targetX = LANES[clickedLane];
+                        Audio.whoosh();
+                    }
+                }
+            });
+
+            start3dBtn.addEventListener('click', () => startRun(null));
+            resReplayBtn.addEventListener('click', () => startRun(null));
+            resRetryMissedBtn.addEventListener('click', () => {
+                if (run.missed.length) startRun(run.missed.slice());
+            });
+
+            // ===== Main Animation Loop =====
+            let lastTime = performance.now();
+            let frozenTimeSec = lastTime / 1000;
+            function tick(now) {
+                requestAnimationFrame(tick);
+                const dt = run.paused ? 0 : Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+                if (!run.paused) frozenTimeSec = now / 1000;
+                const timeSec = frozenTimeSec;
+
+                const baseSpeed = SPEEDS[cfg.speedKey] || 10;
+                const speed = run.paused ? 0 : (run.active ? (run.boost ? baseSpeed * 2.5 : baseSpeed) : 5);
+
+                if (run.active && !run.paused) {
+                    run.runnerX += (run.targetX - run.runnerX) * Math.min(1, dt * 12);
+                    if (run.flipTimer > 0) run.flipTimer = Math.max(0, run.flipTimer - dt);
+                    if (run.wobbleTimer > 0) run.wobbleTimer = Math.max(0, run.wobbleTimer - dt);
+
+                    if (!run.gateResolved) {
+                        run.gateZ += speed * dt;
+
+                        // Check coin pickups
+                        run.coinEntities.forEach(ce => {
+                            if (!ce.collected) {
+                                ce.z += speed * dt;
+                                if (Math.abs(ce.z) < 1.35 && ce.lane === run.lane) {
+                                    ce.collected = true;
+                                    run.score += 10;
+                                    run.coins += 2;
+                                    Data.addCoins(2);
+                                    Audio.coin();
+                                    FX.floatText(window.innerWidth - 115, 92, '🪙 +10!', '#D97706');
+                                    updateHud();
+                                }
+                            }
+                        });
+
+                        if (run.gateZ >= -0.6) {
+                            handleGateCollision();
+                        }
+                    }
+                }
+
+                worldEngine.update(dt, timeSec, speed, run.streak >= 3);
+            }
+
+            if (hofSaveBtn) {
+                hofSaveBtn.addEventListener('click', () => {
+                    const nm = (hofNameInput && hofNameInput.value.trim()) || 'นักวิ่ง 3D';
+                    Data.recordHallOfFame('game3d', nm, run.score, Number(hofSaveBtn.dataset.stars) || 0);
+                    hofSaveBtn.disabled = true;
+                    hofSaveBtn.textContent = '✅ บันทึกแล้ว!';
+                    Audio.pop();
+                    FX.showHallOfFameModal();
+                });
+            }
+            if (hofViewBtn) hofViewBtn.addEventListener('click', () => { Audio.pop(); FX.showHallOfFameModal(); });
+
+            Audio.setTrack('menu');
+            renderScopeCards();
+            requestAnimationFrame(tick);
+            try {
+                if (new URLSearchParams(window.location.search).get('quick') === '1') {
+                    setTimeout(() => startRun(null), 120);
+                }
+            } catch (_) {}
+        })();
+    </script>
+</body>
+</html>

@@ -227,6 +227,50 @@
             transform: translateY(0);
         }
 
+        /* ===== ปุ่มย้อนกลับ ===== */
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 2005;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-blue));
+            color: var(--color-white);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+            font-weight: 700;
+            font-family: var(--font-main);
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.5);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 600px) {
+            .back-btn {
+                top: auto;
+                bottom: 10px;
+                left: 10px;
+                padding: 10px 18px;
+            }
+        }
+
         /* ===== ปุ่มรีเซ็ต ===== */
         .reset-btn {
             position: fixed;
@@ -557,6 +601,11 @@
     </div>
 
     <!-- ===== ปุ่มเริ่มใหม่ ===== -->
+    <!-- ===== ปุ่มย้อนกลับ ===== -->
+    <a href="../index.html#book-22" class="back-btn" aria-label="ย้อนกลับไปหน้าบทเรียน">
+        ⬅ ย้อนกลับ
+    </a>
+
     <button class="reset-btn" id="resetBtn" aria-label="เริ่มใหม่">
         🔄 เริ่มใหม่
     </button>

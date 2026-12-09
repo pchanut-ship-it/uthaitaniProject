@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ห้องเรียนภาษาไทยแสนสนุก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* ภาพเปิด: เล่นครั้งแรกของแต่ละรอบการใช้งาน (session)
+       - ใส่ ?intro ท้ายลิงก์ เพื่อบังคับให้เล่นภาพเปิดอีกครั้ง
+       - เปลี่ยน PLAY_EVERY_TIME เป็น true ถ้าต้องการให้เล่นทุกครั้งที่เปิดหน้า */
+    (function () {
+      var PLAY_EVERY_TIME = false;
+      try {
+        var force = /[?&]intro\b/.test(window.location.search);
+        if (PLAY_EVERY_TIME || force || !window.sessionStorage.getItem('introSeen')) {
+          var root = document.documentElement;
+          root.classList.add('intro-on');
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.classList.add('intro-calm');
+          }
+          /* กันพลาด: ถ้าสคริปต์ภาพเปิดไม่ทำงาน ให้แสดงหน้าเมนูตามปกติ */
+          window.setTimeout(function () {
+            if (!window.__introAlive) {
+              root.classList.remove('intro-on');
+              root.classList.remove('intro-calm');
+            }
+          }, 6000);
+        }
+      } catch (e) {
+        /* ถ้าเบราว์เซอร์ไม่ให้ใช้ sessionStorage ให้ข้ามภาพเปิดไปเลย */
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #2B3452;
+      --ink-soft: #5A647E;
+      --sky-top: #D9F1FF;
+      --sky-mid: #EFF9FF;
+      --cream: #FFFDF7;
+      --hill-far: #DDF6D8;
+      --hill-near: #CBEFC5;
+      --orange-card-top: #FFF3DF;
+      --orange-card-bottom: #FFF8EE;
+      --orange-border: #FFB36B;
+      --orange-base: #E07A2F;
+      --orange-btn: #FF8B3D;
+      --orange-btn-hover: #FF9A52;
+      --mint-card-top: #E3FAF5;
+      --mint-card-bottom: #F4FFFC;
+      --mint-border: #6DD5C5;
+      --mint-base: #1E9485;
+      --mint-btn: #2EB8A6;
+      --mint-btn-hover: #3BC8B5;
+      --music-bg: #F4EEFF;
+      --music-border: #C4AEF7;
+      --music-base: #8B6CD9;
+      --music-ink: #4F3693;
+      --radius-card: 34px;
+      --radius-pill: 999px;
+      --font-display: 'Mali', 'Sarabun', sans-serif;
+      --font-body: 'Sarabun', 'Mali', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--cream) 100%);
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* ---------- Scenic Storybook Background ---------- */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sun-orb {
+      position: absolute;
+      top: -38px;
+      right: 5%;
+      width: clamp(110px, 12vw, 156px);
+      height: clamp(110px, 12vw, 156px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #FFF7B8 0%, #FFE066 56%, #FFD24C 100%);
+      box-shadow: 0 0 0 18px rgba(255, 224, 102, 0.24), 0 0 56px rgba(255, 210, 76, 0.45);
+      animation: sunPulse 7s ease-in-out infinite;
+    }
+
+    .sun-orb::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 4px dashed rgba(255, 198, 72, 0.45);
+      animation: sunSpin 36s linear infinite;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(132, 188, 225, 0.14);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      top: 7%;
+      left: 5%;
+      width: 148px;
+      height: 44px;
+      animation: cloudDrift 28s ease-in-out infinite;
+    }
+    .cloud-1::before { width: 64px; height: 64px; top: -28px; left: 22px; }
+    .cloud-1::after { width: 48px; height: 48px; top: -18px; right: 24px; }
+
+    .cloud-2 {
+      top: 15%;
+      right: 17%;
+      width: 122px;
+      height: 38px;
+      opacity: 0.82;
+      animation: cloudDrift 34s ease-in-out infinite reverse;
+    }
+    .cloud-2::before { width: 54px; height: 54px; top: -22px; left: 18px; }
+    .cloud-2::after { width: 40px; height: 40px; top: -14px; right: 20px; }
+
+    .cloud-3 {
+      top: 46%;
+      left: 2%;
+      width: 108px;
+      height: 32px;
+      opacity: 0.65;
+      animation: cloudDrift 30s ease-in-out infinite;
+    }
+    .cloud-3::before { width: 44px; height: 44px; top: -18px; left: 16px; }
+    .cloud-3::after { width: 34px; height: 34px; top: -12px; right: 18px; }
+
+    .floating-glyph {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: rgba(82, 134, 178, 0.14);
+      user-select: none;
+      animation: glyphFloat 8s ease-in-out infinite;
+    }
+
+    .glyph-1 { top: 21%; left: 3.5%; font-size: clamp(2rem, 3.6vw, 3.2rem); animation-delay: 0s; }
+    .glyph-2 { top: 28%; right: 3.5%; font-size: clamp(2.1rem, 3.8vw, 3.3rem); animation-delay: -2.4s; }
+    .glyph-3 { bottom: 18%; left: 6%; font-size: clamp(1.8rem, 3.1vw, 2.7rem); animation-delay: -4.1s; }
+    .glyph-4 { bottom: 21%; right: 6.5%; font-size: clamp(1.9rem, 3.3vw, 2.9rem); animation-delay: -1.6s; }
+    .glyph-5 { top: 11%; left: 26%; font-size: clamp(1.6rem, 2.7vw, 2.3rem); animation-delay: -5.3s; }
+
+    .meadow {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 22vh;
+      min-height: 110px;
+      pointer-events: none;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -48px;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .hill-far {
+      left: -12%;
+      width: 72%;
+      height: 145px;
+      background: var(--hill-far);
+    }
+
+    .hill-mid {
+      right: -14%;
+      width: 74%;
+      height: 162px;
+      background: #D4F3CE;
+    }
+
+    .hill-near {
+      left: -6%;
+      width: 112%;
+      height: 108px;
+      background: linear-gradient(180deg, var(--hill-near) 0%, #BBE8B4 100%);
+      box-shadow: inset 0 8px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .meadow-flower {
+      position: absolute;
+      bottom: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FFF6A8;
+      box-shadow:
+        0 -8px 0 1px #FFFFFF,
+        8px 0 0 1px #FFFFFF,
+        0 8px 0 1px #FFFFFF,
+        -8px 0 0 1px #FFFFFF;
+      opacity: 0.72;
+    }
+
+    .flower-1 { left: 8%; bottom: 30px; transform: scale(0.9); }
+    .flower-2 { left: 24%; bottom: 18px; transform: scale(0.75); }
+    .flower-3 { right: 22%; bottom: 26px; transform: scale(0.85); }
+    .flower-4 { right: 9%; bottom: 16px; transform: scale(0.7); }
+
+    /* ---------- Main Stage Shell ---------- */
+    .stage-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1320px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vh, 26px) clamp(16px, 3vw, 40px) clamp(10px, 1.8vh, 20px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(10px, 1.8vh, 22px);
+    }
+
+    /* ---------- Top Bar ---------- */
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .top-spacer {
+      min-height: 1px;
+    }
+
+    .hero-heading {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 3.5vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink);
+      text-shadow:
+        0 3px 0 rgba(255, 255, 255, 0.96),
+        0 8px 20px rgba(74, 134, 184, 0.16);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.45vw, 1.18rem);
+      font-weight: 600;
+      color: #4A5A7D;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .top-controls {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border-radius: var(--radius-pill);
+      min-height: 52px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(0.94rem, 1.25vw, 1.06rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.18s ease, background 0.18s ease;
+    }
+
+    .pill-btn:active,
+    .pill-btn.is-pressed {
+      transform: translateY(4px);
+    }
+
+    .pill-btn--music {
+      background: var(--music-bg);
+      color: var(--music-ink);
+      border: 3px solid var(--music-border);
+      box-shadow: 0 5px 0 var(--music-base), 0 10px 18px rgba(102, 74, 179, 0.14);
+    }
+
+    .pill-btn--music:active,
+    .pill-btn--music.is-pressed {
+      box-shadow: 0 1px 0 var(--music-base);
+    }
+
+    .pill-btn--music.is-muted {
+      background: #F4F6FA;
+      color: #6B748C;
+      border-color: #CCD4E3;
+      box-shadow: 0 5px 0 #AAB4C8;
+    }
+
+    .pill-btn--music.is-muted:active,
+    .pill-btn--music.is-muted.is-pressed {
+      box-shadow: 0 1px 0 #AAB4C8;
+    }
+
+    /* ---------- Hero 2-Card Center Stage ---------- */
+    .menu-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .menu-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.8vw, 38px);
+      align-items: stretch;
+    }
+
+    .lesson-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      border-radius: var(--radius-card);
+      padding: clamp(20px, 2.8vh, 32px) clamp(20px, 2.6vw, 36px) clamp(24px, 3.2vh, 34px);
+      min-height: clamp(390px, 58vh, 520px);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.18s ease;
+    }
+
+    .lesson-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 52%;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 0;
+    }
+
+    .lesson-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lesson-card--vocab {
+      background: linear-gradient(180deg, var(--orange-card-top) 0%, #FFFDF9 42%, var(--orange-card-bottom) 100%);
+      border: 4px solid var(--orange-border);
+      box-shadow: 0 12px 0 var(--orange-base), 0 22px 40px rgba(224, 122, 47, 0.18);
+    }
+
+    .lesson-card--vocab::before {
+      background: radial-gradient(circle at 50% 18%, rgba(255, 211, 148, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .lesson-card--grammar {
+      background: linear-gradient(180deg, var(--mint-card-top) 0%, #F7FFFD 42%, var(--mint-card-bottom) 100%);
+      border: 4px solid var(--mint-border);
+      box-shadow: 0 12px 0 var(--mint-base), 0 22px 40px rgba(30, 148, 133, 0.16);
+    }
+
+    .lesson-card--grammar::before {
+      background: radial-gradient(circle at 50% 18%, rgba(132, 232, 215, 0.38) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    @media (hover: hover) {
+      .lesson-card:hover {
+        transform: translateY(-4px);
+      }
+      .lesson-card--vocab:hover .cta-pill {
+        background: var(--orange-btn-hover);
+      }
+      .lesson-card--grammar:hover .cta-pill {
+        background: var(--mint-btn-hover);
+      }
+    }
+
+    .lesson-card:active,
+    .lesson-card.is-pressed {
+      transform: translateY(8px);
+    }
+
+    .lesson-card--vocab:active,
+    .lesson-card--vocab.is-pressed {
+      box-shadow: 0 4px 0 var(--orange-base), 0 10px 20px rgba(224, 122, 47, 0.18);
+    }
+
+    .lesson-card--grammar:active,
+    .lesson-card--grammar.is-pressed {
+      box-shadow: 0 4px 0 var(--mint-base), 0 10px 20px rgba(30, 148, 133, 0.16);
+    }
+
+    .card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: clamp(0.88rem, 1.15vw, 1rem);
+      font-weight: 700;
+    }
+
+    .tag-pill--orange {
+      background: #FFF1DC;
+      color: #B45714;
+      border: 2.5px solid #FFCB8C;
+    }
+
+    .tag-pill--mint {
+      background: #DCF8F2;
+      color: #0E6E62;
+      border: 2.5px solid #8AE0D2;
+    }
+
+    .tag-pill--soon {
+      background: #FFF7D4;
+      color: #946308;
+      border: 2.5px solid #F6D258;
+    }
+
+    /* ---------- Character Medallions ---------- */
+    .medallion-pair {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(8px, 1.4vh, 18px) 0;
+      min-height: clamp(134px, 17vw, 198px);
+    }
+
+    .medallion {
+      position: relative;
+      width: clamp(124px, 15.5vw, 188px);
+      height: clamp(124px, 15.5vw, 188px);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFF4E6;
+      box-shadow: 0 12px 24px rgba(43, 52, 82, 0.13);
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .medallion--left {
+      transform: rotate(-2.5deg);
+      z-index: 2;
+    }
+
+    .medallion--right {
+      margin-left: clamp(-24px, -2vw, -14px);
+      transform: rotate(2.5deg);
+      z-index: 1;
+    }
+
+    @media (hover: hover) {
+      .lesson-card:hover .medallion--left {
+        transform: rotate(-4deg) scale(1.03);
+      }
+      .lesson-card:hover .medallion--right {
+        transform: rotate(4deg) scale(1.03);
+      }
+    }
+
+    .medallion--orange {
+      border: 4.5px solid #FFBE7D;
+    }
+
+    .medallion--mint {
+      border: 4.5px solid #7EDFD0;
+    }
+
+    .medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .letter-tiles {
+      position: absolute;
+      right: -10px;
+      bottom: -8px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .letter-tile {
+      width: clamp(34px, 3.6vw, 42px);
+      height: clamp(34px, 3.6vw, 42px);
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 2.5px solid #8CE0D3;
+      box-shadow: 0 4px 0 #48B4A4, 0 6px 12px rgba(30, 148, 133, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      font-weight: 700;
+    }
+
+    .letter-tile:nth-child(1) { color: #E26B2B; transform: rotate(-6deg); }
+    .letter-tile:nth-child(2) { color: #229285; transform: translateY(-4px) rotate(2deg); }
+    .letter-tile:nth-child(3) { color: #4A68C8; transform: rotate(6deg); }
+
+    /* ---------- Card Typography & CTA ---------- */
+    .card-copy {
+      max-width: 94%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: clamp(14px, 2vh, 22px);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.55vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: clamp(0.96rem, 1.3vw, 1.12rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 38ch;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: clamp(210px, 22vw, 276px);
+      min-height: 64px;
+      padding: 14px 30px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: clamp(1.18rem, 1.65vw, 1.44rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .cta-pill--orange {
+      background: var(--orange-btn);
+      box-shadow: 0 7px 0 #CE631A, 0 12px 22px rgba(255, 139, 61, 0.28);
+    }
+
+    .cta-pill--mint {
+      background: var(--mint-btn);
+      box-shadow: 0 7px 0 #177F72, 0 12px 22px rgba(46, 184, 166, 0.24);
+    }
+
+    .cta-pill--ready {
+      background: #23B29E;
+    }
+
+    /* ---------- Subtle Footer Attribution ---------- */
+    .credit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-bottom: 2px;
+    }
+
+    .music-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(167, 198, 214, 0.55);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5E6B84;
+      backdrop-filter: blur(4px);
+    }
+
+    .replay-intro {
+      -webkit-appearance: none;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(167, 198, 214, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5E6B84;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .replay-intro:active {
+      transform: translateY(2px);
+    }
+
+    /* ---------- Coming Soon Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(34, 43, 69, 0.48);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #FFFDF9;
+      border: 4px solid #7AD9CA;
+      border-radius: 32px;
+      box-shadow: 0 12px 0 #1E9485, 0 28px 60px rgba(24, 34, 62, 0.28);
+      padding: 28px 26px 26px;
+      text-align: center;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-avatar {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFF4E6;
+      border: 4px solid #8CE0D3;
+      box-shadow: 0 8px 18px rgba(30, 148, 133, 0.16);
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      appearance: none;
+      text-decoration: none;
+      min-height: 54px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .modal-btn:active {
+      transform: translateY(4px);
+    }
+
+    .modal-btn--primary {
+      background: var(--orange-btn);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #CE631A;
+    }
+
+    .modal-btn--close {
+      background: #E8F8F5;
+      color: #13786B;
+      border: 2.5px solid #88DDD0;
+      box-shadow: 0 5px 0 #269B8C;
+    }
+
+    /* ---------- Touch Sparkle Feedback ---------- */
+    .sparkle {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 40;
+      animation: sparkleBurst 0.55s ease-out forwards;
+    }
+
+    /* ---------- Opening Animation: "เปิดสมุดภาพ" ----------
+       ขนาดทั้งหมดใช้หน่วย --u = 1% ของกรอบ 16:9 กลางจอ (สคริปต์ภาพเปิดเป็นผู้กำหนดค่า) */
+    #intro {
+      display: none;
+    }
+
+    .i-skylayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    html.intro-on,
+    html.intro-on body {
+      overflow: hidden;
+    }
+
+    html.intro-on .stage-shell {
+      visibility: hidden;
+    }
+
+    html.intro-on .floating-glyph {
+      opacity: 0;
+    }
+
+    html.intro-on .lesson-card,
+    html.intro-on .medallion,
+    html.intro-on .pill-btn {
+      transition: none !important;
+    }
+
+    html.intro-on #intro {
+      --u: min(1vw, 1.7778vh);
+      display: block;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 60;
+      overflow: hidden;
+      overflow: clip;
+      font-family: var(--font-display);
+      color: var(--ink);
+      line-height: 1.2;
+      -webkit-perspective: 220vw;
+      perspective: 220vw;
+    }
+
+    #intro .i-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #intro .i-box {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(var(--u) * 100);
+      height: calc(var(--u) * 56.25);
+      margin-left: calc(var(--u) * -50);
+      margin-top: calc(var(--u) * -28.125);
+    }
+
+    #intro .i-box > *,
+    #intro .i-layer > * {
+      position: absolute;
+    }
+
+    #intro .i-sky { z-index: 1; }
+    #intro .i-stage { z-index: 2; pointer-events: none; }
+    #intro .i-fx { z-index: 3; }
+
+    /* หน้ากระดาษแรก (โลโก้หน่วยงาน) */
+    #intro .i-paper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      background: #FFFFFF;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      box-shadow: inset calc(var(--u) * 1.6) 0 calc(var(--u) * 2) calc(var(--u) * -1.6) rgba(0, 0, 0, 0.14);
+    }
+
+    #intro .i-tex,
+    #intro .i-shade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #intro .i-tex {
+      background-image: radial-gradient(rgba(170, 150, 110, 0.12) calc(var(--u) * 0.09), transparent calc(var(--u) * 0.12));
+      background-size: calc(var(--u) * 1.1) calc(var(--u) * 1.1);
+    }
+
+    #intro .i-shade {
+      background: linear-gradient(90deg, rgba(45, 49, 66, 0.05), rgba(45, 49, 66, 0.4));
+      opacity: 0;
+    }
+
+    #intro .i-curl {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 8vw;
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(45, 49, 66, 0), rgba(45, 49, 66, 0.22), rgba(45, 49, 66, 0));
+    }
+
+    #intro .i-cred {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #intro .i-cred--a {
+      left: calc(var(--u) * 14);
+      top: calc(var(--u) * 13);
+      width: calc(var(--u) * 26);
+    }
+
+    #intro .i-cred--b {
+      left: calc(var(--u) * 60);
+      top: calc(var(--u) * 19.4);
+      width: calc(var(--u) * 30);
+    }
+
+    #intro .i-lbl {
+      margin-bottom: calc(var(--u) * 1);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: calc(var(--u) * 1.9);
+      color: var(--ink-soft);
+      opacity: 0;
+    }
+
+    #intro .i-seal {
+      position: relative;
+      width: calc(var(--u) * 26);
+      height: calc(var(--u) * 26);
+      opacity: 0;
+    }
+
+    #intro .i-seal img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #intro .i-shine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 58%) 100% 0 / 250% 100% no-repeat;
+      -webkit-mask: url("Srinakharinwirot_Logo_TH_Color.png") center / contain no-repeat;
+      mask: url("Srinakharinwirot_Logo_TH_Color.png") center / contain no-repeat;
+    }
+
+    #intro .i-ring {
+      left: calc(var(--u) * 16);
+      top: calc(var(--u) * 18.3);
+      width: calc(var(--u) * 22);
+      height: calc(var(--u) * 22);
+      border-radius: 50%;
+      border: calc(var(--u) * 0.5) solid #DA2128;
+      opacity: 0;
+    }
+
+    #intro .i-dust {
+      left: calc(var(--u) * 26.45);
+      top: calc(var(--u) * 28.75);
+      width: calc(var(--u) * 1.1);
+      height: calc(var(--u) * 1.1);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    #intro .i-rule {
+      left: calc(var(--u) * 51);
+      top: calc(var(--u) * 18);
+      width: calc(var(--u) * 0.25);
+      height: calc(var(--u) * 23);
+      background: #ECE6DA;
+      opacity: 0;
+    }
+
+    #intro .i-fdn {
+      position: relative;
+      width: calc(var(--u) * 26.5);
+      height: calc(var(--u) * 13.7);
+      opacity: 0;
+    }
+
+    #intro .i-fmw {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #intro .i-fdn img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 40);
+      max-width: none;
+      height: auto;
+    }
+
+    #intro .i-fm {
+      -webkit-clip-path: inset(0% 62% 0% 0%);
+      clip-path: inset(0% 62% 0% 0%);
+    }
+
+    #intro .i-fw {
+      -webkit-clip-path: inset(0% 35% 0% 38%);
+      clip-path: inset(0% 35% 0% 38%);
+    }
+
+    #intro .i-seed {
+      left: calc(var(--u) * 69.925);
+      top: calc(var(--u) * 29.05);
+      width: calc(var(--u) * 0.55);
+      height: calc(var(--u) * 1.5);
+      border-radius: calc(var(--u) * 0.3);
+      background: #1D3FC9;
+      opacity: 0;
+    }
+
+    /* ปุ่ม "แตะเพื่อเริ่ม" */
+    #intro .i-gate {
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #intro .i-go {
+      position: relative;
+      border: 0;
+      border-radius: var(--radius-pill);
+      padding: calc(var(--u) * 2.2) calc(var(--u) * 5.4);
+      background: linear-gradient(#FF9457, #F26D21);
+      box-shadow: 0 calc(var(--u) * 1) 0 #BD4A09;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(var(--u) * 4.4);
+      line-height: 1.2;
+      color: #FFFFFF;
+      cursor: pointer;
+      animation: introBreathe 1.6s ease-in-out infinite;
+    }
+
+    #intro .i-go:focus-visible {
+      outline: 4px solid #1E9485;
+      outline-offset: 6px;
+    }
+
+    #intro .i-rip {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(var(--u) * 42);
+      height: calc(var(--u) * 10.6);
+      margin-left: calc(var(--u) * -21);
+      margin-top: calc(var(--u) * -5.3);
+      border-radius: var(--radius-pill);
+      border: calc(var(--u) * 0.5) solid rgba(242, 109, 33, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      animation: introRipple 1.8s ease-out infinite;
+    }
+
+    #intro .i-rip + .i-rip {
+      animation-delay: 0.9s;
+    }
+
+    #intro .i-gate.is-go .i-go {
+      animation: none;
+    }
+
+    #intro .i-gate.is-go .i-rip {
+      animation: none;
+      opacity: 0;
+    }
+
+    #intro .i-skip {
+      position: absolute;
+      z-index: 6;
+      top: 14px;
+      right: 14px;
+      min-height: 44px;
+      padding: 6px 20px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.92);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(15px, calc(var(--u) * 1.6), 26px);
+      color: #475569;
+      cursor: pointer;
+    }
+
+    /* ตัวละครและตัวอักษรบนทุ่งหญ้า */
+    #intro .i-ltr {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 8);
+      height: calc(var(--u) * 8);
+      opacity: 0;
+    }
+
+    #intro .i-tile {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: calc(var(--u) * 0.45) solid;
+      border-radius: calc(var(--u) * 1.8);
+      font-size: calc(var(--u) * 5);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    #intro .i-star {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 1.8);
+      height: calc(var(--u) * 1.8);
+      background: #FFC23D;
+      -webkit-clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      opacity: 0;
+    }
+
+    #intro .i-puff {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 3);
+      height: calc(var(--u) * 3);
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 calc(var(--u) * 0.3) rgba(190, 175, 150, 0.35);
+      opacity: 0;
+    }
+
+    #intro .i-fr {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 10);
+      height: calc(var(--u) * 10);
+      border-radius: 50%;
+      overflow: hidden;
+      border: calc(var(--u) * 0.6) solid #FFFFFF;
+      background: #FFF4E6;
+      box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) rgba(45, 49, 66, 0.18);
+      opacity: 0;
+    }
+
+    #intro .i-fr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #intro .i-bub {
+      padding: calc(var(--u) * 0.7) calc(var(--u) * 1.6);
+      border: calc(var(--u) * 0.35) solid var(--ink);
+      border-radius: calc(var(--u) * 2);
+      background: #FFFFFF;
+      box-shadow: 0 calc(var(--u) * 0.5) 0 rgba(45, 49, 66, 0.15);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: calc(var(--u) * 1.8);
+      line-height: 1.35;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    #intro .i-bub::after {
+      content: '';
+      position: absolute;
+      bottom: calc(var(--u) * -1.15);
+      left: calc(var(--u) * 9);
+      width: calc(var(--u) * 1.8);
+      height: calc(var(--u) * 1.8);
+      background: #FFFFFF;
+      border-right: calc(var(--u) * 0.35) solid var(--ink);
+      border-bottom: calc(var(--u) * 0.35) solid var(--ink);
+      transform: rotate(45deg);
+    }
+
+    #intro .i-say {
+      left: calc(var(--u) * 1.5);
+      top: calc(var(--u) * 25.2);
+      transform-origin: 45% 100%;
+    }
+
+    #intro .i-bark {
+      left: calc(var(--u) * 83.5);
+      top: calc(var(--u) * 25.4);
+      border-color: #B94E0A;
+      font-family: var(--font-display);
+      font-size: calc(var(--u) * 2.2);
+      color: #B94E0A;
+      transform-origin: 25% 100%;
+    }
+
+    #intro .i-bark::after {
+      left: calc(var(--u) * 2);
+      border-color: #B94E0A;
+    }
+
+    #intro .i-banner {
+      left: 50%;
+      top: 0;
+      z-index: 1;
+      padding: calc(var(--u) * 1.7) calc(var(--u) * 3.5);
+      font-size: calc(var(--u) * 4.2);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: var(--ink);
+      opacity: 0;
+    }
+
+    #intro .i-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      border: calc(var(--u) * 0.5) solid #FFD166;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      box-shadow: 0 calc(var(--u) * 0.7) 0 #E6AD2E;
+    }
+
+    #intro .i-bird {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 3);
+      height: calc(var(--u) * 1.5);
+      fill: none;
+      stroke: #5A6075;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    #intro .i-cf {
+      left: 0;
+      top: 0;
+      width: calc(var(--u) * 0.9);
+      height: calc(var(--u) * 1.7);
+      border-radius: calc(var(--u) * 0.2);
+      opacity: 0;
+    }
+
+    /* โหมดนิ่ง: แสดงโลโก้เฉยๆ แล้วค่อยๆ จางเข้าหน้าเมนู */
+    #intro.is-static .i-lbl,
+    #intro.is-static .i-seal,
+    #intro.is-static .i-rule,
+    #intro.is-static .i-fdn {
+      opacity: 1;
+    }
+
+    #intro.is-static .i-gate {
+      display: none;
+    }
+
+    @keyframes introRipple {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    @keyframes introBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(22px); }
+    }
+
+    @keyframes glyphFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes sparkleBurst {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+    }
+
+    /* ---------- Responsive Adjustments ---------- */
+    @media (max-width: 980px) {
+      .top-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .top-spacer {
+        display: none;
+      }
+      .top-controls {
+        justify-self: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+      .lesson-card {
+        min-height: 330px;
+      }
+      .medallion {
+        width: clamp(112px, 26vw, 152px);
+        height: clamp(112px, 26vw, 152px);
+      }
+      .medallion-pair {
+        min-height: 120px;
+      }
+    }
+
+    @media (max-height: 700px) and (min-width: 861px) {
+      .stage-shell {
+        padding-top: 10px;
+        padding-bottom: 8px;
+        gap: 10px;
+      }
+      .hero-title {
+        font-size: clamp(1.7rem, 2.9vw, 2.45rem);
+      }
+      .lesson-card {
+        min-height: clamp(335px, 60vh, 430px);
+        padding: 16px 24px 20px;
+      }
+      .medallion {
+        width: clamp(106px, 13.5vw, 146px);
+        height: clamp(106px, 13.5vw, 146px);
+      }
+      .medallion-pair {
+        min-height: 118px;
+        margin: 6px 0;
+      }
+      .card-copy {
+        margin-bottom: 10px;
+      }
+      .cta-pill {
+        min-height: 54px;
+        padding: 10px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-orb,
+      .sun-orb::before,
+      .cloud,
+      .floating-glyph,
+      .sparkle,
+      #intro .i-go,
+      #intro .i-rip {
+        animation: none !important;
+      }
+      .lesson-card,
+      .pill-btn,
+      .medallion,
+      .modal-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ภาพเปิด "เปิดสมุดภาพ": แก้ชื่อหน่วยงานและคำว่า พัฒนาโดย / สนับสนุนโดย ได้ที่นี่ -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="ภาพเปิด ห้องเรียนภาษาไทยแสนสนุก">
+    <div class="i-layer i-sky" aria-hidden="true"></div>
+    <div class="i-box i-stage" aria-hidden="true">
+      <div class="i-bub i-say">สวัสดีจ้า!<br>มาเรียนภาษาไทยกันเถอะ</div>
+      <div class="i-bub i-bark">โฮ่ง!</div>
+      <div class="i-banner"><i class="i-pill" aria-hidden="true"></i>ห้องเรียนภาษาไทยแสนสนุก</div>
+    </div>
+    <div class="i-layer i-fx" aria-hidden="true"></div>
+    <div class="i-curl" aria-hidden="true"></div>
+    <div class="i-paper">
+      <div class="i-tex" aria-hidden="true"></div>
+      <div class="i-box">
+        <div class="i-cred i-cred--a">
+          <span class="i-lbl">พัฒนาโดย</span>
+          <div class="i-seal">
+            <img src="Srinakharinwirot_Logo_TH_Color.png" alt="มหาวิทยาลัยศรีนครินทรวิโรฒ" draggable="false">
+            <i class="i-shine" aria-hidden="true"></i>
+          </div>
+        </div>
+        <i class="i-ring" aria-hidden="true"></i>
+        <div class="i-rule" aria-hidden="true"></div>
+        <div class="i-cred i-cred--b">
+          <span class="i-lbl">สนับสนุนโดย</span>
+          <div class="i-fdn">
+            <div class="i-fmw"><img class="i-fm" src="Foundation%20Logo.png" alt="Suthirat Yoovidhya Foundation" draggable="false"></div>
+            <img class="i-fw" src="Foundation%20Logo.png" alt="" draggable="false">
+          </div>
+        </div>
+        <div class="i-gate">
+          <i class="i-rip" aria-hidden="true"></i>
+          <i class="i-rip" aria-hidden="true"></i>
+          <button class="i-go" type="button">แตะเพื่อเริ่ม ▶</button>
+        </div>
+      </div>
+      <div class="i-shade" aria-hidden="true"></div>
+    </div>
+    <button class="i-skip" type="button">ข้าม ›</button>
+  </div>
+
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <span class="floating-glyph glyph-1">ก</span>
+    <span class="floating-glyph glyph-2">ข</span>
+    <span class="floating-glyph glyph-3">ค</span>
+    <span class="floating-glyph glyph-4">ง</span>
+    <span class="floating-glyph glyph-5">จ</span>
+    <div class="meadow">
+      <div class="hill hill-far"></div>
+      <div class="hill hill-mid"></div>
+      <div class="hill hill-near"></div>
+      <span class="meadow-flower flower-1"></span>
+      <span class="meadow-flower flower-2"></span>
+      <span class="meadow-flower flower-3"></span>
+      <span class="meadow-flower flower-4"></span>
+    </div>
+  </div>
+
+  <div class="stage-shell">
+    <header class="top-bar">
+      <div class="top-spacer" aria-hidden="true"></div>
+
+      <div class="hero-heading">
+        <h1 class="hero-title">ห้องเรียนภาษาไทยแสนสนุก</h1>
+        <p class="hero-subtitle">แตะเลือกบทเรียนที่หนูอยากเรียนได้เลย!</p>
+      </div>
+
+      <div class="top-controls">
+        <button id="musicToggle" class="pill-btn pill-btn--music" type="button" aria-pressed="true">
+          <span id="musicIcon" aria-hidden="true">🎵</span>
+          <span id="musicLabel">เพลง: เปิด</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="menu-stage" aria-label="เมนูบทเรียนหลัก">
+      <div class="menu-grid">
+        <a
+          id="menu-vocab"
+          class="lesson-card lesson-card--vocab"
+          href="1 คำศัพท์พื้นฐาน/index.html"
+          draggable="false"
+        >
+          <div class="card-header">
+            <div class="card-badges">
+              <span class="tag-pill tag-pill--orange">บทเรียนที่ 1</span>
+            </div>
+          </div>
+
+          <div class="medallion-pair">
+            <div class="medallion medallion--orange medallion--left">
+              <img
+                src="1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ใบพลู.png"
+                alt="ใบพลู"
+                style="object-position: center 12%;"
+                draggable="false"
+              >
+            </div>
+            <div class="medallion medallion--orange medallion--right">
+              <img
+                src="1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/เจ้าแต้ม.png"
+                alt="เจ้าแต้ม"
+                style="object-position: center 35%;"
+                draggable="false"
+              >
+            </div>
+          </div>
+
+          <div class="card-copy">
+            <h2 class="card-title">เรียนรู้คำศัพท์พื้นฐาน</h2>
+            <p class="card-desc">ผจญภัยกับใบพลูและเพื่อนๆ เรียนรู้คำศัพท์ 24 เล่ม และเกมสวนสนุกคำศัพท์</p>
+          </div>
+
+          <span class="cta-pill cta-pill--orange">เริ่มเรียนเลย ▶</span>
+        </a>
+
+        <a
+          id="menu-grammar"
+          class="lesson-card lesson-card--grammar"
+          href="2 ไวยกรณ์พื้นฐาน/index.html"
+          draggable="false"
+        >
+          <div class="card-header">
+            <div class="card-badges">
+              <span class="tag-pill tag-pill--mint">บทเรียนที่ 2</span>
+              <span id="grammarSoonTag" class="tag-pill tag-pill--soon" hidden>✨ เร็วๆ นี้</span>
+            </div>
+          </div>
+
+          <div class="medallion-pair">
+            <div class="medallion medallion--mint medallion--left">
+              <img
+                src="1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ครูดาว.png"
+                alt="ครูดาว"
+                style="object-position: center 12%;"
+                draggable="false"
+              >
+            </div>
+            <div class="medallion medallion--mint medallion--right">
+              <img
+                src="1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ต้นกล้า.png"
+                alt="ต้นกล้า"
+                style="object-position: center 12%;"
+                draggable="false"
+              >
+            </div>
+            <div class="letter-tiles" aria-hidden="true">
+              <span class="letter-tile">ก</span>
+              <span class="letter-tile">ข</span>
+              <span class="letter-tile">ค</span>
+            </div>
+          </div>
+
+          <div class="card-copy">
+            <h2 class="card-title">เรียนรู้ไวยากรณ์พื้นฐาน</h2>
+            <p class="card-desc">สนุกกับพยัญชนะ สระ วรรณยุกต์ และแต่งประโยคกับครูดาว</p>
+          </div>
+
+          <span id="grammarCta" class="cta-pill cta-pill--mint cta-pill--ready">เริ่มเรียนเลย ▶</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="credit-footer">
+      <p class="music-credit">🎵 Music track: Happy Feet by Aetheric · Source: https://freetouse.com/music · Free To Use Music for Video</p>
+      <button id="introReplay" class="replay-intro" type="button">▶ ดูภาพเปิดอีกครั้ง</button>
+    </footer>
+  </div>
+
+  <div
+    id="comingSoonModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card">
+      <div class="modal-avatar">
+        <img
+          src="1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ครูดาว.png"
+          alt="ครูดาว"
+          draggable="false"
+        >
+      </div>
+      <h2 id="modalTitle" class="modal-title">บทเรียนไวยากรณ์กำลังมาเร็วๆ นี้!</h2>
+      <p class="modal-text">
+        ครูดาวและเพื่อนๆ กำลังเตรียมห้องเรียนพยัญชนะ สระ และแต่งประโยคแสนสนุกให้อยู่นะจ๊ะ
+        ระหว่างรอ ลองไปผจญภัยที่บทเรียนคำศัพท์พื้นฐานก่อนได้เลย!
+      </p>
+      <div class="modal-actions">
+        <a id="modalVocabLink" class="modal-btn modal-btn--primary" href="1 คำศัพท์พื้นฐาน/index.html" draggable="false">
+          ไปเรียนคำศัพท์พื้นฐาน ▶
+        </a>
+        <button id="closeModalBtn" class="modal-btn modal-btn--close" type="button">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bgm.js"></script>
+  <script>
+    // กำหนดลิงก์ปลายทางของบทเรียนหลัก (ใส่ลิงก์บทเรียนไวยากรณ์ที่ grammar เมื่อพร้อม)
+    const LESSON_LINKS = {
+      vocab: '1 คำศัพท์พื้นฐาน/index.html',
+      grammar: '2 ไวยกรณ์พื้นฐาน/index.html'
+    };
+
+    const menuVocab = document.getElementById('menu-vocab');
+    const menuGrammar = document.getElementById('menu-grammar');
+    const grammarSoonTag = document.getElementById('grammarSoonTag');
+    const grammarCta = document.getElementById('grammarCta');
+    const modalVocabLink = document.getElementById('modalVocabLink');
+    const comingSoonModal = document.getElementById('comingSoonModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const musicToggle = document.getElementById('musicToggle');
+
+    function spawnSparkles(x, y, palette) {
+      const colors = palette || ['#FF9642', '#FFD166', '#4ECDC4', '#A78BFA'];
+      for (let i = 0; i < 6; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle';
+        const angle = (Math.PI * 2 * i) / 6;
+        const distance = 24 + Math.random() * 20;
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+        dot.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 580);
+      }
+    }
+
+    function configureLessonLinks() {
+      menuVocab.href = LESSON_LINKS.vocab;
+      modalVocabLink.href = LESSON_LINKS.vocab;
+
+      const hasGrammarLink = Boolean(LESSON_LINKS.grammar && LESSON_LINKS.grammar.trim());
+      if (hasGrammarLink) {
+        menuGrammar.href = LESSON_LINKS.grammar.trim();
+        grammarSoonTag.hidden = true;
+        grammarCta.textContent = 'เริ่มเรียนเลย ▶';
+        grammarCta.classList.add('cta-pill--ready');
+      } else {
+        menuGrammar.href = '#coming-soon';
+        grammarSoonTag.hidden = false;
+        grammarCta.textContent = 'เร็วๆ นี้ ✨';
+        grammarCta.classList.remove('cta-pill--ready');
+      }
+    }
+
+    function openComingSoonModal() {
+      comingSoonModal.classList.add('is-open');
+    }
+
+    function closeComingSoonModal() {
+      comingSoonModal.classList.remove('is-open');
+    }
+
+    musicToggle.addEventListener('click', (event) => {
+      spawnSparkles(event.clientX, event.clientY, ['#9E7CF0', '#C4AEF7', '#FFD166']);
+    });
+
+    document.querySelectorAll('.lesson-card, .pill-btn').forEach((el) => {
+      el.addEventListener('pointerdown', () => el.classList.add('is-pressed'));
+      el.addEventListener('pointerup', () => el.classList.remove('is-pressed'));
+      el.addEventListener('pointerleave', () => el.classList.remove('is-pressed'));
+      el.addEventListener('pointercancel', () => el.classList.remove('is-pressed'));
+    });
+
+    menuVocab.addEventListener('click', (event) => {
+      if (event.clientX || event.clientY) {
+        spawnSparkles(event.clientX, event.clientY, ['#FF8B3D', '#FFB36B', '#FFD166']);
+      }
+    });
+
+    menuGrammar.addEventListener('click', (event) => {
+      const hasGrammarLink = Boolean(LESSON_LINKS.grammar && LESSON_LINKS.grammar.trim());
+      if (event.clientX || event.clientY) {
+        spawnSparkles(event.clientX, event.clientY, ['#2EB8A6', '#6DD5C5', '#FFE066']);
+      }
+      if (!hasGrammarLink) {
+        event.preventDefault();
+        openComingSoonModal();
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      closeComingSoonModal();
+    });
+
+    comingSoonModal.addEventListener('click', (event) => {
+      if (event.target === comingSoonModal) {
+        closeComingSoonModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && comingSoonModal.classList.contains('is-open')) {
+        closeComingSoonModal();
+      }
+    });
+
+    configureLessonLinks();
+  </script>
+  <script>
+    /* =========================================================
+       ภาพเปิด "เปิดสมุดภาพ" (ประมาณ 10 วินาที ก่อนแสดงหน้าเมนู)
+       - VOICE_FILE: ใส่ไฟล์เสียงพูด "สวัสดีจ้า! มาเรียนภาษาไทยกันเถอะ" ที่อัดไว้ เช่น 'intro/greeting.mp3'
+         ถ้าเว้นว่าง จะใช้เสียงอ่านภาษาไทยของเครื่อง (ถ้าเครื่องไม่มีเสียงภาษาไทย จะข้ามเสียงพูดไป)
+       - เสียงประกอบจะเงียบด้วย ถ้าปุ่ม "เพลง" ของหน้าเมนูปิดอยู่
+       - ความถี่ในการเล่น ตั้งค่าได้ที่สคริปต์ในส่วน <head>
+       ========================================================= */
+    (function () {
+      'use strict';
+
+      var VOICE_FILE = '';
+      var GSAP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
+      var LOAD_TIMEOUT = 2500;
+      var GREETING = 'สวัสดีจ้า! มาเรียนภาษาไทยกันเถอะ';
+
+      window.__introAlive = true;
+
+      var root = document.documentElement;
+      var intro = document.getElementById('intro');
+      var replayBtn = document.getElementById('introReplay');
+      if (!intro) {
+        root.classList.remove('intro-on');
+        root.classList.remove('intro-calm');
+        return;
+      }
+      var TEMPLATE = intro.innerHTML;
+
+      function toArr(list) { return Array.prototype.slice.call(list || []); }
+      function q(sel) { return intro.querySelector(sel); }
+      function qa(sel) { return toArr(intro.querySelectorAll(sel)); }
+      function present(list) { return list.filter(function (el) { return !!el; }); }
+
+      /* ---------- ส่วนของหน้าเมนูที่ภาพเปิดจะพาไปวางให้พอดี ---------- */
+      var shell = document.querySelector('.stage-shell');
+      var title = document.querySelector('.hero-title');
+      var subtitle = document.querySelector('.hero-subtitle');
+      var controls = document.querySelector('.top-controls');
+      var footer = document.querySelector('.credit-footer');
+      var cards = toArr(document.querySelectorAll('.lesson-card'));
+      var glyphs = toArr(document.querySelectorAll('.floating-glyph'));
+      var medImgs = toArr(document.querySelectorAll('.menu-grid .medallion img'));
+      var backdrop = document.querySelector('.sky-backdrop');
+      var meadow = document.querySelector('.sky-backdrop .meadow');
+      var hillFar = document.querySelector('.sky-backdrop .hill-far');
+      var hillMid = document.querySelector('.sky-backdrop .hill-mid');
+      var sky = { sun: null, cloudL: null, cloudR: null };
+
+      var LT = ['ก', 'ข', 'ค', 'ง', 'จ'];
+      var LC = ['#FF8243', '#27B3A1', '#F4B432', '#D96B49', '#1E9485'];
+      var FR = ['baiplu', 'tonkla', 'mali', 'pan', 'kruda', 'taem'];
+      var FR_NAMES = ['ใบพลู', 'ต้นกล้า', 'มะลิ', 'ปั้น', 'ครูดาว', 'เจ้าแต้ม'];
+      var CONF = ['#FF8243', '#27B3A1', '#FFD166', '#E85D75', '#5B8DEF', '#82C55B'];
+      var DUST = ['#DA2128', '#F4B432', '#6B6E76'];
+      var X3 = [18, 32, 46, 60, 74], Y3 = [19, 16, 20, 16, 19];
+      var X4 = [6, 18, 76, 88, 46], Y4 = [10, 3, 3, 10, 2];
+      var FX4 = [10, 24, 38, 52, 66, 80], FY4 = [33, 30.5, 29, 29, 30.5, 33];
+      var END = 10.5;
+
+      var state = 'idle'; /* idle | gate | loading | playing | calm | leaving | done */
+      var tl = null, u = 10, lastW = 0, lastH = 0, calmTimer = 0;
+
+      function isActive() {
+        return state === 'gate' || state === 'loading' || state === 'playing' || state === 'calm';
+      }
+
+      /* ---------- เสียงประกอบ (สังเคราะห์ในเบราว์เซอร์ ไม่ต้องใช้ไฟล์เสียง) ---------- */
+      var ac = null, out = null, noise = null, soundOn = true, srcs = [];
+      var thaiVoice = null, voiceEl = null, voicesPrimed = false;
+
+      function ctx() {
+        if (!ac) {
+          var C = window.AudioContext || window.webkitAudioContext;
+          if (!C) return null;
+          try { ac = new C(); } catch (e) { return null; }
+          var comp = ac.createDynamicsCompressor();
+          out = ac.createGain();
+          out.gain.value = 0.8;
+          out.connect(comp);
+          comp.connect(ac.destination);
+        }
+        if (ac.state === 'suspended' && ac.resume) {
+          try { ac.resume(); } catch (e) {}
+        }
+        return ac;
+      }
+
+      function noiseBuf() {
+        if (!noise) {
+          noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+          var d = noise.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        return noise;
+      }
+
+      function keep(n) {
+        srcs.push(n);
+        n.onended = function () {
+          var k = srcs.indexOf(n);
+          if (k > -1) srcs.splice(k, 1);
+        };
+      }
+
+      function tone(f, at, dur, type, g, f2) {
+        var o = ac.createOscillator(), v = ac.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(f, at);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + dur);
+        v.gain.setValueAtTime(0.0001, at);
+        v.gain.exponentialRampToValueAtTime(g, at + 0.012);
+        v.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        o.connect(v);
+        v.connect(out);
+        o.start(at);
+        o.stop(at + dur + 0.03);
+        keep(o);
+      }
+
+      function hiss(at, dur, g, type, f1, f2, Q) {
+        var s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain();
+        s.buffer = noiseBuf();
+        b.type = type;
+        b.Q.value = Q || 1;
+        b.frequency.setValueAtTime(f1, at);
+        b.frequency.exponentialRampToValueAtTime(f2, at + dur);
+        v.gain.setValueAtTime(0.0001, at);
+        v.gain.exponentialRampToValueAtTime(g, at + dur * 0.3);
+        v.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        s.connect(b);
+        b.connect(v);
+        v.connect(out);
+        s.start(at);
+        s.stop(at + dur + 0.03);
+        keep(s);
+      }
+
+      var NOTES = [523.25, 587.33, 659.25, 783.99, 880];
+      var SND = {
+        tap: function (t) { tone(660, t, 0.09, 'sine', 0.25, 1320); tone(1320, t + 0.03, 0.08, 'sine', 0.1); },
+        stamp: function (t) { tone(150, t, 0.4, 'sine', 0.7, 42); tone(90, t, 0.25, 'triangle', 0.25, 40); hiss(t, 0.16, 0.35, 'lowpass', 1200, 180, 0.7); },
+        ting: function (t) { tone(2093, t, 0.7, 'sine', 0.14); tone(3136, t + 0.07, 0.6, 'sine', 0.08); tone(4186, t + 0.14, 0.5, 'sine', 0.05); },
+        shimmer: function (t) { for (var i = 0; i < 9; i++) tone(1600 + Math.random() * 2600, t + i * 0.055, 0.4, 'sine', 0.06); },
+        swipe: function (t) { hiss(t, 0.4, 0.12, 'bandpass', 700, 3200, 1.5); },
+        flip: function (t) { hiss(t, 0.5, 0.4, 'bandpass', 500, 2400, 0.9); hiss(t + 0.38, 0.12, 0.3, 'highpass', 2500, 5000, 0.7); },
+        chirp: function (t) { tone(2800, t, 0.08, 'sine', 0.09, 4200); tone(2800, t + 0.14, 0.08, 'sine', 0.09, 4200); tone(3600, t + 0.3, 0.14, 'sine', 0.08, 2500); },
+        mar: function (t, i) { var f = NOTES[i]; tone(f, t, 0.6, 'sine', 0.3); tone(f * 4, t, 0.1, 'sine', 0.07); tone(f * 2, t, 0.25, 'triangle', 0.05); },
+        whoosh: function (t) { hiss(t, 0.45, 0.3, 'bandpass', 300, 2600, 1.1); },
+        boing: function (t) { tone(170, t, 0.14, 'sine', 0.3, 430); tone(430, t + 0.12, 0.4, 'sine', 0.16, 250); },
+        pop: function (t, i) { tone(400 + i * 90, t, 0.13, 'sine', 0.28, 900 + i * 160); },
+        bark: function (t) {
+          [0, 0.2].forEach(function (d) {
+            var o = ac.createOscillator(), b = ac.createBiquadFilter(), v = ac.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(560, t + d);
+            o.frequency.exponentialRampToValueAtTime(260, t + d + 0.13);
+            b.type = 'lowpass';
+            b.frequency.value = 1600;
+            v.gain.setValueAtTime(0.0001, t + d);
+            v.gain.exponentialRampToValueAtTime(0.28, t + d + 0.015);
+            v.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.16);
+            o.connect(b);
+            b.connect(v);
+            v.connect(out);
+            o.start(t + d);
+            o.stop(t + d + 0.2);
+            keep(o);
+            hiss(t + d, 0.08, 0.12, 'bandpass', 1500, 900, 2);
+          });
+        },
+        tada: function (t) {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, t + i * 0.08, 1.1 - i * 0.1, 'triangle', 0.16); });
+          tone(2093, t + 0.32, 0.8, 'sine', 0.05);
+        },
+        confetti: function (t) { for (var i = 0; i < 10; i++) hiss(t + Math.random() * 0.6, 0.04, 0.08, 'highpass', 3000, 6000, 0.7); }
+      };
+
+      function findThaiVoice() {
+        try {
+          var list = window.speechSynthesis.getVoices() || [];
+          for (var i = 0; i < list.length; i++) {
+            if (/^th/i.test(list[i].lang || '')) return list[i];
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function primeVoices() {
+        if (voicesPrimed || VOICE_FILE || !('speechSynthesis' in window)) return;
+        voicesPrimed = true;
+        thaiVoice = findThaiVoice();
+        var sync = function () { thaiVoice = findThaiVoice(); };
+        try {
+          if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', sync);
+          else window.speechSynthesis.onvoiceschanged = sync;
+        } catch (e) {}
+      }
+
+      function speak() {
+        if (VOICE_FILE) {
+          if (!voiceEl) return;
+          try {
+            voiceEl.muted = false;
+            voiceEl.currentTime = 0;
+            var p = voiceEl.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        var voice = thaiVoice || findThaiVoice();
+        if (!voice) return;
+        try {
+          var utter = new SpeechSynthesisUtterance(GREETING);
+          utter.lang = 'th-TH';
+          utter.voice = voice;
+          utter.rate = 1;
+          utter.pitch = 1.25;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      /* เรียกตอนผู้ใช้แตะ เพื่อให้เบราว์เซอร์ยอมเล่นเสียงหลังจากนั้นได้ */
+      function unlockAudio() {
+        soundOn = !window.UthaitaniBgm || window.UthaitaniBgm.getEnabled();
+        if (!soundOn) return;
+        var c = ctx();
+        if (c) {
+          try {
+            var s = c.createBufferSource();
+            s.buffer = c.createBuffer(1, 1, 22050);
+            s.connect(c.destination);
+            s.start(0);
+          } catch (e) {}
+        }
+        if (VOICE_FILE) {
+          try {
+            if (!voiceEl) voiceEl = new Audio(VOICE_FILE);
+            voiceEl.muted = true;
+            var p = voiceEl.play();
+            if (p && p.then) p.then(function () { voiceEl.pause(); }, function () {});
+            else voiceEl.pause();
+          } catch (e) {}
+        } else if ('speechSynthesis' in window && (thaiVoice || findThaiVoice())) {
+          try {
+            var warm = new SpeechSynthesisUtterance(' ');
+            warm.volume = 0;
+            window.speechSynthesis.speak(warm);
+          } catch (e) {}
+        }
+      }
+
+      function sfx(name, arg) {
+        if (!soundOn) return;
+        if (name === 'voice') { speak(); return; }
+        var c = ctx();
+        if (!c || !SND[name]) return;
+        try { SND[name](c.currentTime + 0.01, arg); } catch (e) {}
+      }
+
+      function hush() {
+        srcs.slice().forEach(function (n) { try { n.stop(); } catch (e) {} });
+        srcs = [];
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        if (voiceEl) { try { voiceEl.pause(); } catch (e) {} }
+      }
+
+      /* ---------- เตรียมฉาก ---------- */
+      function setUnit() {
+        lastW = window.innerWidth;
+        lastH = window.innerHeight;
+        u = Math.min(lastW, lastH * 16 / 9) / 100;
+        intro.style.setProperty('--u', u + 'px');
+      }
+
+      function rep(n, f) {
+        var s = '';
+        for (var i = 0; i < n; i++) s += f(i);
+        return s;
+      }
+
+      function addHTML(parent, before, html) {
+        if (!parent) return;
+        var tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        while (tmp.firstChild) parent.insertBefore(tmp.firstChild, before || null);
+      }
+
+      function fill() {
+        var pbox = q('.i-paper .i-box');
+        addHTML(q('.i-stage'), q('.i-say'),
+          rep(5, function (i) {
+            return '<div class="i-ltr"><div class="i-tile" style="color:' + LC[i] + ';border-color:' + LC[i] +
+              ';box-shadow:0 calc(var(--u) * 0.6) 0 ' + LC[i] + '">' + LT[i] + '</div></div>';
+          }) +
+          rep(15, function () { return '<i class="i-star"></i>'; }) +
+          rep(4, function () { return '<i class="i-puff"></i>'; }) +
+          rep(6, function (i) { return '<div class="i-fr"><img src="intro/' + FR[i] + '.jpg" alt="" draggable="false"></div>'; }));
+        addHTML(pbox, q('.i-rule'), rep(12, function (i) { return '<i class="i-dust" style="background:' + DUST[i % 3] + '"></i>'; }));
+        addHTML(pbox, q('.i-gate'), rep(18, function () { return '<i class="i-seed"></i>'; }));
+        addHTML(q('.i-sky'), null, rep(2, function () {
+          return '<svg class="i-bird" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 4Q6 0 12 7Q18 0 23 4"/></svg>';
+        }));
+        addHTML(q('.i-fx'), null, rep(36, function (i) { return '<i class="i-cf" style="background:' + CONF[i % 6] + '"></i>'; }));
+      }
+
+      /* ห่อพระอาทิตย์และเมฆของหน้าเมนูไว้ในชั้นโปร่งใส เพื่อขยับได้โดยไม่ชนกับแอนิเมชันเดิม */
+      function wrapLayer(els) {
+        els = present(els);
+        if (!els.length) return null;
+        var first = els[0];
+        if (first.parentNode && first.parentNode.className === 'i-skylayer') return first.parentNode;
+        var layer = document.createElement('div');
+        layer.className = 'i-skylayer';
+        first.parentNode.insertBefore(layer, first);
+        els.forEach(function (el) { layer.appendChild(el); });
+        return layer;
+      }
+
+      function prepSky() {
+        if (!backdrop) return;
+        sky.sun = wrapLayer([backdrop.querySelector('.sun-orb')]);
+        sky.cloudL = wrapLayer([backdrop.querySelector('.cloud-1'), backdrop.querySelector('.cloud-3')]);
+        sky.cloudR = wrapLayer([backdrop.querySelector('.cloud-2')]);
+      }
+
+      function centerOf(el) {
+        var r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+
+      function angleOf(el) {
+        var m = window.getComputedStyle(el).transform || '';
+        var v = m.indexOf('matrix(') === 0 ? m.slice(7).match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) : null;
+        return v && v.length > 1 ? Math.atan2(parseFloat(v[1]), parseFloat(v[0])) * 180 / Math.PI : 0;
+      }
+
+      /* ---------- ไทม์ไลน์ (วินาที) ----------
+         0.45 กดปุ่ม | 0.8 ฉาก 1 โลโก้ | 3.6 ฉาก 2 พลิกหน้า | 5.0 ฉาก 3 ตัวอักษร
+         6.6 ฉาก 4 เพื่อนๆ ทักทาย | 8.4 ฉาก 5 ทุกอย่างบินเข้าที่ของหน้าเมนูจริง */
+      function build() {
+        var W = window.innerWidth, H = window.innerHeight;
+        var bx = (W - 100 * u) / 2, by = (H - 56.25 * u) / 2;
+        var U = function (v) { return v * u; };
+        var seed = 11;
+        var rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+
+        var paper = q('.i-paper'), seal = q('.i-seal'), shine = q('.i-shine'), ring = q('.i-ring'), dust = qa('.i-dust');
+        var fdn = q('.i-fdn'), fmw = q('.i-fmw'), fw = q('.i-fw'), seeds = qa('.i-seed'), lbls = qa('.i-lbl'), rule = q('.i-rule');
+        var go = q('.i-go'), shade = q('.i-shade'), curl = q('.i-curl'), skip = q('.i-skip');
+        var birds = qa('.i-bird'), ltr = qa('.i-ltr'), tiles = qa('.i-tile'), stars = qa('.i-star');
+        var fr = qa('.i-fr'), puffs = qa('.i-puff'), say = q('.i-say'), bark = q('.i-bark');
+        var banner = q('.i-banner'), pill = q('.i-pill'), cf = qa('.i-cf');
+
+        /* วัดตำแหน่งจริงของหน้าเมนูก่อนเริ่มขยับ */
+        var bannerH = banner.offsetHeight;
+        var titleT = null;
+        if (title) {
+          var tc = centerOf(title);
+          var tfs = parseFloat(window.getComputedStyle(title).fontSize) || U(4.2);
+          /* ถ้าหัวข้อจริงตัดเป็นสองบรรทัด (จอแคบ) ให้ป้ายหดลงไม่กว้างเกินหัวข้อ */
+          var fit = title.getBoundingClientRect().width / Math.max(1, banner.offsetWidth - U(7));
+          titleT = { x: tc.x - bx - U(50), y: tc.y - by - bannerH / 2, s: Math.min(tfs / U(4.2), fit) };
+        }
+        var glyphT = LT.map(function (ch) {
+          var g = null;
+          glyphs.forEach(function (el) {
+            if (!g && (el.textContent || '').replace(/\s/g, '') === ch) g = el;
+          });
+          if (!g) return null;
+          var cs = window.getComputedStyle(g);
+          return {
+            el: g,
+            x: g.offsetLeft + g.offsetWidth / 2 - bx - U(4),
+            y: g.offsetTop + g.offsetHeight / 2 - by - U(4),
+            s: (parseFloat(cs.fontSize) || U(5)) / U(5),
+            color: cs.color
+          };
+        });
+        var seatT = FR_NAMES.map(function (name) {
+          var img = null;
+          medImgs.forEach(function (el) {
+            if (!img && el.getAttribute('alt') === name) img = el;
+          });
+          if (!img) return null;
+          var med = img.parentNode, mc = centerOf(med), cs = window.getComputedStyle(med);
+          var s = med.offsetWidth / U(10);
+          return {
+            img: img,
+            x: mc.x - bx - U(5),
+            y: mc.y - by - U(5),
+            s: s,
+            rot: angleOf(med),
+            bw: (parseFloat(cs.borderTopWidth) || 4) / s,
+            bc: cs.borderTopColor
+          };
+        });
+        var sunOrigin = '50% 50%';
+        if (sky.sun && sky.sun.firstElementChild) {
+          var sc = centerOf(sky.sun.firstElementChild);
+          sunOrigin = sc.x + 'px ' + sc.y + 'px';
+        }
+        var meadowH = meadow ? meadow.offsetHeight : 160;
+        var dogX0 = -bx - U(12);
+        var landingBits = present([title, subtitle, controls, footer]);
+
+        tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out', lazy: false } });
+        var S = function (el, v) { tl.set(el, v, 0); };
+        var cue = function (t, name, arg) { tl.call(sfx, [name, arg], t); };
+        var FT = function (el, a, b, t) { b.immediateRender = false; tl.fromTo(el, a, b, t); };
+
+        /* สภาพเริ่มต้น */
+        S(paper, { rotationY: 0, transformOrigin: '0% 50%', x: 0, autoAlpha: 1 });
+        S([shade, curl, ring].concat(stars, puffs, cf, dust, seeds), { opacity: 0 });
+        S(curl, { x: W });
+        S(go, { scale: 1, opacity: 1 });
+        S(skip, { opacity: 1 });
+        S(seal, { y: -U(26), scale: 2.2, opacity: 0 });
+        S(shine, { backgroundPosition: '100% 0%' });
+        S(fdn, { opacity: 1 });
+        S(fmw, { scale: 0, opacity: 0, transformOrigin: '32% 50%' });
+        S(fw, { clipPath: 'inset(0% 62% 0% 38%)' });
+        S(lbls, { opacity: 0, y: U(1.5) });
+        S(rule, { scaleY: 0, opacity: 1 });
+        if (sky.sun) S(sky.sun, { scale: 0, rotation: -120, transformOrigin: sunOrigin });
+        if (sky.cloudL) S(sky.cloudL, { x: -W * 0.35 });
+        if (sky.cloudR) S(sky.cloudR, { x: W * 0.4 });
+        if (meadow) S(meadow, { y: meadowH + 60 });
+        if (hillFar) S(hillFar, { y: 50 });
+        if (hillMid) S(hillMid, { y: 70 });
+        birds.forEach(function (b, i) { S(b, { x: -W * 0.05, y: by + U(12 + i * 3) }); });
+        ltr.forEach(function (e, i) { S(e, { x: U(X3[i]), y: U(60), scale: 0.5, rotation: i % 2 ? 25 : -25, opacity: 0 }); });
+        S(tiles, { scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' });
+        fr.forEach(function (e, i) { S(e, { x: U(FX4[i]), y: U(60), scale: 0.3, rotation: 0, opacity: 0 }); });
+        S(fr[5], { x: dogX0, y: U(FY4[5]), scale: 1, opacity: 1 });
+        S([say, bark], { scale: 0, opacity: 0 });
+        S(banner, { xPercent: -50, y: -by - bannerH - U(3), scale: 1, opacity: 1, transformOrigin: '50% 50%' });
+        if (shell) S(shell, { visibility: 'hidden' });
+        if (cards.length) S(cards, { y: H * 0.55, opacity: 0 });
+        if (landingBits.length) S(landingBits, { opacity: 0 });
+        if (subtitle) S(subtitle, { y: 12 });
+        seatT.forEach(function (st) { if (st) S(st.img, { opacity: 0 }); });
+        if (glyphs.length) S(glyphs, { opacity: 0 });
+
+        /* 0  ปุ่มแตะเพื่อเริ่ม ยุบแล้วเด้งหายไป */
+        tl.to(go, { scale: 0.9, duration: 0.08 }, 0.45)
+          .to(go, { scale: 1.12, duration: 0.1, ease: 'back.out(3)' }, 0.53)
+          .to(go, { scale: 0, opacity: 0, duration: 0.2, ease: 'back.in(2)' }, 0.63);
+
+        /* 1  หน้าขอบคุณหน่วยงาน: ตราประทับ แล้วโลโก้มูลนิธิผลิบาน */
+        tl.to(seal, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: 'power3.in' }, 0.8);
+        tl.to(seal, { scaleX: 1.12, scaleY: 0.88, duration: 0.07, ease: 'power1.out' }, 1.15)
+          .to(seal, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, 1.22);
+        cue(1.15, 'stamp');
+        FT(ring, { scale: 0.7, opacity: 0.9 }, { scale: 1.9, opacity: 0, duration: 0.7 }, 1.15);
+        dust.forEach(function (d, i) {
+          var a = i / 12 * Math.PI * 2 + rnd() * 0.4, r = U(12 + rnd() * 6);
+          FT(d, { x: 0, y: 0, opacity: 1, scale: 1 },
+            { x: Math.cos(a) * r, y: Math.sin(a) * r, opacity: 0, scale: 0.3, duration: 0.7 + rnd() * 0.3, ease: 'power3.out' }, 1.15);
+        });
+        tl.to(paper, { keyframes: { x: [0, -U(0.6), U(0.5), -U(0.3), U(0.2), 0] }, duration: 0.3, ease: 'none' }, 1.15);
+        tl.to(rule, { scaleY: 1, duration: 0.4 }, 1.4);
+        FT(shine, { backgroundPosition: '100% 0%' }, { backgroundPosition: '0% 0%', duration: 0.7, ease: 'power1.inOut' }, 1.65);
+        cue(1.7, 'ting');
+        tl.to(fmw, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.7)' }, 1.6);
+        cue(1.6, 'shimmer');
+        seeds.forEach(function (s, i) {
+          var a = -Math.PI / 2 + i / 18 * Math.PI * 2 + rnd() * 0.3, r = U(7 + rnd() * 8), deg = a * 180 / Math.PI + 90;
+          FT(s, { x: 0, y: 0, opacity: 1, scale: 0.6, rotation: deg },
+            { x: Math.cos(a) * r + U(rnd() * 2 - 1), y: Math.sin(a) * r - U(3 + rnd() * 3), opacity: 0, scale: 1, rotation: deg, duration: 1.2 + rnd() * 0.5 },
+            1.62 + rnd() * 0.15);
+        });
+        FT(fw, { clipPath: 'inset(0% 62% 0% 38%)' }, { clipPath: 'inset(0% 35% 0% 38%)', duration: 0.55, ease: 'power2.inOut' }, 2.05);
+        cue(2.05, 'swipe');
+        tl.to(lbls, { opacity: 1, y: 0, duration: 0.4, stagger: 0.1 }, 2.45);
+
+        /* 2  พลิกหน้า: ทุ่งหญ้า พระอาทิตย์ และเมฆของหน้าเมนูจริงเลื่อนเข้ามา */
+        tl.to(paper, { rotationY: -180, duration: 1, ease: 'power2.inOut' }, 3.6);
+        tl.set(paper, { autoAlpha: 0 }, 4.6);
+        cue(3.62, 'flip');
+        tl.to(shade, { opacity: 1, duration: 0.5, ease: 'power1.in' }, 3.6);
+        tl.to(curl, { opacity: 1, duration: 0.25 }, 3.65);
+        tl.to(curl, { x: -W * 0.08, duration: 1, ease: 'power2.inOut' }, 3.6);
+        tl.to(curl, { opacity: 0, duration: 0.25 }, 4.4);
+        if (meadow) tl.to(meadow, { y: 0, duration: 0.9, ease: 'power3.out' }, 3.75);
+        if (hillFar) tl.to(hillFar, { y: 0, duration: 0.9, ease: 'power3.out' }, 3.85);
+        if (hillMid) tl.to(hillMid, { y: 0, duration: 0.9, ease: 'power3.out' }, 3.92);
+        if (sky.sun) tl.to(sky.sun, { scale: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.8)' }, 3.95);
+        if (sky.cloudL) tl.to(sky.cloudL, { x: 0, duration: 1.1 }, 3.85);
+        if (sky.cloudR) tl.to(sky.cloudR, { x: 0, duration: 1.1 }, 3.95);
+        birds.forEach(function (b, i) {
+          var y0 = by + U(12 + i * 3), t = 4 + i * 0.35;
+          tl.to(b, { x: W * 1.05, duration: 4.2, ease: 'none' }, t);
+          tl.to(b, { keyframes: { y: [y0, y0 - U(3), y0 + U(1), y0 - U(2), y0] }, duration: 4.2, ease: 'none' }, t);
+        });
+        cue(4.35, 'chirp');
+
+        /* 3  ตัวอักษร ก ข ค ง จ ตื่นนอน */
+        ltr.forEach(function (e, i) {
+          var t = 5 + i * 0.22, ox = U(X3[i] + 4) - U(0.9), oy = U(Y3[i] + 4) - U(0.9);
+          tl.to(e, { y: U(Y3[i]), scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: 'back.out(2)' }, t);
+          tl.to(tiles[i], { scaleY: 0.82, scaleX: 1.12, duration: 0.08 }, t + 0.42)
+            .to(tiles[i], { scaleX: 1, scaleY: 1, duration: 0.4, ease: 'elastic.out(1, 0.35)' }, t + 0.5);
+          cue(t + 0.38, 'mar', i);
+          for (var j = 0; j < 3; j++) {
+            var a = -Math.PI / 2 + (j - 1) * 0.9, r = U(6.5), s = stars[i * 3 + j];
+            FT(s, { x: ox, y: oy, scale: 0, opacity: 1, rotation: 0 },
+              { x: ox + Math.cos(a) * r, y: oy + Math.sin(a) * r, scale: 1, rotation: 90, opacity: 1, duration: 0.4 }, t + 0.42);
+            tl.to(s, { opacity: 0, scale: 0.4, duration: 0.25 }, t + 0.75);
+          }
+        });
+
+        /* 4  ป้ายชื่อหล่นลงมา เพื่อนๆ โผล่ขึ้นมาทักทาย เจ้าแต้มวิ่งเข้ามา */
+        ltr.forEach(function (e, i) {
+          tl.to(e, { x: U(X4[i]), y: U(Y4[i]), scale: 0.7, duration: 0.5, ease: 'power3.out' }, 6.6 + i * 0.04);
+        });
+        tl.to(banner, { y: U(15), duration: 0.75, ease: 'bounce.out' }, 6.6);
+        cue(6.6, 'whoosh');
+        cue(6.98, 'boing');
+        fr.slice(0, 5).forEach(function (e, i) {
+          var t = 6.85 + i * 0.12;
+          tl.to(e, { y: U(FY4[i]), scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.9)' }, t);
+          cue(t + 0.05, 'pop', i);
+        });
+        tl.to(fr[5], { x: U(FX4[5]), duration: 0.8, ease: 'none' }, 7);
+        tl.to(fr[5], {
+          keyframes: { y: [U(33), U(30), U(33), U(30), U(33), U(31), U(33)], rotation: [0, -8, 0, 8, 0, -5, 0] },
+          duration: 0.8,
+          ease: 'none'
+        }, 7);
+        puffs.forEach(function (p, i) {
+          var t = 7.05 + i * 0.18, px = dogX0 + (U(FX4[5]) - dogX0) * ((t - 7) / 0.8);
+          FT(p, { x: px, y: U(40), scale: 0.2, opacity: 0.9 }, { scale: 1.3, opacity: 0, y: U(38.5), duration: 0.5, ease: 'power1.out' }, t);
+        });
+        tl.to(say, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2.5)' }, 7);
+        cue(6.95, 'voice');
+        tl.to(bark, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(3)' }, 7.78);
+        cue(7.78, 'bark');
+
+        /* 5  เข้าห้องเรียน: ทุกชิ้นบินไปวางตรงตำแหน่งจริงของหน้าเมนู */
+        var T5 = 8.4;
+        tl.to([say, bark], { scale: 0, opacity: 0, duration: 0.2, ease: 'back.in(2)' }, T5);
+        tl.to(skip, { opacity: 0, duration: 0.3 }, T5);
+        tl.set(skip, { pointerEvents: 'none' }, T5);
+        if (shell) tl.set(shell, { visibility: 'visible' }, T5);
+        cards.forEach(function (c, i) {
+          tl.to(c, { y: 0, opacity: 1, duration: 0.65, ease: 'back.out(1.4)' }, T5 + 0.1 + i * 0.12);
+        });
+
+        /* ป้ายชื่อ -> หัวข้อของหน้าเมนู */
+        if (titleT) {
+          tl.to(banner, { x: titleT.x, y: titleT.y, scale: titleT.s, duration: 0.6, ease: 'power3.inOut' }, T5);
+          if (pill) tl.to(pill, { opacity: 0, duration: 0.4 }, T5 + 0.15);
+          tl.to(title, { opacity: 1, duration: 0.25 }, T5 + 0.6);
+          tl.to(banner, { opacity: 0, duration: 0.25 }, T5 + 0.6);
+        } else {
+          tl.to(banner, { opacity: 0, duration: 0.4 }, T5);
+        }
+        if (subtitle) tl.to(subtitle, { opacity: 1, y: 0, duration: 0.45 }, T5 + 0.7);
+        if (controls) tl.to(controls, { opacity: 1, duration: 0.4 }, T5 + 0.9);
+        if (footer) tl.to(footer, { opacity: 1, duration: 0.4 }, T5 + 1.0);
+
+        /* ตัวอักษร -> ตัวอักษรจางๆ ที่ลอยอยู่บนฉากหลัง */
+        ltr.forEach(function (e, i) {
+          var g = glyphT[i];
+          if (g) {
+            tl.to(e, { x: g.x, y: g.y, scale: g.s, rotation: 0, duration: 0.7, ease: 'power2.inOut' }, T5 + 0.05);
+            tl.to(tiles[i], { backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,0)', color: g.color, duration: 0.45 }, T5 + 0.1);
+            tl.to(g.el, { opacity: 1, duration: 0.35 }, T5 + 0.72);
+            tl.to(e, { opacity: 0, duration: 0.35 }, T5 + 0.72);
+          } else {
+            tl.to(e, { opacity: 0, scale: 0.3, duration: 0.3 }, T5 + 0.05);
+          }
+        });
+        tl.set(tiles, { boxShadow: 'none' }, T5 + 0.3);
+
+        /* เพื่อนๆ -> รูปวงกลมในการ์ดบทเรียน (มะลิกับปั้นกระโดดกลับหลังเนินไป) */
+        var seated = 0, leaving = 0;
+        fr.forEach(function (e, i) {
+          var st = seatT[i], t;
+          if (st) {
+            t = T5 + 0.15 + seated * 0.07;
+            seated++;
+            tl.to(e, {
+              x: st.x, y: st.y, scale: st.s, rotation: st.rot,
+              borderTopColor: st.bc, borderRightColor: st.bc, borderBottomColor: st.bc, borderLeftColor: st.bc,
+              borderTopWidth: st.bw, borderRightWidth: st.bw, borderBottomWidth: st.bw, borderLeftWidth: st.bw,
+              duration: 0.75,
+              ease: 'power3.inOut'
+            }, t);
+            tl.to(st.img, { opacity: 1, duration: 0.2 }, t + 0.75);
+            tl.to(e, { opacity: 0, duration: 0.2 }, t + 0.78);
+          } else {
+            t = T5 + 0.02 + leaving * 0.1;
+            leaving++;
+            tl.to(e, { y: '-=' + U(2.5), duration: 0.16, ease: 'power2.out' }, t);
+            tl.to(e, { y: '+=' + U(34), scale: 0.6, opacity: 0, duration: 0.45, ease: 'power2.in' }, t + 0.16);
+          }
+        });
+
+        /* พลุกระดาษเต็มจอ */
+        cf.forEach(function (c) {
+          var x0 = rnd() * W, t = T5 + 0.35 + rnd() * 0.25, d = 1.1 + rnd() * 0.35;
+          FT(c, { x: x0, y: -U(4), rotation: rnd() * 180, opacity: 1 },
+            { x: x0 + U(rnd() * 10 - 5), y: H + U(2), rotation: '+=' + (360 + rnd() * 360), opacity: 1, duration: d, ease: 'power1.in' }, t);
+          tl.to(c, { opacity: 0, duration: 0.2 }, t + d - 0.2);
+        });
+        cue(T5 + 0.4, 'confetti');
+        cue(T5 + 0.5, 'tada');
+
+        /* ให้แตะการ์ดได้เลยระหว่างพลุกระดาษกำลังร่วง */
+        tl.set(intro, { pointerEvents: 'none' }, 9.7);
+        tl.call(markSeen, null, 9.7);
+        tl.set({}, {}, END);
+
+        tl.progress(1, true).progress(0, true);
+        return tl;
+      }
+
+      /* ---------- โหลดไลบรารีแอนิเมชันและรูป ---------- */
+      var gsapState = 'idle', gsapWaiters = [];
+
+      function settleGsap(ok) {
+        gsapState = ok ? 'ok' : 'fail';
+        var list = gsapWaiters;
+        gsapWaiters = [];
+        list.forEach(function (fn) { fn(ok); });
+      }
+
+      function loadGsap(cb) {
+        if (window.gsap) { gsapState = 'ok'; cb(true); return; }
+        if (gsapState === 'fail') { cb(false); return; }
+        gsapWaiters.push(cb);
+        if (gsapState === 'loading') return;
+        gsapState = 'loading';
+        var s = document.createElement('script');
+        s.src = GSAP_URL;
+        s.async = true;
+        s.onload = function () { settleGsap(!!window.gsap); };
+        s.onerror = function () { settleGsap(false); };
+        (document.head || root).appendChild(s);
+      }
+
+      function waitAssets(cb) {
+        var imgs = toArr(intro.getElementsByTagName('img')), left = imgs.length + 1, done = false;
+        var one = function () {
+          left--;
+          if (left <= 0 && !done) { done = true; cb(); }
+        };
+        imgs.forEach(function (img) {
+          if (img.complete) one();
+          else {
+            img.addEventListener('load', one);
+            img.addEventListener('error', one);
+          }
+        });
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(one, one);
+        else one();
+      }
+
+      /* รอทั้งไลบรารีและรูป ไม่เกิน LOAD_TIMEOUT ถ้าไลบรารีโหลดไม่ได้ จะแสดงแบบนิ่งแทน */
+      function whenReady(cb) {
+        var fired = false, need = 2, timer = 0;
+        var fire = function (ok) {
+          if (fired) return;
+          fired = true;
+          clearTimeout(timer);
+          cb(ok);
+        };
+        timer = setTimeout(function () { fire(!!window.gsap); }, LOAD_TIMEOUT);
+        loadGsap(function (ok) {
+          if (!ok) fire(false);
+          else if (--need === 0) fire(true);
+        });
+        waitAssets(function () { if (--need === 0) fire(true); });
+      }
+
+      /* ---------- ขั้นตอนการเล่น ---------- */
+      function markSeen() {
+        try { window.sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+      }
+
+      function boot(fromReplay) {
+        state = 'gate';
+        intro.scrollLeft = 0;
+        intro.scrollTop = 0;
+        setUnit();
+        fill();
+        prepSky();
+        if (root.classList.contains('intro-calm')) {
+          runCalm();
+          return;
+        }
+        loadGsap(function () {});
+        primeVoices();
+        if (fromReplay) {
+          var gate = q('.i-gate');
+          if (gate) gate.style.display = 'none';
+          onGo(true);
+        } else {
+          var go = q('.i-go');
+          if (go) { try { go.focus({ preventScroll: true }); } catch (e) {} }
+        }
+      }
+
+      function onGo(fromReplay) {
+        if (state !== 'gate') return;
+        state = 'loading';
+        unlockAudio();
+        if (!fromReplay) {
+          sfx('tap');
+          var gate = q('.i-gate');
+          if (gate) gate.className += ' is-go';
+        }
+        whenReady(function (ok) {
+          if (state !== 'loading') return;
+          if (ok) start(fromReplay ? 0.78 : 0.45);
+          else runCalm();
+        });
+      }
+
+      function start(from) {
+        state = 'playing';
+        try {
+          build();
+        } catch (err) {
+          if (tl) { try { tl.kill(); } catch (e) {} }
+          tl = null;
+          try { gsap.set(qa('*'), { clearProps: 'all' }); } catch (e) {}
+          runCalm();
+          return;
+        }
+        tl.eventCallback('onComplete', function () { finish(false); });
+        tl.play(from);
+      }
+
+      /* แบบนิ่ง: ใช้เมื่อเครื่องตั้งค่าลดการเคลื่อนไหว หรือโหลดไลบรารีไม่ได้ */
+      function runCalm() {
+        state = 'calm';
+        intro.className = 'is-static';
+        clearTimeout(calmTimer);
+        calmTimer = setTimeout(function () {
+          if (state === 'calm') finish(false);
+        }, 2600);
+      }
+
+      function clearStyles(els, props) {
+        els = present(els);
+        if (!els.length || !window.gsap) return;
+        try { gsap.set(els, { clearProps: props }); } catch (e) {}
+      }
+
+      function revealLanding() {
+        clearStyles([sky.sun, sky.cloudL, sky.cloudR, meadow, hillFar, hillMid, shell, title, subtitle, controls, footer]
+          .concat(cards, glyphs), 'all');
+        clearStyles(medImgs, 'opacity');
+        if (shell) shell.style.visibility = 'visible';
+        glyphs.forEach(function (g) { g.style.opacity = '1'; });
+      }
+
+      function cleanup() {
+        var hadFocus = intro.contains(document.activeElement);
+        root.classList.remove('intro-on');
+        root.classList.remove('intro-calm');
+        if (shell) shell.style.visibility = '';
+        glyphs.forEach(function (g) { g.style.opacity = ''; });
+        intro.style.transition = '';
+        intro.style.opacity = '';
+        intro.style.pointerEvents = '';
+        markSeen();
+        tl = null;
+        state = 'done';
+        if (hadFocus) {
+          var first = document.getElementById('menu-vocab');
+          if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+        }
+      }
+
+      function fadeOut(ms) {
+        intro.style.pointerEvents = 'none';
+        intro.style.transition = 'opacity ' + ms + 'ms ease';
+        void intro.offsetWidth;
+        intro.style.opacity = '0';
+        setTimeout(cleanup, ms + 30);
+      }
+
+      function finish(skipped) {
+        if (!isActive()) return;
+        var natural = !skipped && state === 'playing';
+        state = 'leaving';
+        clearTimeout(calmTimer);
+        if (tl) { tl.kill(); tl = null; }
+        if (!natural) hush();
+        revealLanding();
+        if (natural) cleanup();
+        else fadeOut(skipped ? 380 : 600);
+      }
+
+      /* ---------- ปุ่มและเหตุการณ์ ---------- */
+      intro.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== intro) {
+          if (typeof t.className === 'string' && /(^|\s)i-skip(\s|$)/.test(t.className)) {
+            finish(true);
+            return;
+          }
+          t = t.parentNode;
+        }
+        if (state === 'gate') onGo(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (isActive() && (e.key === 'Escape' || e.keyCode === 27)) finish(true);
+      });
+
+      /* กันฉากเลื่อนเพี้ยน: ชิ้นส่วนที่รออยู่นอกจอไม่ควรทำให้ภาพเปิดเลื่อนด้านข้างได้ */
+      intro.addEventListener('scroll', function () {
+        if (intro.scrollLeft || intro.scrollTop) {
+          intro.scrollLeft = 0;
+          intro.scrollTop = 0;
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (!isActive()) return;
+        if (state === 'playing') {
+          if (Math.abs(window.innerWidth - lastW) > 40 || Math.abs(window.innerHeight - lastH) > 40) finish(true);
+          return;
+        }
+        setUnit();
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function () {
+          if (state !== 'idle' && state !== 'done') return;
+          intro.innerHTML = TEMPLATE;
+          intro.className = '';
+          root.classList.add('intro-on');
+          try {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-calm');
+          } catch (e) {}
+          boot(true);
+        });
+      }
+
+      if (root.classList.contains('intro-on')) boot(false);
+    })();
+  </script>
+</body>
+</html>

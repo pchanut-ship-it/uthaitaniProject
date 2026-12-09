@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🎪 เกมสนุกไวยากรณ์พื้นฐาน — เลือกเล่น 7 เกม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Mali', 'Prompt', 'Leelawadee UI', 'Sarabun', sans-serif;
+      --font-body: 'Prompt', 'Mali', 'Leelawadee UI', 'Sarabun', sans-serif;
+      --sky-top: #FFF9EB;
+      --sky-mid: #EFF9FF;
+      --meadow-tint: #DFF5C8;
+      --ink-main: #2B3452;
+      --ink-soft: #5A647E;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: var(--font-display);
+      color: var(--ink-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--meadow-tint) 100%);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Decorative Background ===== */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sun-wrap {
+      position: absolute;
+      top: -26px;
+      right: 4%;
+      width: clamp(84px, 10vw, 130px);
+      height: clamp(84px, 10vw, 130px);
+      animation: sunSpin 48s linear infinite;
+      opacity: 0.92;
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.86;
+    }
+
+    .cloud-1 {
+      top: 5%;
+      left: 5%;
+      width: clamp(95px, 12vw, 160px);
+      animation: cloudDrift 28s ease-in-out infinite alternate;
+    }
+
+    .cloud-2 {
+      top: 13%;
+      right: 17%;
+      width: clamp(78px, 9vw, 130px);
+      animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+    }
+
+    .meadow-hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(72px, 14vh, 140px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== Main App Shell ===== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1320px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(14px, 2vh, 24px) clamp(14px, 2.5vw, 32px) clamp(16px, 2.4vh, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2vh, 22px);
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 50px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:active,
+    .pill-btn.is-pressed {
+      transform: translateY(4px);
+    }
+
+    .pill-btn--back {
+      background: #FFFFFF;
+      border: 3px solid #FFB36B;
+      box-shadow: 0 5px 0 #E07A2F, 0 8px 16px rgba(0, 0, 0, 0.06);
+      color: #9A420A;
+    }
+
+    .pill-btn--back:active,
+    .pill-btn--back.is-pressed {
+      box-shadow: 0 1px 0 #E07A2F;
+    }
+
+    .pill-btn--home {
+      background: #FFFFFF;
+      border: 3px solid #FFD166;
+      box-shadow: 0 5px 0 #E0A82E, 0 8px 16px rgba(0, 0, 0, 0.06);
+      color: #9A5B00;
+    }
+
+    .pill-btn--home:active,
+    .pill-btn--home.is-pressed {
+      box-shadow: 0 1px 0 #E0A82E;
+    }
+
+    .pill-btn--music {
+      border: 3px solid #C4AEF7;
+      background: #F4EEFF;
+      box-shadow: 0 5px 0 #8B6CD9, 0 8px 16px rgba(102, 74, 179, 0.14);
+      color: #4F3693;
+      min-width: 140px;
+    }
+
+    .pill-btn--music:active,
+    .pill-btn--music.is-pressed {
+      box-shadow: 0 1px 0 #8B6CD9;
+    }
+
+    .pill-btn--music.is-muted {
+      border-color: #CCD4E3;
+      box-shadow: 0 5px 0 #AAB4C8;
+      color: #6B748C;
+      background: #F4F6FA;
+    }
+
+    .pill-btn--music.is-muted:active,
+    .pill-btn--music.is-muted.is-pressed {
+      box-shadow: 0 1px 0 #AAB4C8;
+    }
+
+    .title-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .title-center h1 {
+      font-size: clamp(1.6rem, 3vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink-main);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.94);
+    }
+
+    .subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+      font-weight: 600;
+      color: #4A5A7D;
+    }
+
+    /* ===== 7-Game Grid ===== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 24px);
+      align-items: stretch;
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--ink-main);
+      background: var(--card-bg, #FFFDF9);
+      border: 4px solid var(--card-border, #FFB36B);
+      border-radius: 28px;
+      box-shadow: 0 10px 0 var(--card-base, #E07A2F), 0 16px 28px rgba(43, 52, 82, 0.12);
+      padding: 14px 16px 18px;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+      overflow: hidden;
+    }
+
+    @media (hover: hover) {
+      .game-card:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    .game-card:active,
+    .game-card.is-pressed {
+      transform: translateY(7px);
+      box-shadow: 0 3px 0 var(--card-base, #E07A2F), 0 8px 16px rgba(43, 52, 82, 0.12);
+    }
+
+    /* Themes per game */
+    .theme-amber {
+      --card-bg: linear-gradient(180deg, #FFF5E1 0%, #FFFDF8 50%, #FFF3DB 100%);
+      --card-border: #FFB36B;
+      --card-base: #E07A2F;
+      --tag-bg: #FFEAD1;
+      --tag-border: #FFBF80;
+      --tag-ink: #A64D0A;
+      --cta-bg: linear-gradient(180deg, #FF9447 0%, #EE6B1F 100%);
+      --cta-base: #B94808;
+    }
+
+    .theme-sky {
+      --card-bg: linear-gradient(180deg, #E8F6FF 0%, #FAFDFF 50%, #E3F3FF 100%);
+      --card-border: #72C5F8;
+      --card-base: #1D82C4;
+      --tag-bg: #D9F0FF;
+      --tag-border: #8AD0FA;
+      --tag-ink: #0E5E96;
+      --cta-bg: linear-gradient(180deg, #3BB2F6 0%, #168AD4 100%);
+      --cta-base: #0D6199;
+    }
+
+    .theme-green {
+      --card-bg: linear-gradient(180deg, #E9FCEB 0%, #FAFFFB 50%, #E1F9E5 100%);
+      --card-border: #76D68B;
+      --card-base: #239A44;
+      --tag-bg: #DDF8E3;
+      --tag-border: #8EE29E;
+      --tag-ink: #166B2C;
+      --cta-bg: linear-gradient(180deg, #3CC861 0%, #20A343 100%);
+      --cta-base: #14732D;
+    }
+
+    .theme-purple {
+      --card-bg: linear-gradient(180deg, #F3EDFF 0%, #FDFBFF 50%, #ECE4FF 100%);
+      --card-border: #B99CF9;
+      --card-base: #764AD4;
+      --tag-bg: #EAE0FF;
+      --tag-border: #CBB6FB;
+      --tag-ink: #4E27A3;
+      --cta-bg: linear-gradient(180deg, #986DF7 0%, #7647DC 100%);
+      --cta-base: #5228AB;
+    }
+
+    .theme-pink {
+      --card-bg: linear-gradient(180deg, #FFEDF5 0%, #FFFAFC 50%, #FFE4F0 100%);
+      --card-border: #F89CC3;
+      --card-base: #CC457E;
+      --tag-bg: #FFE0ED;
+      --tag-border: #FAB4D2;
+      --tag-ink: #9E2157;
+      --cta-bg: linear-gradient(180deg, #F76EA8 0%, #DF3E82 100%);
+      --cta-base: #A31F58;
+    }
+
+    .theme-teal {
+      --card-bg: linear-gradient(180deg, #E2FAF5 0%, #F7FFFD 50%, #DAF6EF 100%);
+      --card-border: #6DD5C5;
+      --card-base: #1E9485;
+      --tag-bg: #D5F6EE;
+      --tag-border: #8BE0D2;
+      --tag-ink: #0E6E62;
+      --cta-bg: linear-gradient(180deg, #34C8B4 0%, #1CA392 100%);
+      --cta-base: #127063;
+    }
+
+    .theme-champ {
+      --card-bg: linear-gradient(180deg, #FFF1DF 0%, #FFFDF8 50%, #FFE8CC 100%);
+      --card-border: #F59E0B;
+      --card-base: #C2530A;
+      --tag-bg: #FEF3C7;
+      --tag-border: #FBBF24;
+      --tag-ink: #92400E;
+      --cta-bg: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      --cta-base: #9F1239;
+    }
+
+    /* Featured Game 7 spans cleanly on desktop */
+    .game-card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 22px 18px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .game-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 2px solid var(--tag-border);
+      color: var(--tag-ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .game-thumb-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 14px rgba(43, 52, 82, 0.14);
+      background: #FFFDF8;
+    }
+
+    .game-thumb-frame img,
+    .game-thumb-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .game-card--featured .card-body {
+      gap: 10px;
+      text-align: left;
+    }
+
+    .game-title {
+      font-size: clamp(1.22rem, 1.75vw, 1.48rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-main);
+    }
+
+    .game-card--featured .game-title {
+      font-size: clamp(1.38rem, 2vw, 1.75rem);
+    }
+
+    .game-desc {
+      font-family: var(--font-body);
+      font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .game-cta {
+      margin-top: auto;
+      min-height: 50px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--cta-bg);
+      box-shadow: 0 5px 0 var(--cta-base);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(1.04rem, 1.3vw, 1.18rem);
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .game-card--featured .game-cta {
+      max-width: 280px;
+      margin-top: 6px;
+    }
+
+    /* ===== Footer ===== */
+    .credit-footer {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 6px;
+    }
+
+    .music-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(167, 198, 214, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5E6B84;
+      text-align: center;
+    }
+
+    /* ===== Tap Sparkle Burst ===== */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 1.25rem;
+      animation: sparkleFly 0.58s ease-out forwards;
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(24px); }
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(28deg); }
+    }
+
+    @media (max-width: 1060px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .game-card--featured {
+        grid-template-columns: minmax(220px, 310px) 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .top-bar {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "nav music"
+          "title title";
+      }
+      .nav-left { grid-area: nav; }
+      .pill-btn--music { grid-area: music; justify-self: end; }
+      .title-center { grid-area: title; }
+
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-card--featured {
+        grid-template-columns: 1fr;
+      }
+      .game-card--featured .game-cta {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-wrap,
+      .cloud,
+      .tap-sparkle {
+        animation: none !important;
+      }
+      .game-card,
+      .pill-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="sun-wrap" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="30" fill="#FFE066"/>
+      <g stroke="#FFD166" stroke-width="6" stroke-linecap="round">
+        <line x1="60" y1="8" x2="60" y2="20"/>
+        <line x1="60" y1="100" x2="60" y2="112"/>
+        <line x1="8" y1="60" x2="20" y2="60"/>
+        <line x1="100" y1="60" x2="112" y2="60"/>
+        <line x1="23" y1="23" x2="32" y2="32"/>
+        <line x1="88" y1="88" x2="97" y2="97"/>
+        <line x1="97" y1="23" x2="88" y2="32"/>
+        <line x1="32" y1="88" x2="23" y2="97"/>
+      </g>
+    </svg>
+    <svg class="cloud cloud-1" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <svg class="meadow-hills" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 95C280 20 560 140 860 75C1120 18 1300 45 1440 80V180H0V95Z" fill="#C9ECAA"/>
+    <path d="M0 125C360 65 700 155 1040 102C1230 72 1350 96 1440 112V180H0V125Z" fill="#B2E289"/>
+  </svg>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="nav-left">
+        <a href="../index.html" class="pill-btn pill-btn--back" draggable="false" aria-label="ย้อนกลับไปหน้าเมนูไวยากรณ์">⬅ ย้อนกลับ</a>
+        <a href="../../index.html" class="pill-btn pill-btn--home" draggable="false" aria-label="กลับหน้าหลัก">🏠 หน้าหลัก</a>
+      </div>
+
+      <div class="title-center">
+        <h1>🎪 เกมสนุกไวยากรณ์พื้นฐาน</h1>
+        <p class="subtitle">แตะเลือกเกมที่หนูอยากเล่นได้เลย! (ทั้งหมด 7 เกม)</p>
+      </div>
+
+      <button type="button" class="pill-btn pill-btn--music" id="musicToggle" aria-pressed="true">
+        <span id="musicIcon" aria-hidden="true">🎵</span>
+        <span id="musicLabel">เพลง: เปิด</span>
+      </button>
+    </header>
+
+    <main class="games-grid" aria-label="เลือกเกมไวยากรณ์ทั้ง 7 เกม">
+      <!-- Game 1 -->
+      <a class="game-card theme-amber" href="1 อักษร นำ/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 1 · มีด่าน AR</span>
+        </div>
+        <div class="game-thumb-frame">
+          <img src="1 อักษร นำ/screenshots/1-หน้าปก.png" alt="ตลาดอักษรนำ" draggable="false">
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดอักษรนำ</h2>
+          <p class="game-desc">ฝึกอ่านคำที่มีอักษรนำ (ห นำ / อ นำ) พร้อมด่าน AR ใช้มือหยิบคำ</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 2 (Inline 16:9 SVG illustration) -->
+      <a class="game-card theme-sky" href="2. คำ รร/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 2 · มีด่าน AR</span>
+        </div>
+        <div class="game-thumb-frame">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบเกมตลาดคำ รร">
+            <defs>
+              <pattern id="ginghamSky" width="32" height="32" patternUnits="userSpaceOnUse">
+                <rect width="32" height="32" fill="#89CFF8"/>
+                <rect width="16" height="32" fill="#78C2F0" opacity="0.5"/>
+                <rect width="32" height="16" fill="#A3DCFF" opacity="0.45"/>
+              </pattern>
+            </defs>
+            <rect width="640" height="360" fill="url(#ginghamSky)"/>
+            <!-- Scalloped Market Awning -->
+            <g>
+              <rect x="0" y="0" width="640" height="44" fill="#1D82C4"/>
+              <circle cx="32" cy="40" r="32" fill="#FFFFFF"/>
+              <circle cx="96" cy="40" r="32" fill="#2A9DF4"/>
+              <circle cx="160" cy="40" r="32" fill="#FFFFFF"/>
+              <circle cx="224" cy="40" r="32" fill="#2A9DF4"/>
+              <circle cx="288" cy="40" r="32" fill="#FFFFFF"/>
+              <circle cx="352" cy="40" r="32" fill="#2A9DF4"/>
+              <circle cx="416" cy="40" r="32" fill="#FFFFFF"/>
+              <circle cx="480" cy="40" r="32" fill="#2A9DF4"/>
+              <circle cx="544" cy="40" r="32" fill="#FFFFFF"/>
+              <circle cx="608" cy="40" r="32" fill="#2A9DF4"/>
+            </g>
+            <!-- Wooden Hanging Sign -->
+            <line x1="190" y1="42" x2="190" y2="74" stroke="#7A4A1F" stroke-width="5"/>
+            <line x1="450" y1="42" x2="450" y2="74" stroke="#7A4A1F" stroke-width="5"/>
+            <rect x="115" y="72" width="410" height="118" rx="18" fill="#FFFDF6" stroke="#8A5426" stroke-width="7"/>
+            <text x="320" y="138" text-anchor="middle" font-family="'Mali','Prompt',sans-serif" font-size="52" font-weight="700" fill="#2B3452">
+              ตลาดคำ <tspan fill="#E05D1F">รร</tspan>
+            </text>
+            <text x="320" y="172" text-anchor="middle" font-family="'Prompt',sans-serif" font-size="22" font-weight="600" fill="#4A5A7D">
+              ร หัน หรรษา · ฝึกเขียน อ่าน รู้ความหมาย
+            </text>
+            <!-- 3 Mini Word Stalls -->
+            <g transform="translate(64,218)">
+              <rect x="0" y="0" width="150" height="86" rx="14" fill="#FFFDF6" stroke="#1D82C4" stroke-width="4"/>
+              <rect x="0" y="0" width="150" height="24" rx="10" fill="#3BB2F6"/>
+              <text x="75" y="65" text-anchor="middle" font-family="'Mali',sans-serif" font-size="28" font-weight="700" fill="#1E3A5F">กรรไกร</text>
+            </g>
+            <g transform="translate(245,218)">
+              <rect x="0" y="0" width="150" height="86" rx="14" fill="#FFFDF6" stroke="#16A34A" stroke-width="4"/>
+              <rect x="0" y="0" width="150" height="24" rx="10" fill="#4ADE80"/>
+              <text x="75" y="65" text-anchor="middle" font-family="'Mali',sans-serif" font-size="28" font-weight="700" fill="#14532D">ธรรมชาติ</text>
+            </g>
+            <g transform="translate(426,218)">
+              <rect x="0" y="0" width="150" height="86" rx="14" fill="#FFFDF6" stroke="#E07A2F" stroke-width="4"/>
+              <rect x="0" y="0" width="150" height="24" rx="10" fill="#FB923C"/>
+              <text x="75" y="65" text-anchor="middle" font-family="'Mali',sans-serif" font-size="28" font-weight="700" fill="#7C2D12">หรรษา</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดคำ รร</h2>
+          <p class="game-desc">ฝึกเขียน อ่าน และรู้ความหมายคำที่มี รร (ร หัน) พร้อมด่าน AR แสนสนุก</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 3 -->
+      <a class="game-card theme-green" href="3. คำควบกล้ำ/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 3 · มีด่าน AR</span>
+        </div>
+        <div class="game-thumb-frame">
+          <img src="3. คำควบกล้ำ/screenshots/1-หน้าปก.png" alt="ตลาดคำควบกล้ำ" draggable="false">
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดคำควบกล้ำ</h2>
+          <p class="game-desc">ฝึกเขียน อ่าน และแยกคำควบแท้ (ร ล ว) กับควบไม่แท้</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 4 -->
+      <a class="game-card theme-purple" href="4. คำที่มีตัวการันต์/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 4 · มีด่าน AR</span>
+        </div>
+        <div class="game-thumb-frame">
+          <img src="4. คำที่มีตัวการันต์/screenshots/1-หน้าปก.png" alt="ตลาดตัวการันต์" draggable="false">
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดตัวการันต์</h2>
+          <p class="game-desc">ฝึกเขียน อ่าน และหาตัวการันต์ที่มีไม้ทัณฑฆาตไม่ออกเสียง</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 5 -->
+      <a class="game-card theme-pink" href="5. คำที่มีตัวสะกดตรงตามมาตรา/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 5 · 8 มาตรา</span>
+        </div>
+        <div class="game-thumb-frame">
+          <img src="5. คำที่มีตัวสะกดตรงตามมาตรา/screenshots/1-หน้าปก.png" alt="ตลาดมาตราตัวสะกด" draggable="false">
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดมาตราตัวสะกด</h2>
+          <p class="game-desc">ฝึกคำที่มีตัวสะกดตรงตามมาตราครบทั้ง 8 มาตรา</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 6 -->
+      <a class="game-card theme-teal" href="6. คำที่มีตัวสะกดไม่ตรงตามมาตรา/index.html" draggable="false">
+        <div class="card-top">
+          <span class="game-tag">เกมที่ 6 · กก กน กด กบ</span>
+        </div>
+        <div class="game-thumb-frame">
+          <img src="6. คำที่มีตัวสะกดไม่ตรงตามมาตรา/screenshots/1-หน้าปก.png" alt="ตลาดตัวสะกดไม่ตรงมาตรา" draggable="false">
+        </div>
+        <div class="card-body">
+          <h2 class="game-title">ตลาดตัวสะกดไม่ตรงมาตรา</h2>
+          <p class="game-desc">ฝึกอ่านคำที่มีตัวสะกดไม่ตรงตามมาตรา (แม่ กก กน กด กบ)</p>
+        </div>
+        <div class="game-cta">เล่นเกมนี้ ▶</div>
+      </a>
+
+      <!-- Game 7 (Featured 2-Team Championship) -->
+      <a class="game-card game-card--featured theme-champ" href="7. เกมรวมเนื้อหา แข่ง 2 ทีม/index.html" draggable="false">
+        <div class="game-thumb-frame">
+          <img src="7. เกมรวมเนื้อหา แข่ง 2 ทีม/screenshots/1-หน้าปก.png" alt="ตลาดนัดประลองคำ (แข่ง 2 ทีม)" draggable="false">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="game-tag">เกมที่ 7 · แข่ง 2 ทีม 🏆</span>
+          </div>
+          <h2 class="game-title">ตลาดนัดประลองคำ (แข่ง 2 ทีม)</h2>
+          <p class="game-desc">ทบทวนครบทั้ง 6 เรื่อง แข่งชักเย่อคำ แยกตะกร้า และ AR ฟันบัตรคำ!</p>
+          <div class="game-cta">เล่นเกมนี้ ▶</div>
+        </div>
+      </a>
+    </main>
+
+    <footer class="credit-footer">
+      <p class="music-credit">🎵 Music track: Happy Feet by Aetheric · Source: https://freetouse.com/music · Free To Use Music for Video</p>
+    </footer>
+  </div>
+
+  <script src="../../bgm.js"></script>
+  <script>
+    (function initGrammarGamesHub() {
+      function spawnSparkles(x, y) {
+        if (!x && !y) return;
+        const symbols = ['✨', '⭐', '🌟', '💛', '🎈'];
+        const offsets = [
+          [-26, -28],
+          [28, -24],
+          [-32, 16],
+          [30, 18],
+          [0, -36]
+        ];
+        offsets.forEach(([dx, dy], idx) => {
+          const star = document.createElement('span');
+          star.className = 'tap-sparkle';
+          star.textContent = symbols[idx % symbols.length];
+          star.style.left = x + 'px';
+          star.style.top = y + 'px';
+          star.style.setProperty('--tx', dx + 'px');
+          star.style.setProperty('--ty', dy + 'px');
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 600);
+        });
+      }
+
+      document.querySelectorAll('.game-card, .pill-btn').forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          el.classList.add('is-pressed');
+          spawnSparkles(e.clientX, e.clientY);
+        });
+        const clear = () => el.classList.remove('is-pressed');
+        el.addEventListener('pointerup', clear);
+        el.addEventListener('pointercancel', clear);
+        el.addEventListener('pointerleave', clear);
+      });
+    })();
+  </script>
+</body>
+</html>

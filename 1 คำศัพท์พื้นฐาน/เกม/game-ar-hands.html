@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+
+Music track: OSAKA by tubebackr & Tetuano
+Source: https://freetouse.com/music
+Music for Videos (Free Download)
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🙌 AR ยกมือซ้าย-ขวา ลุยด่าน 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Mali', 'Prompt', 'Leelawadee UI', 'Sarabun', sans-serif;
+            --font-body: 'Prompt', 'Mali', 'Leelawadee UI', 'Sarabun', sans-serif;
+            --ink-main: #2B3452;
+            --ink-soft: #5A6075;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: var(--font-display);
+            color: var(--ink-main);
+            background: linear-gradient(180deg, #FFF9EB 0%, #FFEED4 55%, #DDF5C8 100%);
+            touch-action: manipulation;
+        }
+        button, a { font-family: inherit; color: inherit; text-decoration: none; }
+
+        /* ===== Full-Stage Mirrored AR Video & 3D Runner Canvas ===== */
+        #arStage {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+        #arVideo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            display: none;
+        }
+        #arVideo.is-active { display: block; }
+        #gameCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* ===== Clean Single-Row Top HUD ===== */
+        .top-hud {
+            position: fixed;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            z-index: 35;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .top-hud > * { pointer-events: auto; }
+        .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2.5px solid #CBD5E1;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 0 #94A3B8;
+            white-space: nowrap;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .pill-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #94A3B8; }
+        .pill-btn--back { border-color: #FFD166; box-shadow: 0 4px 0 #E0A82E; color: #9A5B00; background: #FFFFFF; }
+        .pill-btn--sound { border-color: #6DD5C5; box-shadow: 0 4px 0 #1E9485; color: #136B60; background: #FFFFFF; }
+        .pill-btn--music { border-color: #C4B5FD; box-shadow: 0 4px 0 #7C3AED; color: #5B21B6; background: #F5F3FF; }
+        .pill-btn.is-muted { border-color: #CBD5E1; box-shadow: 0 4px 0 #94A3B8; color: #64748B; background: #F8FAFC; }
+
+        .stat-chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2.5px solid #E2E8F0;
+            box-shadow: 0 4px 0 #94A3B8;
+            white-space: nowrap;
+        }
+        .stat-chip--vital { border-color: #FDA4AF; box-shadow: 0 4px 0 #E11D48; color: #9F1239; background: #FFF1F2; }
+        .stat-chip--score { border-color: #FCD34D; box-shadow: 0 4px 0 #D97706; color: #92400E; background: #FFFBEB; }
+        .stat-chip--fever.is-fever {
+            background: linear-gradient(90deg, #EC4899, #F59E0B);
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            box-shadow: 0 4px 0 #9D174D;
+        }
+
+        /* ===== Audio Popover ===== */
+        .audio-menu-wrap { position: relative; }
+        .audio-popover {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            z-index: 60;
+            min-width: 198px;
+            padding: 10px;
+            border-radius: 22px;
+            background: #FFFFFF;
+            border: 3px solid #96E6DA;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .audio-popover.is-open { display: flex; }
+        .audio-popover .pill-btn { width: 100%; justify-content: flex-start; }
+
+        /* ===== Clue Dock (Top Center) ===== */
+        .clue-dock {
+            position: fixed;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 16;
+            width: min(94vw, 680px);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 253, 248, 0.95);
+            backdrop-filter: blur(8px);
+            border: 3.5px solid #F472B6;
+            box-shadow: 0 7px 0 #DB2777, 0 12px 26px rgba(0, 0, 0, 0.22);
+            border-radius: 24px;
+            padding: 8px 14px;
+            pointer-events: auto;
+        }
+        .clue-dock.is-visible { display: flex; }
+        .clue-dock.is-picture-mode {
+            width: auto;
+            max-width: min(92vw, 410px);
+            padding: 7px 9px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .clue-dock.is-picture-mode .clue-body { display: none; }
+        .clue-dock.is-picture-mode .clue-thumb-wrap { width: clamp(240px, 35vw, 360px); }
+        .clue-pan-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: 0 0;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .clue-book-chip {
+            display: none;
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            background: rgba(255, 253, 248, 0.92);
+            color: #BE185D;
+            border: 2px solid #FBCFE8;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .clue-dock.is-picture-mode .clue-book-chip { display: inline-block; }
+
+        .clue-thumb-wrap {
+            position: relative;
+            width: clamp(136px, 24vw, 200px);
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2.5px solid #E2E8F0;
+            flex-shrink: 0;
+            background: #F1F5F9;
+            cursor: pointer;
+            transition: transform 0.14s ease;
+        }
+        .clue-thumb-wrap:hover { transform: scale(1.04); }
+        .clue-thumb-wrap img { width: 100%; height: 100%; object-fit: fill; display: block; pointer-events: none; }
+        .clue-zoom-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .clue-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3.5px solid #FACC15;
+            background: rgba(250, 204, 21, 0.25);
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 16px #FACC15;
+            min-width: 24px;
+            min-height: 24px;
+            animation: pulseRing 1.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .clue-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .clue-tag { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; color: #BE185D; }
+        .clue-text {
+            font-family: var(--font-body);
+            font-size: clamp(0.92rem, 1.5vw, 1.06rem);
+            font-weight: 600;
+            line-height: 1.45;
+            max-height: 86px;
+            overflow-y: auto;
+        }
+        .blank-slot {
+            display: inline-block;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: #FEF3C7;
+            border: 2px dashed #D97706;
+            color: #B45309;
+            font-weight: 700;
+        }
+        .zoom-hint-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 32px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: #EFF6FF;
+            border: 2px solid #93C5FD;
+            color: #1D4ED8;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ===== Bottom Left/Right Hand-Raise + Touch Controls ===== */
+        .hand-controls {
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 20;
+            display: none;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 14px;
+            max-width: 980px;
+            margin: 0 auto;
+            pointer-events: none;
+        }
+        .hand-controls.is-visible { display: flex; }
+
+        .hand-choice-btn {
+            position: relative;
+            flex: 1;
+            max-width: 390px;
+            min-height: 82px;
+            padding: 10px 18px;
+            border-radius: 26px;
+            border: 4px solid #FFFFFF;
+            cursor: pointer;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: #FFFFFF;
+            overflow: hidden;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .hand-choice-btn--left {
+            background: linear-gradient(180deg, #FF9457 0%, #EA580C 100%);
+            box-shadow: 0 8px 0 #9A3412, 0 14px 28px rgba(0, 0, 0, 0.28);
+        }
+        .hand-choice-btn--right {
+            background: linear-gradient(180deg, #2DD4BF 0%, #0D9488 100%);
+            box-shadow: 0 8px 0 #115E59, 0 14px 28px rgba(0, 0, 0, 0.28);
+        }
+        .hand-choice-btn.is-raised,
+        .hand-choice-btn:active {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.72), 0 10px 26px rgba(0, 0, 0, 0.34);
+        }
+        .hc-word {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(1.35rem, 2.8vw, 2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+        }
+        .hc-hint {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-body);
+            font-size: clamp(0.8rem, 1.3vw, 0.94rem);
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        .hc-progress {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 8px;
+            width: 0%;
+            background: #FACC15;
+            transition: width 0.06s linear;
+            z-index: 1;
+        }
+
+        /* ===== Toast ===== */
+        .game-toast {
+            position: fixed;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.84);
+            z-index: 28;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            text-align: center;
+        }
+        .game-toast.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .game-toast--ok { background: linear-gradient(135deg, #22C55E, #16A34A); }
+        .game-toast--err { background: linear-gradient(135deg, #FB7185, #E11D48); }
+        .game-toast--warn { background: linear-gradient(135deg, #F59E0B, #D97706); }
+
+        /* ===== Modals (1-Screen Setup + Results + Zoom) ===== */
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 14px 18px;
+            overflow-y: auto;
+        }
+        .overlay-backdrop.is-open { display: flex; }
+
+        .modal-panel {
+            width: min(95vw, 760px);
+            max-height: 88dvh;
+            overflow-y: auto;
+            background: #FFFDF8;
+            border: 4px solid #F472B6;
+            box-shadow: 0 10px 0 #DB2777, 0 24px 48px rgba(0, 0, 0, 0.32);
+            border-radius: 30px;
+            padding: clamp(16px, 2.2vw, 24px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .modal-panel h2 {
+            font-size: clamp(1.32rem, 2.5vw, 1.85rem);
+            color: #BE185D;
+            text-align: center;
+        }
+        .sub-title {
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            color: var(--ink-soft);
+            text-align: center;
+        }
+
+        .ar-calib-card {
+            background: #FFF5F7;
+            border: 2.5px solid #FBCFE8;
+            border-radius: 20px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .calib-status-line {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink-main);
+        }
+        .calib-status-line.is-ok { color: #15803D; }
+        .calib-status-line.is-warn { color: #B45309; }
+
+        .hand-test-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .hand-test-badge {
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 2.5px solid #CBD5E1;
+            text-align: center;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #475569;
+            transition: all 0.14s ease;
+        }
+        .hand-test-badge.is-lit-left {
+            background: #FFF7ED;
+            border-color: #FB923C;
+            color: #9A3412;
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.35);
+            transform: scale(1.03);
+        }
+        .hand-test-badge.is-lit-right {
+            background: #F0FDFA;
+            border-color: #2DD4BF;
+            color: #115E59;
+            box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.35);
+            transform: scale(1.03);
+        }
+
+        .opt-label { font-family: var(--font-body); font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 2.5px solid #E2E8F0;
+            box-shadow: 0 3px 0 #CBD5E1;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+        .chip-btn.is-selected {
+            border-color: #EC4899;
+            background: #FDF2F8;
+            color: #9D174D;
+            box-shadow: 0 4px 0 #DB2777;
+        }
+        .books-grid-mini {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+            gap: 7px;
+            max-height: 170px;
+            overflow-y: auto;
+            padding: 8px;
+            border-radius: 16px;
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            margin-top: 8px;
+        }
+        .books-grid-mini.is-open { display: grid; }
+        .book-tile-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 7px 9px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            background: #FFFFFF;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .book-tile-mini.is-selected { border-color: #EC4899; background: #FDF2F8; box-shadow: 0 2px 0 #DB2777; }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 54px;
+            padding: 10px 26px;
+            border-radius: 999px;
+            border: 3px solid #FFFFFF;
+            background: linear-gradient(180deg, #EC4899 0%, #BE185D 100%);
+            box-shadow: 0 6px 0 #831843, 0 12px 24px rgba(190, 24, 93, 0.28);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+        .cta-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #831843; }
+        .cta-btn--teal { background: linear-gradient(180deg, #34C8B4, #1CA392); box-shadow: 0 5px 0 #127063; }
+        .cta-btn--orange { background: linear-gradient(180deg, #FF9457, #EA580C); box-shadow: 0 5px 0 #9A3412; }
+
+        .hof-save-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 16px;
+            background: #FFFBEB;
+            border: 2px solid #FDE68A;
+        }
+        .hof-name-input {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 2px solid #CBD5E1;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 600;
+            min-width: 170px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 8px;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+        .review-card {
+            padding: 9px 11px;
+            border-radius: 14px;
+            border: 2px solid #86EFAC;
+            background: #F0FDF4;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: left;
+            cursor: pointer;
+        }
+        .review-card.is-miss { background: #FFF1F2; border-color: #FDA4AF; }
+        .review-meta { font-family: var(--font-body); font-size: 0.74rem; color: var(--ink-soft); margin-top: 2px; }
+
+        /* ===== Zoom Lightbox ===== */
+        .zoom-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .zoom-backdrop.is-open { display: flex; }
+        .zoom-card {
+            width: min(94vw, 820px);
+            background: #FFFDF8;
+            border: 4px solid #FFD166;
+            box-shadow: 0 12px 0 #E0A82E, 0 24px 48px rgba(0, 0, 0, 0.42);
+            border-radius: 28px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .zoom-img-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid #E2E8F0;
+            background: #F1F5F9;
+        }
+        .zoom-img-wrap img { width: 100%; height: auto; max-height: 58dvh; object-fit: contain; display: block; }
+
+        @keyframes pulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        @media (max-width: 640px) {
+            .clue-dock { flex-direction: column; top: 58px; padding: 8px 10px; gap: 6px; }
+            .clue-thumb-wrap { width: 160px; }
+            .hand-choice-btn { min-height: 70px; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full-Stage Mirrored Video & 3D Pseudo-Runner Canvas -->
+    <div id="arStage">
+        <video id="arVideo" playsinline muted autoplay></video>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Clean Top HUD -->
+    <header class="top-hud">
+        <div class="hud-group">
+            <a class="pill-btn pill-btn--back" id="backHubLink" href="index.html">⬅ กลับ</a>
+            <div class="stat-chip stat-chip--vital" id="hudVital">❤️❤️❤️</div>
+            <div class="stat-chip stat-chip--score" id="hudScore">⭐ 0</div>
+            <div class="stat-chip stat-chip--fever" id="hudStreak">🔥 0</div>
+        </div>
+
+        <div class="hud-group">
+            <div class="audio-menu-wrap" id="audioMenuWrap">
+                <button type="button" class="pill-btn pill-btn--sound" id="audioMenuBtn" aria-expanded="false" aria-controls="audioPopover">🔊 เสียง</button>
+                <div class="audio-popover" id="audioPopover" role="menu">
+                    <button type="button" class="pill-btn pill-btn--music" id="musicToggle" aria-pressed="true">🎵 เพลง: เปิด</button>
+                    <button type="button" class="pill-btn pill-btn--sound is-muted" id="sfxToggle" aria-pressed="false">🔇 เอฟเฟกต์: ปิด</button>
+                    <button type="button" class="pill-btn" id="creditBtn">🎵 เครดิตเพลง</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Clue Dock -->
+    <div class="clue-dock" id="clueDock">
+        <div class="clue-thumb-wrap" id="clueThumbWrap" role="button" tabindex="0" aria-label="แตะเพื่อสลับมุมมองซูมใกล้หรือภาพเต็ม">
+            <div class="clue-pan-layer" id="cluePanLayer">
+                <img id="clueImg" src="" alt="ภาพคำใบ้">
+                <div class="clue-ring" id="clueRing"></div>
+            </div>
+            <span class="clue-book-chip" id="clueBookChip"></span>
+            <span class="clue-zoom-badge" id="clueZoomBadge">🔍 ซูมใกล้ · แตะดูภาพเต็ม</span>
+        </div>
+        <div class="clue-body">
+            <div class="clue-tag" id="clueTag">🖼️ ยกมือซ้ายหรือขวาเลือกคำที่ตรงกับภาพ!</div>
+            <div class="clue-text" id="clueText"></div>
+            <button type="button" class="zoom-hint-btn" id="zoomHintBtn">🔍 ดูภาพใหญ่ (พักเกม)</button>
+        </div>
+    </div>
+
+    <!-- Bottom Left / Right Hand-Raise & Touch Controls -->
+    <div class="hand-controls" id="handControls">
+        <button type="button" class="hand-choice-btn hand-choice-btn--left" id="btnLeft">
+            <span class="hc-word" id="leftWordLabel">ซ้าย</span>
+            <span class="hc-hint">✋ ยกมือซ้าย / แตะซ้าย</span>
+            <span class="hc-progress" id="leftProgress"></span>
+        </button>
+
+        <button type="button" class="hand-choice-btn hand-choice-btn--right" id="btnRight">
+            <span class="hc-word" id="rightWordLabel">ขวา</span>
+            <span class="hc-hint">🤚 ยกมือขวา / แตะขวา</span>
+            <span class="hc-progress" id="rightProgress"></span>
+        </button>
+    </div>
+
+    <div class="game-toast" id="gameToast"></div>
+
+    <!-- 1-Screen Setup Modal -->
+    <div class="overlay-backdrop is-open" id="setupModal">
+        <div class="modal-panel">
+            <h2>🙌 AR ยกมือซ้าย-ขวา ลุยด่าน 3D</h2>
+            <p class="sub-title">ยกมือซ้ายเพื่อเลือกประตูซ้าย · ยกมือขวาเพื่อเลือกประตูขวา (หรือแตะปุ่มซ้าย-ขวาบนจอได้เลย!)</p>
+
+            <div class="ar-calib-card">
+                <div class="calib-status-line" id="calCamStatus">📷 กล้อง: กำลังเตรียมเปิดกล้อง…</div>
+                <div class="calib-status-line" id="calAiStatus">🖐️ AI จับมือ: รอเปิดกล้อง…</div>
+                <div class="hand-test-row">
+                    <div class="hand-test-badge" id="testLeftBadge">✋ มือซ้าย: รอยกมือ</div>
+                    <div class="hand-test-badge" id="testRightBadge">🤚 มือขวา: รอยกมือ</div>
+                </div>
+                <div class="chip-row">
+                    <button type="button" class="pill-btn" id="retryCamBtn" style="min-height:38px; padding:4px 12px; font-size:0.86rem;">📷 เปิดกล้อง / ลองใหม่</button>
+                    <button type="button" class="pill-btn" id="useTouchBtn" style="min-height:38px; padding:4px 12px; font-size:0.86rem;">👆 เล่นแบบแตะซ้าย-ขวา</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="opt-label">1️⃣ เลือกโหมดการเล่น</div>
+                <div class="chip-row" id="modeGroup">
+                    <button type="button" class="chip-btn is-selected" data-mode="endless3d">🚀 3D วิ่งลุยด่านไม่รู้จบ (3 หัวใจ)</button>
+                    <button type="button" class="chip-btn" data-mode="timeattack">⏱️ แข่งกับเวลา 60 วินาที</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="opt-label">2️⃣ เลือกรูปแบบคำใบ้</div>
+                <div class="chip-row" id="clueGroup">
+                    <button type="button" class="chip-btn is-selected" data-clue="picture">🖼️ ดูภาพทายคำศัพท์</button>
+                    <button type="button" class="chip-btn" data-clue="story">📖 เติมคำในนิทาน</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="opt-label">3️⃣ เลือกเล่มคำศัพท์</div>
+                <div class="chip-row" id="scopePresets">
+                    <button type="button" class="chip-btn is-selected" data-scope="all">🌟 รวมทุกเล่ม (1–24)</button>
+                    <button type="button" class="chip-btn" data-scope="1-6">เล่ม 1–6</button>
+                    <button type="button" class="chip-btn" data-scope="7-12">เล่ม 7–12</button>
+                    <button type="button" class="chip-btn" data-scope="13-18">เล่ม 13–18</button>
+                    <button type="button" class="chip-btn" data-scope="19-24">เล่ม 19–24</button>
+                    <button type="button" class="chip-btn" id="toggleBooksBtn">📘 เลือกรายเล่ม ▾</button>
+                </div>
+                <div class="books-grid-mini" id="arBooksGrid"></div>
+            </div>
+
+            <div class="modal-actions">
+                <a class="pill-btn pill-btn--back" id="setupBackBtn" href="index.html">⬅ กลับสวนสนุก</a>
+                <button type="button" class="cta-btn" id="startGameBtn">🚀 เริ่มเล่นเลย!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="overlay-backdrop" id="resultModal">
+        <div class="modal-panel">
+            <div style="text-align:center; font-size:2.8rem;" id="resStars">⭐⭐⭐</div>
+            <h2 id="resTitle">สุดยอด! ลุยด่านเก่งมาก!</h2>
+            <p class="sub-title" id="resSub"></p>
+
+            <div class="hof-save-row" id="hofSaveRow">
+                <input type="text" class="hof-name-input" id="hofNameInput" maxlength="20" placeholder="ใส่ชื่อเล่นของหนู...">
+                <button type="button" class="pill-btn" id="hofSaveBtn" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E;">🏆 บันทึกสถิติ</button>
+                <button type="button" class="pill-btn" id="hofViewBtn">📋 ดูบอร์ดสถิติ</button>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="cta-btn cta-btn--orange" id="resReplayBtn">▶ เล่นอีกรอบ</button>
+                <button type="button" class="cta-btn cta-btn--teal" id="resSetupBtn">⚙️ ตั้งค่าใหม่</button>
+                <a class="cta-btn cta-btn--teal" id="resHubBtn" href="index.html">🎡 กลับสวนสนุก</a>
+            </div>
+
+            <div class="opt-label" style="margin-top:4px;">📝 คำศัพท์ที่เล่นในรอบนี้ (แตะเพื่อดูภาพเฉลย)</div>
+            <div class="review-grid" id="resReviewGrid"></div>
+        </div>
+    </div>
+
+    <!-- Zoom Lightbox Modal -->
+    <div class="zoom-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-label="ภาพขยายใหญ่">
+        <div class="zoom-card">
+            <div class="stat-chip" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E;">⏸️ เกมหยุดพักชั่วคราว — ดูภาพให้ชัดๆ</div>
+            <div class="zoom-img-wrap">
+                <img id="zoomImg" src="" alt="ภาพคำใบ้ขยายใหญ่">
+                <div class="clue-ring" id="zoomRing"></div>
+            </div>
+            <button type="button" class="cta-btn cta-btn--teal" id="zoomResumeBtn">▶ กลับไปลุยต่อ!</button>
+        </div>
+    </div>
+
+    <script src="vocab-data.js"></script>
+    <script src="game-core.js"></script>
+    <script>
+        (function initArHandsRunner() {
+            const { Data, Audio, FX, Utils } = window.VocabArcade;
+
+            const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+            const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+            const HAND_CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+
+            const cfg = {
+                mode: 'endless3d', // 'endless3d' | 'timeattack'
+                clue: 'picture',   // 'picture' | 'story'
+                scope: Data.parseScopeFromUrl()
+            };
+
+            const ar = {
+                tier: 'touch', // 'hand' | 'touch'
+                camState: 'off',
+                stream: null,
+                landmarker: null,
+                lmState: 'idle',
+                lastDetectTs: 0,
+                leftRaised: false,
+                rightRaised: false,
+                stableSide: null, // 'left' | 'right' | null
+                pendingSide: null,
+                debounceCount: 0,
+                bothWarnCooldown: 0,
+                renderedHands: [] // { side, pts }
+            };
+
+            const runnerImg = new Image();
+            runnerImg.src = '../บทเรียน/ตัวละคร/เจ้าแต้ม.png';
+
+            const game = {
+                active: false,
+                paused: false,
+                pool: [],
+                poolIdx: 0,
+                currentItem: null,
+                leftWord: '',
+                rightWord: '',
+                correctSide: 'left', // 'left' | 'right'
+                chosenSide: null,    // 'left' | 'right' | null
+                holdTimer: 0,
+                dashBurst: false,
+                runnerX: 0,          // -1 (left) to +1 (right)
+                gateZ: 0.05,         // 0.0 (horizon) -> 1.0 (runner line)
+                gateResolved: false,
+                level: 1,
+                cleared: 0,
+                score: 0,
+                coins: 0,
+                hearts: 3,
+                timeLeft: 60,
+                streak: 0,
+                maxStreak: 0,
+                results: [],
+                scrollOffset: 0,
+                roadCoins: [-0.6, 0.6],
+                particles: []
+            };
+
+            // ===== DOM Refs =====
+            const video = document.getElementById('arVideo');
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const backHubLink = document.getElementById('backHubLink');
+            const setupBackBtn = document.getElementById('setupBackBtn');
+            const resHubBtn = document.getElementById('resHubBtn');
+            const hudVital = document.getElementById('hudVital');
+            const hudScore = document.getElementById('hudScore');
+            const hudStreak = document.getElementById('hudStreak');
+
+            const audioMenuWrap = document.getElementById('audioMenuWrap');
+            const audioMenuBtn = document.getElementById('audioMenuBtn');
+            const audioPopover = document.getElementById('audioPopover');
+            const musicToggle = document.getElementById('musicToggle');
+            const sfxToggle = document.getElementById('sfxToggle');
+            const creditBtn = document.getElementById('creditBtn');
+
+            const clueDock = document.getElementById('clueDock');
+            const clueThumbWrap = document.getElementById('clueThumbWrap');
+            const cluePanLayer = document.getElementById('cluePanLayer');
+            const clueImg = document.getElementById('clueImg');
+            const clueRing = document.getElementById('clueRing');
+            const clueBookChip = document.getElementById('clueBookChip');
+            const clueZoomBadge = document.getElementById('clueZoomBadge');
+            const clueTag = document.getElementById('clueTag');
+            const clueText = document.getElementById('clueText');
+            const zoomHintBtn = document.getElementById('zoomHintBtn');
+            let clueCloseUp = true;
+
+            const handControls = document.getElementById('handControls');
+            const btnLeft = document.getElementById('btnLeft');
+            const btnRight = document.getElementById('btnRight');
+            const leftWordLabel = document.getElementById('leftWordLabel');
+            const rightWordLabel = document.getElementById('rightWordLabel');
+            const leftProgress = document.getElementById('leftProgress');
+            const rightProgress = document.getElementById('rightProgress');
+
+            const gameToast = document.getElementById('gameToast');
+            const setupModal = document.getElementById('setupModal');
+            const calCamStatus = document.getElementById('calCamStatus');
+            const calAiStatus = document.getElementById('calAiStatus');
+            const testLeftBadge = document.getElementById('testLeftBadge');
+            const testRightBadge = document.getElementById('testRightBadge');
+            const retryCamBtn = document.getElementById('retryCamBtn');
+            const useTouchBtn = document.getElementById('useTouchBtn');
+            const toggleBooksBtn = document.getElementById('toggleBooksBtn');
+            const arBooksGrid = document.getElementById('arBooksGrid');
+            const scopePresets = document.getElementById('scopePresets');
+            const startGameBtn = document.getElementById('startGameBtn');
+
+            const resultModal = document.getElementById('resultModal');
+            const resStars = document.getElementById('resStars');
+            const resTitle = document.getElementById('resTitle');
+            const resSub = document.getElementById('resSub');
+            const hofNameInput = document.getElementById('hofNameInput');
+            const hofSaveBtn = document.getElementById('hofSaveBtn');
+            const hofViewBtn = document.getElementById('hofViewBtn');
+            const resReplayBtn = document.getElementById('resReplayBtn');
+            const resSetupBtn = document.getElementById('resSetupBtn');
+            const resReviewGrid = document.getElementById('resReviewGrid');
+
+            const zoomModal = document.getElementById('zoomModal');
+            const zoomImg = document.getElementById('zoomImg');
+            const zoomRing = document.getElementById('zoomRing');
+            const zoomResumeBtn = document.getElementById('zoomResumeBtn');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // ===== Audio Controls & Popover =====
+            FX.bindAudioButtons(musicToggle, sfxToggle);
+            creditBtn.addEventListener('click', () => {
+                Audio.pop();
+                FX.showMusicCreditModal();
+            });
+            if (audioMenuBtn && audioPopover) {
+                const closeAudio = () => {
+                    audioPopover.classList.remove('is-open');
+                    audioMenuBtn.setAttribute('aria-expanded', 'false');
+                };
+                audioMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = !audioPopover.classList.contains('is-open');
+                    audioPopover.classList.toggle('is-open', open);
+                    audioMenuBtn.setAttribute('aria-expanded', String(open));
+                    Audio.pop();
+                });
+                document.addEventListener('click', (e) => {
+                    if (audioMenuWrap && !audioMenuWrap.contains(e.target)) closeAudio();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeAudio();
+                });
+            }
+
+            // ===== Setup Options & Scope =====
+            function syncHubLinks() {
+                const q = Data.buildScopeQuery(cfg.scope);
+                backHubLink.href = 'index.html' + q;
+                setupBackBtn.href = 'index.html' + q;
+                resHubBtn.href = 'index.html' + q;
+            }
+
+            function renderScopeCards() {
+                const sv = Data.getSaved();
+                scopePresets.querySelectorAll('.chip-btn[data-scope]').forEach(btn => {
+                    const sc = btn.dataset.scope;
+                    const match = (sc === 'all' && cfg.scope.type === 'all') ||
+                        (cfg.scope.type === 'range' && sc === cfg.scope.range.join('-'));
+                    btn.classList.toggle('is-selected', match);
+                });
+                arBooksGrid.innerHTML = '';
+                Data.BOOKS.forEach(b => {
+                    const stars = Number(sv.bookStars[String(b.id)] || 0);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isSel = cfg.scope.type === 'book' && Number(cfg.scope.bookId) === b.id;
+                    btn.className = 'book-tile-mini' + (isSel ? ' is-selected' : '');
+                    btn.innerHTML = `<div>เล่มที่ ${b.id} ${'⭐'.repeat(stars)}</div><div>${Utils.escapeHtml(b.shortTitle)}</div>`;
+                    btn.addEventListener('click', () => {
+                        Audio.pop();
+                        cfg.scope = { type: 'book', bookId: b.id };
+                        renderScopeCards();
+                    });
+                    arBooksGrid.appendChild(btn);
+                });
+                syncHubLinks();
+            }
+
+            scopePresets.querySelectorAll('.chip-btn[data-scope]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    Audio.pop();
+                    const sc = btn.dataset.scope;
+                    cfg.scope = sc === 'all' ? { type: 'all' } : { type: 'range', range: sc.split('-').map(Number) };
+                    renderScopeCards();
+                });
+            });
+            toggleBooksBtn.addEventListener('click', () => {
+                Audio.pop();
+                arBooksGrid.classList.toggle('is-open');
+            });
+            document.querySelectorAll('#modeGroup .chip-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    Audio.pop();
+                    document.querySelectorAll('#modeGroup .chip-btn').forEach(b => b.classList.remove('is-selected'));
+                    btn.classList.add('is-selected');
+                    cfg.mode = btn.dataset.mode;
+                });
+            });
+            document.querySelectorAll('#clueGroup .chip-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    Audio.pop();
+                    document.querySelectorAll('#clueGroup .chip-btn').forEach(b => b.classList.remove('is-selected'));
+                    btn.classList.add('is-selected');
+                    cfg.clue = btn.dataset.clue;
+                });
+            });
+            renderScopeCards();
+
+            // ===== Camera & MediaPipe HandLandmarker =====
+            function stopCamera() {
+                if (ar.stream) {
+                    try { ar.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+                    ar.stream = null;
+                }
+                try { video.pause(); video.srcObject = null; } catch (_) {}
+                video.classList.remove('is-active');
+                ar.camState = 'off';
+                ar.renderedHands = [];
+                ar.leftRaised = false;
+                ar.rightRaised = false;
+                ar.stableSide = null;
+            }
+            window.addEventListener('pagehide', stopCamera);
+            window.addEventListener('beforeunload', stopCamera);
+
+            function loadMediaPipeHands() {
+                return new Promise(resolve => {
+                    if (ar.lmState === 'ready' && ar.landmarker) { resolve(true); return; }
+                    if (ar.lmState === 'failed') { resolve(false); return; }
+                    if (!window.HTMLScriptElement || !('noModule' in HTMLScriptElement.prototype)) {
+                        ar.lmState = 'failed';
+                        resolve(false);
+                        return;
+                    }
+                    ar.lmState = 'loading';
+                    let settled = false;
+                    const finish = (ok) => {
+                        if (settled) return;
+                        settled = true;
+                        ar.lmState = ok ? 'ready' : 'failed';
+                        resolve(ok);
+                    };
+                    setTimeout(() => finish(false), 15000);
+                    window.__vocabRaiseHandsReady = function (err, obj) {
+                        if (!err && obj) { ar.landmarker = obj; finish(true); }
+                        else finish(false);
+                    };
+                    try {
+                        const opt = (dlg) => `{baseOptions:{modelAssetPath:'${MP_MODEL}',delegate:'${dlg}'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:0.5,minHandPresenceConfidence:0.5,minTrackingConfidence:0.5}`;
+                        const s = document.createElement('script');
+                        s.type = 'module';
+                        s.text = `import {FilesetResolver,HandLandmarker} from '${MP_BASE}/vision_bundle.mjs';` +
+                            `FilesetResolver.forVisionTasks('${MP_BASE}/wasm').then(fs=>` +
+                            `HandLandmarker.createFromOptions(fs,${opt('GPU')}).catch(()=>HandLandmarker.createFromOptions(fs,${opt('CPU')})))` +
+                            `.then(h=>window.__vocabRaiseHandsReady(null,h),e=>window.__vocabRaiseHandsReady(String(e)));`;
+                        s.onerror = () => finish(false);
+                        document.head.appendChild(s);
+                    } catch (_) {
+                        finish(false);
+                    }
+                });
+            }
+
+            async function initCameraAndAR() {
+                stopCamera();
+                calCamStatus.className = 'calib-status-line';
+                calCamStatus.textContent = '📷 กล้อง: กำลังเปิดกล้อง…';
+                calAiStatus.className = 'calib-status-line';
+                calAiStatus.textContent = '🖐️ AI จับมือ: รอเปิดกล้อง…';
+
+                const md = navigator.mediaDevices;
+                if (!md || !md.getUserMedia) {
+                    ar.camState = 'failed';
+                    ar.tier = 'touch';
+                    calCamStatus.className = 'calib-status-line is-warn';
+                    calCamStatus.textContent = '📷 อุปกรณ์ไม่รองรับกล้อง — เล่นแบบแตะซ้าย-ขวาได้ทันที!';
+                    calAiStatus.textContent = '👆 พร้อมเล่นด้วยปุ่มซ้าย-ขวาบนหน้าจอ';
+                    return;
+                }
+                ar.camState = 'starting';
+                try {
+                    const stream = await md.getUserMedia({
+                        audio: false,
+                        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+                    });
+                    ar.stream = stream;
+                    ar.camState = 'on';
+                    video.srcObject = stream;
+                    video.classList.add('is-active');
+                    try { await video.play(); } catch (_) {}
+
+                    calCamStatus.className = 'calib-status-line is-ok';
+                    calCamStatus.textContent = '📷 กล้อง: เปิดสำเร็จแล้ว! ✓';
+                    calAiStatus.textContent = '🖐️ AI จับมือ: กำลังโหลดระบบตรวจจับมือ…';
+
+                    const mpOk = await loadMediaPipeHands();
+                    if (mpOk && ar.camState === 'on') {
+                        ar.tier = 'hand';
+                        calAiStatus.className = 'calib-status-line is-ok';
+                        calAiStatus.textContent = '🖐️ AI จับมือ: พร้อมแล้ว! ลองยกมือซ้ายหรือมือขวาหน้ากล้องดูสิ ✓';
+                    } else {
+                        ar.tier = 'touch';
+                        calAiStatus.className = 'calib-status-line is-warn';
+                        calAiStatus.textContent = '🖐️ AI จับมือโหลดไม่ได้ — แตะปุ่มซ้าย-ขวาบนจอเล่นแทนได้ทันที!';
+                    }
+                } catch (_) {
+                    ar.camState = 'failed';
+                    ar.tier = 'touch';
+                    calCamStatus.className = 'calib-status-line is-warn';
+                    calCamStatus.textContent = '📷 ไม่พบกล้องหรือยังไม่อนุญาต — เล่นแบบแตะซ้าย-ขวาแทนได้เลย!';
+                    calAiStatus.textContent = '👆 กดปุ่มซ้าย-ขวา หรือปุ่มลูกศร ⬅ ➡ บนคีย์บอร์ดได้ทันที';
+                }
+            }
+
+            retryCamBtn.addEventListener('click', initCameraAndAR);
+            useTouchBtn.addEventListener('click', () => {
+                stopCamera();
+                ar.tier = 'touch';
+                calCamStatus.className = 'calib-status-line is-ok';
+                calCamStatus.textContent = '👆 เลือกโหมดแตะซ้าย-ขวาแล้ว!';
+                calAiStatus.textContent = '🚀 กด "เริ่มเล่นเลย!" แล้วแตะปุ่มซ้ายหรือขวาเพื่อเลือกประตู';
+            });
+
+            function camToStage(nx, ny) {
+                const W = canvas.width, H = canvas.height;
+                const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+                const sc = Math.max(W / vw, H / vh);
+                const dw = vw * sc, dh = vh * sc;
+                return {
+                    x: (W - dw) / 2 + (1 - nx) * dw,
+                    y: (H - dh) / 2 + ny * dh
+                };
+            }
+
+            function processHands(now) {
+                if (ar.tier !== 'hand' || !ar.landmarker || !video || video.readyState < 2 || !video.videoWidth) {
+                    ar.renderedHands = [];
+                    ar.leftRaised = false;
+                    ar.rightRaised = false;
+                    ar.stableSide = null;
+                    return;
+                }
+                if (now - ar.lastDetectTs < 30) return;
+                ar.lastDetectTs = now;
+
+                let hands = [];
+                try {
+                    const res = ar.landmarker.detectForVideo(video, now);
+                    hands = (res && res.landmarks) || [];
+                } catch (_) {}
+
+                let leftHand = null;
+                let rightHand = null;
+                const nextRendered = [];
+
+                hands.forEach(L => {
+                    if (!L || L.length < 21) return;
+                    const palm = L[9];
+                    const mx = 1 - palm.x; // Mirrored screen X (0 = left, 1 = right)
+                    const my = palm.y;     // Normalized Y (0 = top, 1 = bottom)
+                    const pts = L.map(p => camToStage(p.x, p.y));
+
+                    let side = null;
+                    if (mx < 0.48 && my < 0.78) {
+                        side = 'left';
+                        if (!leftHand || my < leftHand.my) leftHand = { mx, my };
+                    } else if (mx > 0.52 && my < 0.78) {
+                        side = 'right';
+                        if (!rightHand || my < rightHand.my) rightHand = { mx, my };
+                    }
+                    nextRendered.push({ side, pts });
+                });
+
+                ar.renderedHands = nextRendered;
+                ar.leftRaised = Boolean(leftHand);
+                ar.rightRaised = Boolean(rightHand);
+
+                let wantSide = null;
+                if (leftHand && rightHand) {
+                    if (Math.abs(leftHand.my - rightHand.my) > 0.08) {
+                        wantSide = leftHand.my < rightHand.my ? 'left' : 'right';
+                    } else if (game.active && !game.paused && now > ar.bothWarnCooldown) {
+                        ar.bothWarnCooldown = now + 1800;
+                        showToast('🙌 ยกทีละข้างนะ! ซ้าย หรือ ขวา', 'warn');
+                    }
+                } else if (leftHand) {
+                    wantSide = 'left';
+                } else if (rightHand) {
+                    wantSide = 'right';
+                }
+
+                if (wantSide === ar.pendingSide) {
+                    ar.debounceCount++;
+                    if (ar.debounceCount >= 2) {
+                        ar.stableSide = wantSide;
+                    }
+                } else {
+                    ar.pendingSide = wantSide;
+                    ar.debounceCount = 1;
+                }
+
+                // Update live calibration badges
+                testLeftBadge.classList.toggle('is-lit-left', ar.leftRaised);
+                testLeftBadge.textContent = ar.leftRaised ? '✋ มือซ้าย: ยกขึ้นแล้ว! ✓' : '✋ มือซ้าย: รอยกมือ';
+                testRightBadge.classList.toggle('is-lit-right', ar.rightRaised);
+                testRightBadge.textContent = ar.rightRaised ? '🤚 มือขวา: ยกขึ้นแล้ว! ✓' : '🤚 มือขวา: รอยกมือ';
+            }
+
+            // ===== Helpers & Toast =====
+            let toastTimeout = null;
+            function showToast(msg, kind = 'ok') {
+                gameToast.textContent = msg;
+                gameToast.className = `game-toast game-toast--${kind} is-show`;
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => gameToast.classList.remove('is-show'), 1100);
+            }
+
+            function spawnBurstParticles(x, y, color) {
+                for (let i = 0; i < 16; i++) {
+                    const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
+                    const spd = 120 + Math.random() * 240;
+                    game.particles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 60,
+                        life: 0.65,
+                        maxLife: 0.65,
+                        r: 5 + Math.random() * 6,
+                        color
+                    });
+                }
+            }
+
+            // ===== Round Flow =====
+            function buildPool() {
+                const scoped = Data.getScopedItems(cfg.scope);
+                return Utils.shuffle(scoped.slice());
+            }
+
+            function nextGate() {
+                if (game.poolIdx >= game.pool.length) {
+                    game.pool = buildPool();
+                    game.poolIdx = 0;
+                }
+                const item = game.pool[game.poolIdx++];
+                game.currentItem = item;
+                const choices = Data.buildDistractors(item.word, item.bookId, 1);
+                const correctOnLeft = choices[0] === item.word;
+                game.leftWord = choices[0];
+                game.rightWord = choices[1];
+                game.correctSide = correctOnLeft ? 'left' : 'right';
+                game.chosenSide = null;
+                game.holdTimer = 0;
+                game.dashBurst = false;
+                game.gateZ = 0.06;
+                game.gateResolved = false;
+
+                leftWordLabel.textContent = game.leftWord;
+                rightWordLabel.textContent = game.rightWord;
+                leftProgress.style.width = '0%';
+                rightProgress.style.width = '0%';
+                btnLeft.classList.remove('is-raised');
+                btnRight.classList.remove('is-raised');
+
+                // Update Clue Dock
+                clueImg.src = item.image;
+                clueImg.alt = item.sceneTitle;
+                if (clueBookChip) clueBookChip.textContent = `เล่ม ${item.bookId} · ฉาก ${item.sceneNumber}`;
+                if (cfg.clue === 'story') {
+                    clueDock.classList.remove('is-picture-mode');
+                    clueCloseUp = false;
+                    clueRing.style.display = 'none';
+                    FX.applySmartClueZoom(cluePanLayer, clueRing, null, false);
+                    if (clueZoomBadge) clueZoomBadge.textContent = '🔍 ขยาย';
+                    clueTag.textContent = `📖 เติมคำในนิทาน · เล่ม ${item.bookId}`;
+                    const { displayHtml } = Data.buildStoryBlank(item.storyHtml, item.word);
+                    clueText.innerHTML = displayHtml;
+                } else {
+                    clueDock.classList.add('is-picture-mode');
+                    clueCloseUp = true;
+                    clueRing.style.display = 'block';
+                    clueRing.style.top = item.hotspot.top + '%';
+                    clueRing.style.left = item.hotspot.left + '%';
+                    clueRing.style.width = item.hotspot.width + '%';
+                    clueRing.style.height = item.hotspot.height + '%';
+                    FX.applySmartClueZoom(cluePanLayer, clueRing, item.hotspot, true);
+                    if (clueZoomBadge) clueZoomBadge.textContent = '🔍 ซูมใกล้ · แตะดูภาพเต็ม';
+                    clueTag.textContent = `🖼️ ยกมือซ้ายหรือขวาเลือกคำในวงกลม! · เล่ม ${item.bookId}`;
+                    clueText.textContent = 'ดูในวงกลมสีทอง แล้วเลือกคำฝั่งซ้ายหรือขวาให้ตรงกัน!';
+                }
+            }
+
+            function updateHud() {
+                if (cfg.mode === 'timeattack') {
+                    const sec = Math.max(0, Math.ceil(game.timeLeft));
+                    hudVital.textContent = `⏱️ ${sec} วิ`;
+                } else {
+                    const h = Math.max(0, game.hearts);
+                    hudVital.textContent = `${'❤️'.repeat(h)}${'🤍'.repeat(3 - h)} · Lv.${game.level}`;
+                }
+                hudScore.textContent = `⭐ ${game.score}`;
+                hudStreak.textContent = game.streak >= 3 ? `🔥 x${game.streak}` : `🔥 ${game.streak}`;
+                hudStreak.classList.toggle('is-fever', game.streak >= 3);
+            }
+
+            function resolveGate(side) {
+                if (game.gateResolved || !game.active) return;
+                game.gateResolved = true;
+                const picked = side || (game.runnerX < 0 ? 'left' : 'right');
+                const ok = picked === game.correctSide;
+                const W = canvas.width, H = canvas.height;
+                const hitX = picked === 'left' ? W * 0.34 : W * 0.66;
+                const hitY = H * 0.62;
+
+                game.results.push({
+                    word: game.currentItem.word,
+                    bookId: game.currentItem.bookId,
+                    sceneNumber: game.currentItem.sceneNumber,
+                    ok
+                });
+
+                if (ok) {
+                    game.cleared++;
+                    game.streak++;
+                    game.maxStreak = Math.max(game.maxStreak, game.streak);
+                    const pts = 100 + Math.min(game.streak, 6) * 20;
+                    const coinsEarned = game.streak >= 3 ? 6 : 3;
+                    game.score += pts;
+                    game.coins += coinsEarned;
+                    Data.recordMastered(game.currentItem.word);
+                    Data.addCoins(coinsEarned);
+
+                    if (cfg.mode === 'endless3d') {
+                        const nextLv = 1 + Math.floor(game.cleared / 5);
+                        if (nextLv > game.level) {
+                            game.level = nextLv;
+                            showToast(`⚡ อัปเลเวล Lv.${game.level}! +${pts}`, 'ok');
+                        } else {
+                            showToast(`🎉 ถูกต้อง! +${pts}`, 'ok');
+                        }
+                    } else {
+                        if (game.streak > 0 && game.streak % 3 === 0) {
+                            game.timeLeft += 2;
+                            showToast(`⏱️ คอมโบ! +2 วินาที! +${pts}`, 'ok');
+                        } else {
+                            showToast(`🎉 เยี่ยม! +${pts}`, 'ok');
+                        }
+                    }
+
+                    Audio.correct();
+                    if (game.streak >= 2) Audio.combo(game.streak);
+                    spawnBurstParticles(hitX, hitY, '#22C55E');
+                    FX.burst(hitX, hitY, 10, ['⭐', '🌟', '🪙', '✨']);
+                } else {
+                    game.streak = 0;
+                    if (cfg.mode === 'endless3d') {
+                        game.hearts = Math.max(0, game.hearts - 1);
+                    }
+                    Audio.wrong();
+                    spawnBurstParticles(hitX, hitY, '#E11D48');
+                    showToast(`💫 คำที่ถูกคือ "${game.currentItem.word}"`, 'err');
+                }
+
+                updateHud();
+                setTimeout(() => {
+                    if (!game.active) return;
+                    if (cfg.mode === 'endless3d' && game.hearts <= 0) {
+                        endGame();
+                    } else {
+                        nextGate();
+                    }
+                }, 460);
+            }
+
+            function startGame() {
+                Audio.unlock();
+                Audio.setTrack('gameplay');
+                setupModal.classList.remove('is-open');
+                resultModal.classList.remove('is-open');
+
+                game.pool = buildPool();
+                game.poolIdx = 0;
+                game.active = true;
+                game.paused = false;
+                game.level = 1;
+                game.cleared = 0;
+                game.score = 0;
+                game.coins = 0;
+                game.hearts = 3;
+                game.timeLeft = 60;
+                game.streak = 0;
+                game.maxStreak = 0;
+                game.results = [];
+                game.runnerX = 0;
+                game.particles = [];
+
+                clueDock.classList.add('is-visible');
+                handControls.classList.add('is-visible');
+
+                nextGate();
+                updateHud();
+            }
+
+            function endGame() {
+                game.active = false;
+                game.paused = false;
+                Audio.setTrack('menu');
+                Audio.fanfare();
+
+                clueDock.classList.remove('is-visible');
+                handControls.classList.remove('is-visible');
+
+                const total = game.results.length || 1;
+                const okCount = game.results.filter(r => r.ok).length;
+                const acc = Math.round((okCount / total) * 100);
+                const stars = acc >= 85 && okCount >= 5 ? 3 : acc >= 55 && okCount >= 3 ? 2 : okCount > 0 ? 1 : 0;
+
+                Data.incrementRounds();
+                Data.updateBestScore('gameArHands', game.score);
+
+                resStars.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+                resTitle.textContent = cfg.mode === 'timeattack' ? '⏱️ หมดเวลาแล้ว! เก่งมาก!' : '🚀 จบรอบผจญภัย 3D แล้ว!';
+                resSub.textContent = `คะแนน ${game.score} · ผ่าน ${okCount}/${total} ประตู (${acc}%) · คอมโบสูงสุด ${game.maxStreak} · 🪙 +${game.coins} เหรียญ`;
+
+                hofSaveBtn.disabled = false;
+                hofSaveBtn.textContent = '🏆 บันทึกสถิติ';
+                hofSaveBtn.dataset.stars = String(stars);
+
+                resReviewGrid.innerHTML = '';
+                game.results.forEach(res => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'review-card ' + (res.ok ? '' : 'is-miss');
+                    card.innerHTML = `<div>${res.ok ? '✅' : '❗'} ${Utils.escapeHtml(res.word)}</div><div class="review-meta">เล่ม ${res.bookId} · ฉาก ${res.sceneNumber}</div>`;
+                    card.addEventListener('click', () => FX.showVisualReviewCard(res));
+                    resReviewGrid.appendChild(card);
+                });
+
+                if (stars >= 2) FX.confetti(60);
+                resultModal.classList.add('is-open');
+            }
+
+            // ===== Direct Touch & Keyboard Controls =====
+            function triggerManualSide(side) {
+                if (!game.active || game.paused || game.gateResolved) return;
+                Audio.pop();
+                game.chosenSide = side;
+                game.dashBurst = true;
+            }
+            btnLeft.addEventListener('click', () => triggerManualSide('left'));
+            btnRight.addEventListener('click', () => triggerManualSide('right'));
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') triggerManualSide('left');
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') triggerManualSide('right');
+                if (e.key === 'Escape' && game.paused) closeZoom();
+            });
+
+            // ===== Zoom Lightbox =====
+            function openZoom() {
+                if (!game.currentItem || !game.active) return;
+                game.paused = true;
+                zoomImg.src = game.currentItem.image;
+                if (cfg.clue === 'story') {
+                    zoomRing.style.display = 'none';
+                } else {
+                    zoomRing.style.display = 'block';
+                    zoomRing.style.top = game.currentItem.hotspot.top + '%';
+                    zoomRing.style.left = game.currentItem.hotspot.left + '%';
+                    zoomRing.style.width = game.currentItem.hotspot.width + '%';
+                    zoomRing.style.height = game.currentItem.hotspot.height + '%';
+                }
+                zoomModal.classList.add('is-open');
+                Audio.pop();
+            }
+            function closeZoom() {
+                if (!zoomModal.classList.contains('is-open')) return;
+                zoomModal.classList.remove('is-open');
+                game.paused = false;
+                Audio.pop();
+            }
+            function toggleClueView() {
+                if (!game.currentItem || !game.active) return;
+                if (cfg.clue === 'story') {
+                    openZoom();
+                    return;
+                }
+                clueCloseUp = !clueCloseUp;
+                FX.applySmartClueZoom(cluePanLayer, clueRing, game.currentItem.hotspot, clueCloseUp);
+                if (clueZoomBadge) {
+                    clueZoomBadge.textContent = clueCloseUp ? '🔍 ซูมใกล้ · แตะดูภาพเต็ม' : '🖼️ ภาพเต็ม · แตะซูมใกล้';
+                }
+                Audio.pop();
+            }
+
+            clueThumbWrap.addEventListener('click', toggleClueView);
+            clueThumbWrap.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleClueView(); }
+            });
+            zoomHintBtn.addEventListener('click', openZoom);
+            zoomResumeBtn.addEventListener('click', closeZoom);
+            zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) closeZoom(); });
+
+            // ===== Modal Buttons =====
+            startGameBtn.addEventListener('click', startGame);
+            resReplayBtn.addEventListener('click', startGame);
+            resSetupBtn.addEventListener('click', () => {
+                resultModal.classList.remove('is-open');
+                setupModal.classList.add('is-open');
+            });
+            hofSaveBtn.addEventListener('click', () => {
+                const nm = (hofNameInput.value || '').trim() || 'นักผจญภัย';
+                Data.recordHallOfFame('gameArHands', nm, game.score, Number(hofSaveBtn.dataset.stars) || 0);
+                hofSaveBtn.disabled = true;
+                hofSaveBtn.textContent = '✅ บันทึกแล้ว!';
+                Audio.pop();
+                FX.showHallOfFameModal();
+            });
+            hofViewBtn.addEventListener('click', () => { Audio.pop(); FX.showHallOfFameModal(); });
+
+            // ===== 60fps Pseudo-3D Runner & AR Rendering Loop =====
+            function drawRoundedRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, r);
+            }
+
+            function drawBackground(W, H, hasCam) {
+                if (hasCam) {
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+                    ctx.fillRect(0, 0, W, H);
+                } else {
+                    const sky = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+                    sky.addColorStop(0, '#7DD3FC');
+                    sky.addColorStop(1, '#E0F2FE');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, W, H * 0.45);
+
+                    const grass = ctx.createLinearGradient(0, H * 0.42, 0, H);
+                    grass.addColorStop(0, '#A7F3D0');
+                    grass.addColorStop(1, '#4ADE80');
+                    ctx.fillStyle = grass;
+                    ctx.fillRect(0, H * 0.42, W, H * 0.58);
+                }
+
+                // 3D Perspective Road
+                const horY = H * 0.42;
+                const botY = H;
+                const topHalfW = W * 0.08;
+                const botHalfW = W * 0.34;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(W * 0.5 - topHalfW, horY);
+                ctx.lineTo(W * 0.5 + topHalfW, horY);
+                ctx.lineTo(W * 0.5 + botHalfW, botY);
+                ctx.lineTo(W * 0.5 - botHalfW, botY);
+                ctx.closePath();
+                ctx.fillStyle = hasCam ? 'rgba(51, 65, 85, 0.58)' : '#475569';
+                ctx.fill();
+
+                // Road side borders
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = hasCam ? 'rgba(253, 224, 71, 0.85)' : '#FACC15';
+                ctx.beginPath();
+                ctx.moveTo(W * 0.5 - topHalfW, horY);
+                ctx.lineTo(W * 0.5 - botHalfW, botY);
+                ctx.moveTo(W * 0.5 + topHalfW, horY);
+                ctx.lineTo(W * 0.5 + botHalfW, botY);
+                ctx.stroke();
+
+                // Moving center dashes
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx.lineWidth = 4;
+                const segs = 9;
+                for (let i = 0; i < segs; i++) {
+                    const t1 = ((i / segs) + game.scrollOffset) % 1;
+                    const t2 = Math.min(1, t1 + 0.055);
+                    const p1 = t1 * t1;
+                    const p2 = t2 * t2;
+                    const y1 = horY + (botY - horY) * p1;
+                    const y2 = horY + (botY - horY) * p2;
+                    ctx.beginPath();
+                    ctx.moveTo(W * 0.5, y1);
+                    ctx.lineTo(W * 0.5, y2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawGatePair(W, H) {
+                if (!game.active) return;
+                const horY = H * 0.42;
+                const hitY = H * 0.80;
+                const z = Math.min(1.12, Math.max(0.05, game.gateZ));
+                const scale = 0.24 + 0.96 * Math.pow(z, 1.35);
+                const y = horY + (hitY - horY) * Math.pow(z, 1.3);
+
+                const halfRoadAtY = W * (0.08 + 0.26 * Math.pow(z, 1.3));
+                const leftX = W * 0.5 - halfRoadAtY * 0.54;
+                const rightX = W * 0.5 + halfRoadAtY * 0.54;
+                const gateW = Math.min(W * 0.36, 250 * scale);
+                const gateH = 128 * scale;
+
+                const gates = [
+                    { side: 'left', x: leftX, word: game.leftWord, fill: '#FFF7ED', border: '#FB923C', base: '#EA580C', txt: '#9A3412' },
+                    { side: 'right', x: rightX, word: game.rightWord, fill: '#F0FDFA', border: '#2DD4BF', base: '#0D9488', txt: '#115E59' }
+                ];
+
+                gates.forEach(g => {
+                    const isSelected = game.chosenSide === g.side;
+                    ctx.save();
+                    ctx.translate(g.x, y - gateH * 0.55);
+
+                    // Arch pillars
+                    const pW = Math.max(8, 16 * scale);
+                    ctx.fillStyle = g.base;
+                    ctx.fillRect(-gateW * 0.44, 0, pW, gateH * 0.72);
+                    ctx.fillRect(gateW * 0.44 - pW, 0, pW, gateH * 0.72);
+
+                    // Signboard
+                    const boardH = gateH * 0.62;
+                    const boardW = gateW;
+                    if (isSelected) {
+                        ctx.shadowColor = '#FACC15';
+                        ctx.shadowBlur = 24;
+                    }
+                    drawRoundedRect(-boardW / 2, -boardH * 0.35, boardW, boardH, 18 * scale);
+                    ctx.fillStyle = isSelected ? '#FEF9C3' : g.fill;
+                    ctx.fill();
+                    ctx.lineWidth = Math.max(2.5, (isSelected ? 6 : 4) * scale);
+                    ctx.strokeStyle = isSelected ? '#FACC15' : g.border;
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+
+                    // Thai Word
+                    const fontSize = Math.max(14, Math.round(34 * scale));
+                    ctx.font = `700 ${fontSize}px Mali, Prompt, sans-serif`;
+                    ctx.fillStyle = g.txt;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(g.word, 0, -boardH * 0.04, boardW * 0.88);
+                    ctx.restore();
+                });
+            }
+
+            function drawRunner(W, H, now) {
+                if (!game.active) return;
+                const y = H * 0.82 + Math.sin(now * 0.015) * 6;
+                const x = W * 0.5 + game.runnerX * (W * 0.17);
+                const r = Math.min(44, Math.max(28, W * 0.042));
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.ellipse(x, y + r * 0.95, r * 0.85, r * 0.25, 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+                ctx.fill();
+
+                if (game.streak >= 3) {
+                    ctx.shadowColor = '#FACC15';
+                    ctx.shadowBlur = 22;
+                }
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFF3E7';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = game.streak >= 3 ? '#FACC15' : '#FFFFFF';
+                ctx.stroke();
+                ctx.clip();
+
+                if (runnerImg.complete && runnerImg.naturalWidth > 0) {
+                    ctx.drawImage(runnerImg, x - r, y - r, r * 2, r * 2);
+                }
+                ctx.restore();
+            }
+
+            function drawHandSkeletons() {
+                ar.renderedHands.forEach(h => {
+                    const color = h.side === 'left' ? '#FB923C' : h.side === 'right' ? '#2DD4BF' : '#94A3B8';
+                    ctx.save();
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 4;
+                    ctx.lineCap = 'round';
+                    HAND_CONN.forEach(([a, b]) => {
+                        const pa = h.pts[a], pb = h.pts[b];
+                        if (!pa || !pb) return;
+                        ctx.beginPath();
+                        ctx.moveTo(pa.x, pa.y);
+                        ctx.lineTo(pb.x, pb.y);
+                        ctx.stroke();
+                    });
+                    h.pts.forEach((p, idx) => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, idx === 9 ? 10 : 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = idx === 9 ? '#FACC15' : '#FFFFFF';
+                        ctx.fill();
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    });
+                    if (h.side && h.pts[9]) {
+                        ctx.font = '700 18px Mali, Prompt, sans-serif';
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 4;
+                        const label = h.side === 'left' ? '✋ ซ้าย' : '🤚 ขวา';
+                        ctx.strokeText(label, h.pts[9].x - 28, h.pts[9].y - 22);
+                        ctx.fillText(label, h.pts[9].x - 28, h.pts[9].y - 22);
+                    }
+                    ctx.restore();
+                });
+            }
+
+            let lastFrameTs = performance.now();
+            function tick(now) {
+                const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
+                lastFrameTs = now;
+
+                processHands(now);
+
+                if (game.active && !game.paused) {
+                    // Countdown for Time Attack
+                    if (cfg.mode === 'timeattack') {
+                        game.timeLeft -= dt;
+                        hudVital.textContent = `⏱️ ${Math.max(0, Math.ceil(game.timeLeft))} วิ`;
+                        if (game.timeLeft <= 0) {
+                            endGame();
+                        }
+                    }
+
+                    // AR hand selection + hold-to-dash
+                    if (!game.gateResolved) {
+                        if (ar.stableSide) {
+                            if (game.chosenSide !== ar.stableSide) {
+                                game.chosenSide = ar.stableSide;
+                                game.holdTimer = 0;
+                            } else {
+                                game.holdTimer += dt;
+                            }
+                        } else if (!game.dashBurst) {
+                            game.holdTimer = Math.max(0, game.holdTimer - dt * 2);
+                        }
+
+                        const holdThreshold = cfg.mode === 'timeattack' ? 0.38 : 0.65;
+                        const pct = Math.min(100, Math.round((game.holdTimer / holdThreshold) * 100));
+                        leftProgress.style.width = game.chosenSide === 'left' ? `${pct}%` : '0%';
+                        rightProgress.style.width = game.chosenSide === 'right' ? `${pct}%` : '0%';
+                        btnLeft.classList.toggle('is-raised', game.chosenSide === 'left');
+                        btnRight.classList.toggle('is-raised', game.chosenSide === 'right');
+
+                        if (game.chosenSide && game.holdTimer >= holdThreshold) {
+                            game.dashBurst = true;
+                        }
+
+                        // Runner lane glide
+                        const targetX = game.chosenSide === 'left' ? -1 : game.chosenSide === 'right' ? 1 : 0;
+                        game.runnerX += (targetX - game.runnerX) * Math.min(1, dt * 10);
+
+                        // Gate approach
+                        let zSpeed = cfg.mode === 'timeattack'
+                            ? 0.22
+                            : Math.min(0.42, 0.16 + (game.level - 1) * 0.035);
+                        if (game.dashBurst) zSpeed = 1.95;
+
+                        // Wait gently near runner in endless mode if student hasn't raised either hand yet
+                        if (!game.chosenSide && !game.dashBurst && cfg.mode === 'endless3d' && game.gateZ >= 0.90) {
+                            game.gateZ = 0.90;
+                        } else {
+                            game.gateZ += zSpeed * dt;
+                        }
+
+                        game.scrollOffset = (game.scrollOffset + (game.dashBurst ? 1.8 : 0.45) * dt) % 1;
+
+                        if (game.gateZ >= 1.0 && game.chosenSide) {
+                            resolveGate(game.chosenSide);
+                        }
+                    }
+                }
+
+                // Particles update
+                for (let i = game.particles.length - 1; i >= 0; i--) {
+                    const p = game.particles[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy += 320 * dt;
+                    p.life -= dt;
+                    if (p.life <= 0) game.particles.splice(i, 1);
+                }
+
+                // Draw scene
+                const W = canvas.width, H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                drawBackground(W, H, ar.camState === 'on');
+                drawGatePair(W, H);
+                drawRunner(W, H, now);
+
+                game.particles.forEach(p => {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                drawHandSkeletons();
+                requestAnimationFrame(tick);
+            }
+
+            // Initialize camera & animation loop
+            Audio.setTrack('menu');
+            initCameraAndAR();
+            requestAnimationFrame(tick);
+
+            // Auto-start if ?quick=1
+            try {
+                if (new URLSearchParams(window.location.search).get('quick') === '1') {
+                    startGame();
+                }
+            } catch (_) {}
+        })();
+    </script>
+</body>
+</html>
