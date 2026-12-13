@@ -56,6 +56,7 @@ Free To Use Music for Video
     }
 
     let musicEnabled = getEnabled();
+    let suspendedByMedia = false;
     const bgmAudio = new Audio(audioUrl);
     bgmAudio.loop = true;
     bgmAudio.preload = 'auto';
@@ -195,6 +196,7 @@ Free To Use Music for Video
             removeUnlockListeners();
             return;
         }
+        if (suspendedByMedia) return;
         if (e.type === 'pointerdown' && e.target && e.target.closest && e.target.closest('[data-bgm-toggle="1"]')) {
             return;
         }
@@ -206,7 +208,7 @@ Free To Use Music for Video
     }
 
     function tryPlay() {
-        if (!musicEnabled) {
+        if (!musicEnabled || suspendedByMedia) {
             try { bgmAudio.pause(); } catch (_) {}
             return Promise.resolve(false);
         }
@@ -235,6 +237,7 @@ Free To Use Music for Video
 
     function setEnabled(on) {
         musicEnabled = Boolean(on);
+        if (musicEnabled) suspendedByMedia = false;
         saveEnabled(musicEnabled);
         updateUI();
         if (!musicEnabled) {
@@ -244,6 +247,20 @@ Free To Use Music for Video
             return Promise.resolve(false);
         }
         return tryPlay();
+    }
+
+    function pauseForMedia() {
+        suspendedByMedia = true;
+        saveCurrentTime();
+        try { bgmAudio.pause(); } catch (_) {}
+    }
+
+    function resumeAfterMedia() {
+        suspendedByMedia = false;
+        if (musicEnabled && !document.hidden) {
+            return tryPlay();
+        }
+        return Promise.resolve(false);
     }
 
     function toggle() {
@@ -269,10 +286,13 @@ Free To Use Music for Video
     global.addEventListener('pageshow', () => {
         musicEnabled = getEnabled();
         updateUI();
-        if (musicEnabled) tryPlay();
+        if (musicEnabled && !suspendedByMedia) tryPlay();
     });
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && musicEnabled) {
+        if (document.hidden) {
+            saveCurrentTime();
+            try { bgmAudio.pause(); } catch (_) {}
+        } else if (musicEnabled && !suspendedByMedia) {
             tryPlay();
         }
     });
@@ -287,6 +307,8 @@ Free To Use Music for Video
         getEnabled: () => musicEnabled,
         setEnabled,
         toggle,
-        sync: tryPlay
+        sync: tryPlay,
+        pauseForMedia,
+        resumeAfterMedia
     };
 })(window);

@@ -38,6 +38,10 @@ Free To Use Music for Video
       --games-pill-bg: #DCF8F2;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -784,10 +788,10 @@ Free To Use Music for Video
     </header>
 
     <main class="menu-grid" aria-label="เมนูไวยากรณ์พื้นฐาน">
-      <a id="menu-grammar-lessons" class="menu-card menu-card--lessons" href="#lesson-coming-soon" draggable="false">
+      <a id="menu-grammar-lessons" class="menu-card menu-card--lessons" href="บทเรียน/index.html" draggable="false">
         <div class="card-top-row">
-          <span class="lesson-pill">📚 บทเรียนไวยากรณ์</span>
-          <span id="lessonSoonTag" class="soon-pill">✨ เร็วๆ นี้</span>
+          <span class="lesson-pill">🎵 บทเรียนเพลง 12 เพลง</span>
+          <span id="lessonSoonTag" class="soon-pill" hidden>✨ เร็วๆ นี้</span>
         </div>
 
         <div class="portrait-stage">
@@ -805,8 +809,8 @@ Free To Use Music for Video
         </div>
 
         <div class="card-text">
-          <h2 class="card-title">บทเรียนไวยากรณ์พื้นฐาน</h2>
-          <p class="card-desc">เรียนรู้เรื่องอักษรนำ คำ รร คำควบกล้ำ ตัวการันต์ และมาตราตัวสะกดกับครูดาว</p>
+          <h2 class="card-title">บทเรียนเพลงไวยากรณ์พื้นฐาน</h2>
+          <p class="card-desc">ร้องและเรียนรู้ไวยากรณ์ไทยผ่าน 12 เพลงสนุกๆ ทั้งสระอะ ตัวสะกด คำเป็นคำตาย ควบกล้ำ รร อักษรนำ และตัวการันต์!</p>
         </div>
 
         <div class="card-cta">เข้าสู่บทเรียน ▶</div>
@@ -842,7 +846,7 @@ Free To Use Music for Video
 
     <footer class="footer-stack">
       <div class="info-pill">
-        🎪 สนุกกับตลาดภาษาไทย 7 เกม ทั้งโหมดแตะจอ AR จับมือ และแข่ง 2 ทีม!
+        🎵 ครบ 12 เพลงไวยากรณ์สนุกๆ และ 🎪 7 เกมตลาดภาษาไทย ทั้งโหมดแตะจอและ AR!
       </div>
       <p class="music-credit">🎵 Music track: Happy Feet by Aetheric · Source: https://freetouse.com/music · Free To Use Music for Video</p>
     </footer>
@@ -879,7 +883,7 @@ Free To Use Music for Video
   <script>
     // กำหนดลิงก์ปลายทางของบทเรียนไวยากรณ์ (ใส่ลิงก์ที่ lesson เมื่อสร้างไฟล์บทเรียนเสร็จแล้ว)
     const GRAMMAR_LINKS = {
-      lesson: '',
+      lesson: 'บทเรียน/index.html',
       games: 'Game/index.html'
     };
 

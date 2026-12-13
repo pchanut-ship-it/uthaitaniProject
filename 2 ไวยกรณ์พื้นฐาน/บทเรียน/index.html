@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+Music track: Happy Feet by Aetheric
+Source: https://freetouse.com/music
+Free To Use Music for Video
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🎵 เพลงสนุกสอนไวยากรณ์พื้นฐาน — 12 บทเพลง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Mali', 'Prompt', 'Leelawadee UI', 'Sarabun', sans-serif;
+      --font-body: 'Prompt', 'Mali', 'Leelawadee UI', 'Sarabun', sans-serif;
+      --sky-top: #FFF9EB;
+      --sky-mid: #EFF9FF;
+      --meadow-tint: #DFF5C8;
+      --ink-main: #2B3452;
+      --ink-soft: #5A647E;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: var(--font-display);
+      color: var(--ink-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--meadow-tint) 100%);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Decorative Background ===== */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sun-wrap {
+      position: absolute;
+      top: -26px;
+      right: 4%;
+      width: clamp(84px, 10vw, 130px);
+      height: clamp(84px, 10vw, 130px);
+      animation: sunSpin 48s linear infinite;
+      opacity: 0.92;
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.86;
+    }
+
+    .cloud-1 {
+      top: 5%;
+      left: 5%;
+      width: clamp(95px, 12vw, 160px);
+      animation: cloudDrift 28s ease-in-out infinite alternate;
+    }
+
+    .cloud-2 {
+      top: 13%;
+      right: 17%;
+      width: clamp(78px, 9vw, 130px);
+      animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+    }
+
+    .meadow-hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(72px, 14vh, 140px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== Main App Shell ===== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1320px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(14px, 2vh, 24px) clamp(14px, 2.5vw, 32px) clamp(16px, 2.4vh, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2vh, 20px);
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .pill-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 50px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: clamp(0.92rem, 1.2vw, 1.06rem);
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:active,
+    .pill-btn.is-pressed {
+      transform: translateY(4px);
+    }
+
+    .pill-btn--back {
+      background: #FFFFFF;
+      border: 3px solid #FFB36B;
+      box-shadow: 0 5px 0 #E07A2F, 0 8px 16px rgba(0, 0, 0, 0.06);
+      color: #9A420A;
+    }
+
+    .pill-btn--back:active,
+    .pill-btn--back.is-pressed {
+      box-shadow: 0 1px 0 #E07A2F;
+    }
+
+    .pill-btn--home {
+      background: #FFFFFF;
+      border: 3px solid #FFD166;
+      box-shadow: 0 5px 0 #E0A82E, 0 8px 16px rgba(0, 0, 0, 0.06);
+      color: #9A5B00;
+    }
+
+    .pill-btn--home:active,
+    .pill-btn--home.is-pressed {
+      box-shadow: 0 1px 0 #E0A82E;
+    }
+
+    .pill-btn--games {
+      background: #E3FAF5;
+      border: 3px solid #6DD5C5;
+      box-shadow: 0 5px 0 #1E9485, 0 8px 16px rgba(30, 148, 133, 0.12);
+      color: #0E6E62;
+    }
+
+    .pill-btn--games:active,
+    .pill-btn--games.is-pressed {
+      box-shadow: 0 1px 0 #1E9485;
+    }
+
+    .pill-btn--music {
+      border: 3px solid #C4AEF7;
+      background: #F4EEFF;
+      box-shadow: 0 5px 0 #8B6CD9, 0 8px 16px rgba(102, 74, 179, 0.14);
+      color: #4F3693;
+      min-width: 136px;
+    }
+
+    .pill-btn--music:active,
+    .pill-btn--music.is-pressed {
+      box-shadow: 0 1px 0 #8B6CD9;
+    }
+
+    .pill-btn--music.is-muted {
+      border-color: #CCD4E3;
+      box-shadow: 0 5px 0 #AAB4C8;
+      color: #6B748C;
+      background: #F4F6FA;
+    }
+
+    .pill-btn--music.is-muted:active,
+    .pill-btn--music.is-muted.is-pressed {
+      box-shadow: 0 1px 0 #AAB4C8;
+    }
+
+    .title-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .title-center h1 {
+      font-size: clamp(1.55rem, 2.85vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink-main);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.94);
+    }
+
+    .subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+      font-weight: 600;
+      color: #4A5A7D;
+    }
+
+    /* ===== Filter & Progress Strip ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 3px solid #D9E8F5;
+      border-radius: 26px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 18px rgba(43, 52, 82, 0.08);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 2.5px solid #D5E2F0;
+      background: #FFFFFF;
+      color: #3C4968;
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 6px 14px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #C2D3E6;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.16s ease;
+    }
+
+    .filter-chip:active,
+    .filter-chip.is-pressed {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #C2D3E6;
+    }
+
+    .filter-chip.is-active {
+      background: linear-gradient(180deg, #FF9447 0%, #EE6B1F 100%);
+      border-color: #FFB36B;
+      box-shadow: 0 3px 0 #B94808;
+      color: #FFFFFF;
+    }
+
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #FFF9DC;
+      border: 2.5px solid #FFD166;
+      box-shadow: 0 3px 0 #E0A82E;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #8A5200;
+      white-space: nowrap;
+    }
+
+    /* ===== 12-Song Grid ===== */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 22px);
+      align-items: stretch;
+    }
+
+    .song-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--ink-main);
+      background: var(--card-bg, #FFFDF9);
+      border: 4px solid var(--card-border, #FFB36B);
+      border-radius: 28px;
+      box-shadow: 0 10px 0 var(--card-base, #E07A2F), 0 16px 28px rgba(43, 52, 82, 0.12);
+      padding: 14px 16px 18px;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+      overflow: hidden;
+    }
+
+    @media (hover: hover) {
+      .song-card:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    .song-card:active,
+    .song-card.is-pressed {
+      transform: translateY(7px);
+      box-shadow: 0 3px 0 var(--card-base, #E07A2F), 0 8px 16px rgba(43, 52, 82, 0.12);
+    }
+
+    .theme-amber {
+      --card-bg: linear-gradient(180deg, #FFF5E1 0%, #FFFDF8 50%, #FFF3DB 100%);
+      --card-border: #FFB36B;
+      --card-base: #E07A2F;
+      --tag-bg: #FFEAD1;
+      --tag-border: #FFBF80;
+      --tag-ink: #A64D0A;
+      --cta-bg: linear-gradient(180deg, #FF9447 0%, #EE6B1F 100%);
+      --cta-base: #B94808;
+      --thumb-grad: linear-gradient(135deg, #FFD394 0%, #FFAE6B 100%);
+    }
+
+    .theme-sky {
+      --card-bg: linear-gradient(180deg, #E8F6FF 0%, #FAFDFF 50%, #E3F3FF 100%);
+      --card-border: #72C5F8;
+      --card-base: #1D82C4;
+      --tag-bg: #D9F0FF;
+      --tag-border: #8AD0FA;
+      --tag-ink: #0E5E96;
+      --cta-bg: linear-gradient(180deg, #3BB2F6 0%, #168AD4 100%);
+      --cta-base: #0D6199;
+      --thumb-grad: linear-gradient(135deg, #9AD8FF 0%, #56B8F5 100%);
+    }
+
+    .theme-pink {
+      --card-bg: linear-gradient(180deg, #FFEDF5 0%, #FFFAFC 50%, #FFE4F0 100%);
+      --card-border: #F89CC3;
+      --card-base: #CC457E;
+      --tag-bg: #FFE0ED;
+      --tag-border: #FAB4D2;
+      --tag-ink: #9E2157;
+      --cta-bg: linear-gradient(180deg, #F76EA8 0%, #DF3E82 100%);
+      --cta-base: #A31F58;
+      --thumb-grad: linear-gradient(135deg, #FFB8D6 0%, #F57FB0 100%);
+    }
+
+    .theme-green {
+      --card-bg: linear-gradient(180deg, #E9FCEB 0%, #FAFFFB 50%, #E1F9E5 100%);
+      --card-border: #76D68B;
+      --card-base: #239A44;
+      --tag-bg: #DDF8E3;
+      --tag-border: #8EE29E;
+      --tag-ink: #166B2C;
+      --cta-bg: linear-gradient(180deg, #3CC861 0%, #20A343 100%);
+      --cta-base: #14732D;
+      --thumb-grad: linear-gradient(135deg, #A9F0B9 0%, #5FD178 100%);
+    }
+
+    .theme-purple {
+      --card-bg: linear-gradient(180deg, #F3EDFF 0%, #FDFBFF 50%, #ECE4FF 100%);
+      --card-border: #B99CF9;
+      --card-base: #764AD4;
+      --tag-bg: #EAE0FF;
+      --tag-border: #CBB6FB;
+      --tag-ink: #4E27A3;
+      --cta-bg: linear-gradient(180deg, #986DF7 0%, #7647DC 100%);
+      --cta-base: #5228AB;
+      --thumb-grad: linear-gradient(135deg, #D2BDFC 0%, #A27EF7 100%);
+    }
+
+    .theme-soon {
+      --card-bg: linear-gradient(180deg, #F4F6FA 0%, #FFFFFF 55%, #EEF2F7 100%);
+      --card-border: #C7D2E2;
+      --card-base: #93A2B8;
+      --tag-bg: #FFF7D4;
+      --tag-border: #F6D258;
+      --tag-ink: #946308;
+      --cta-bg: linear-gradient(180deg, #94A3B8 0%, #64748B 100%);
+      --cta-base: #475569;
+      --thumb-grad: linear-gradient(135deg, #E8EEF7 0%, #D4DFEE 100%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .song-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 2px solid var(--tag-border);
+      color: var(--tag-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .duration-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #DCE5F0;
+      color: #475569;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .watched-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      border: 2px solid #86EFAC;
+      color: #166534;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 14px rgba(43, 52, 82, 0.14);
+      background: var(--thumb-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .thumb-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 12px;
+      color: var(--ink-main);
+    }
+
+    .thumb-fallback-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .thumb-fallback-text {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.04) 70%);
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid var(--card-border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      color: #E11D48;
+      padding-left: 4px;
+      transition: transform 0.16s ease;
+    }
+
+    @media (hover: hover) {
+      .song-card:hover .play-circle {
+        transform: scale(1.08);
+      }
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .song-title {
+      font-size: clamp(1.1rem, 1.48vw, 1.3rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink-main);
+    }
+
+    .song-desc {
+      font-family: var(--font-body);
+      font-size: clamp(0.86rem, 1vw, 0.94rem);
+      font-weight: 500;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+
+    .song-cta {
+      margin-top: auto;
+      min-height: 48px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--cta-bg);
+      box-shadow: 0 5px 0 var(--cta-base);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      font-weight: 700;
+      width: 100%;
+    }
+
+    /* ===== Video Modal (on http/https) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 25, 43, 0.62);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .video-modal-card {
+      width: 100%;
+      max-width: 900px;
+      background: #FFFDF9;
+      border: 4px solid #FFB36B;
+      border-radius: 30px;
+      box-shadow: 0 12px 0 #E07A2F, 0 28px 60px rgba(15, 23, 42, 0.38);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .video-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .video-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .video-modal-title {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+    }
+
+    .video-close-btn {
+      appearance: none;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2.5px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #B91C1C;
+      box-shadow: 0 4px 0 #DC2626;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-close-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #DC2626;
+    }
+
+    .video-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0F172A;
+      border: 3px solid #E2E8F0;
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .video-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-nav-btn {
+      appearance: none;
+      text-decoration: none;
+      min-height: 46px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 2.5px solid #96E6DA;
+      background: #E3FAF5;
+      color: #0E6E62;
+      box-shadow: 0 4px 0 #1E9485;
+    }
+
+    .modal-nav-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1E9485;
+    }
+
+    .modal-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+      transform: none;
+    }
+
+    .modal-yt-link {
+      text-decoration: none;
+      min-height: 46px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #9F1239;
+    }
+
+    /* ===== Coming Soon Modal ===== */
+    .soon-modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFDF9;
+      border: 4px solid #7AD9CA;
+      border-radius: 32px;
+      box-shadow: 0 12px 0 #1E9485, 0 28px 60px rgba(24, 34, 62, 0.28);
+      padding: 26px 24px;
+      text-align: center;
+    }
+
+    .soon-avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFF4E6;
+      border: 4px solid #8CE0D3;
+    }
+
+    .soon-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .soon-title {
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    .soon-text {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      line-height: 1.52;
+      margin-bottom: 18px;
+    }
+
+    .soon-close-btn {
+      appearance: none;
+      min-height: 50px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 2.5px solid #88DDD0;
+      background: #E8F8F5;
+      color: #13786B;
+      box-shadow: 0 5px 0 #269B8C;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== Footer ===== */
+    .credit-footer {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 6px;
+    }
+
+    .music-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(167, 198, 214, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5E6B84;
+      text-align: center;
+    }
+
+    /* ===== Tap Sparkle Burst ===== */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 1.25rem;
+      animation: sparkleFly 0.58s ease-out forwards;
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(24px); }
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(28deg); }
+    }
+
+    @media (max-width: 1060px) {
+      .songs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .top-bar {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "left right"
+          "title title";
+      }
+      .nav-left { grid-area: left; }
+      .nav-right { grid-area: right; }
+      .title-center { grid-area: title; }
+    }
+
+    @media (max-width: 640px) {
+      .songs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-wrap,
+      .cloud,
+      .tap-sparkle {
+        animation: none !important;
+      }
+      .song-card,
+      .pill-btn,
+      .filter-chip {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="sun-wrap" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="30" fill="#FFE066"/>
+      <g stroke="#FFD166" stroke-width="6" stroke-linecap="round">
+        <line x1="60" y1="8" x2="60" y2="20"/>
+        <line x1="60" y1="100" x2="60" y2="112"/>
+        <line x1="8" y1="60" x2="20" y2="60"/>
+        <line x1="100" y1="60" x2="112" y2="60"/>
+        <line x1="23" y1="23" x2="32" y2="32"/>
+        <line x1="88" y1="88" x2="97" y2="97"/>
+        <line x1="97" y1="23" x2="88" y2="32"/>
+        <line x1="32" y1="88" x2="23" y2="97"/>
+      </g>
+    </svg>
+    <svg class="cloud cloud-1" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 180 80" fill="none">
+      <path d="M35 66h110a22 22 0 0 0 4-43.6A32 32 0 0 0 88 18a28 28 0 0 0-52 14A18 18 0 0 0 35 66Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <svg class="meadow-hills" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 95C280 20 560 140 860 75C1120 18 1300 45 1440 80V180H0V95Z" fill="#C9ECAA"/>
+    <path d="M0 125C360 65 700 155 1040 102C1230 72 1350 96 1440 112V180H0V125Z" fill="#B2E289"/>
+  </svg>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="nav-left">
+        <a href="../index.html" class="pill-btn pill-btn--back" draggable="false" aria-label="ย้อนกลับไปหน้าเมนูไวยากรณ์">⬅ ย้อนกลับ</a>
+        <a href="../../index.html" class="pill-btn pill-btn--home" draggable="false" aria-label="กลับหน้าหลัก">🏠 หน้าหลัก</a>
+      </div>
+
+      <div class="title-center">
+        <h1>🎵 เพลงสนุกสอนไวยากรณ์พื้นฐาน</h1>
+        <p class="subtitle">แตะเลือกเพลงที่หนูอยากฟังและร้องตามได้เลย! (12 บทเพลง)</p>
+      </div>
+
+      <div class="nav-right">
+        <a href="../Game/index.html" class="pill-btn pill-btn--games" draggable="false">🎪 ไปเล่น 7 เกม</a>
+        <button type="button" class="pill-btn pill-btn--music" id="musicToggle" aria-pressed="true">
+          <span id="musicIcon" aria-hidden="true">🎵</span>
+          <span id="musicLabel">เพลง: เปิด</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="เลือกหมวดเพลง">
+      <div class="filter-chips" id="filterChips">
+        <button type="button" class="filter-chip is-active" data-filter="all">🌟 ทั้งหมด (12)</button>
+        <button type="button" class="filter-chip" data-filter="sara-a">🫧 สระอะ (2)</button>
+        <button type="button" class="filter-chip" data-filter="matra">🧩 ตัวสะกด (2)</button>
+        <button type="button" class="filter-chip" data-filter="pen-tai">⚡ คำเป็น-คำตาย (1)</button>
+        <button type="button" class="filter-chip" data-filter="kuab">🚀 คำควบกล้ำ (2)</button>
+        <button type="button" class="filter-chip" data-filter="ror-nam">✨ ร หัน &amp; อักษรนำ (3)</button>
+        <button type="button" class="filter-chip" data-filter="silent">🔕 การันต์ &amp; ซ่อนเสียง (2)</button>
+      </div>
+      <div class="progress-chip" id="watchedProgressChip">⭐ ฟังแล้ว 0 / 10 เพลง</div>
+    </section>
+
+    <main class="songs-grid" id="songsGrid" aria-label="รายการเพลงไวยากรณ์พื้นฐานทั้ง 12 เพลง"></main>
+
+    <footer class="credit-footer">
+      <p class="music-credit">🎵 Music track: Happy Feet by Aetheric · Source: https://freetouse.com/music · Free To Use Music for Video</p>
+    </footer>
+  </div>
+
+  <!-- Inline Video Player Modal (used when served over http/https) -->
+  <div id="videoPlayerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div class="video-modal-head">
+        <h2 id="videoModalTitle" class="video-modal-title">กำลังเล่นเพลง</h2>
+        <button type="button" id="videoCloseBtn" class="video-close-btn">✕ ปิดหน้าต่าง</button>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          id="videoIframe"
+          src=""
+          title="YouTube video player"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-modal-actions">
+        <div class="video-nav-group">
+          <button type="button" id="prevSongBtn" class="modal-nav-btn">⬅ เพลงก่อนหน้า</button>
+          <button type="button" id="nextSongBtn" class="modal-nav-btn">เพลงถัดไป ➡</button>
+        </div>
+        <a id="openYoutubeLink" class="modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" draggable="false">
+          เปิดบน YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friendly Coming Soon Modal (Songs 11 & 12) -->
+  <div id="comingSoonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="soonModalTitle">
+    <div class="soon-modal-card">
+      <div class="soon-avatar">
+        <img src="../../1 คำศัพท์พื้นฐาน/บทเรียน/ตัวละคร/ครูดาว.png" alt="ครูดาว" draggable="false">
+      </div>
+      <h2 id="soonModalTitle" class="soon-title">เพลงนี้กำลังเตรียมให้อยู่จ้า!</h2>
+      <p id="soonModalText" class="soon-text"></p>
+      <button type="button" id="soonCloseBtn" class="soon-close-btn">ตกลง · ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <script src="../../bgm.js"></script>
+  <script>
+    (function initGrammarSongsPage() {
+      const WATCHED_STORAGE_KEY = 'uthaitani_grammar_songs_watched';
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+      const SONGS = [
+        {
+          num: 1,
+          title: 'อะ อะ อะ เสียงอะซ่อนอยู่ (Remastered)',
+          duration: '2:54',
+          youtubeUrl: 'https://youtu.be/892RB5XMO-E',
+          videoId: '892RB5XMO-E',
+          category: 'sara-a',
+          categoryLabel: '🫧 สระอะ',
+          theme: 'theme-amber',
+          emoji: '🫧',
+          desc: 'มารู้จักคำที่ออกเสียง "อะ" แต่ซ่อนรูปไม่เห็นตัวสระอะกันเถอะ!'
+        },
+        {
+          num: 2,
+          title: 'สระอะเห็นชัด คำที่มีประวิสรรชนีย์',
+          duration: '2:01',
+          youtubeUrl: 'https://youtu.be/OQTbGyRhuU8',
+          videoId: 'OQTbGyRhuU8',
+          category: 'sara-a',
+          categoryLabel: '🫧 สระอะ',
+          theme: 'theme-sky',
+          emoji: '✨',
+          desc: 'ฝึกจำคำประวิสรรชนีย์ที่เขียนรูปสระ "ะ" ให้เห็นชัดเจน!'
+        },
+        {
+          num: 3,
+          title: '4 แม่ แก๊งตัวสะกด (มาตราตัวสะกดตรงตามมาตรา)',
+          duration: '1:45',
+          youtubeUrl: 'https://youtu.be/z_dwcjt6npQ',
+          videoId: 'z_dwcjt6npQ',
+          category: 'matra',
+          categoryLabel: '🧩 ตัวสะกด',
+          theme: 'theme-pink',
+          emoji: '🧩',
+          desc: 'รู้จักแม่ตัวสะกดตรงตามมาตรา สนุกจำง่ายร้องตามได้ทันที'
+        },
+        {
+          num: 4,
+          title: 'กก กด กน กบ จบครบสี่แม่',
+          duration: '2:49',
+          youtubeUrl: 'https://youtu.be/fR3T9MocB-A',
+          videoId: 'fR3T9MocB-A',
+          category: 'matra',
+          categoryLabel: '🧩 ตัวสะกด',
+          theme: 'theme-green',
+          emoji: '🐸',
+          desc: 'ท่องจำมาตราตัวสะกดไม่ตรงตามมาตรา แม่ กก กด กน กบ ครบจบในเพลงเดียว!'
+        },
+        {
+          num: 5,
+          title: 'คำเป็น คำตาย ทายให้ถูก!',
+          duration: '1:50',
+          youtubeUrl: 'https://youtu.be/aJsH9hVdA1I',
+          videoId: 'aJsH9hVdA1I',
+          category: 'pen-tai',
+          categoryLabel: '⚡ คำเป็น-คำตาย',
+          theme: 'theme-purple',
+          emoji: '⚡',
+          desc: 'แยกคำเป็นและคำตายอย่างสนุกสนาน ร้องไปทายไปจำแม่นสุดๆ'
+        },
+        {
+          num: 6,
+          title: 'แก๊งจิ๋วเสียงควบ ตะลุย 3 ด่านมหาสนุก',
+          duration: '2:11',
+          youtubeUrl: 'https://youtu.be/bXUNquxecYM',
+          videoId: 'bXUNquxecYM',
+          category: 'kuab',
+          categoryLabel: '🚀 คำควบกล้ำ',
+          theme: 'theme-amber',
+          emoji: '🚀',
+          desc: 'ตะลุยด่านคำควบกล้ำแท้ ร ล ว ออกเสียงควบพร้อมกัน!'
+        },
+        {
+          num: 7,
+          title: 'คำควบกล้ำไม่แท้ ตอน ร เรือซ่อนเสียง! (Remastered)',
+          duration: '0:58',
+          youtubeUrl: 'https://youtu.be/2I9ITc6PpPY',
+          videoId: '2I9ITc6PpPY',
+          category: 'kuab',
+          categoryLabel: '🚀 คำควบกล้ำ',
+          theme: 'theme-sky',
+          emoji: '⛵',
+          desc: 'ค้นพบความลับของ ร เรือ ในคำควบกล้ำไม่แท้และ ทร ออกเสียง ซ!'
+        },
+        {
+          num: 8,
+          title: 'ร หัน หรรษา – ร เรือคู่ ชวนหนูอ่าน',
+          duration: '1:18',
+          youtubeUrl: 'https://youtu.be/Hc5y8dCYX74',
+          videoId: 'Hc5y8dCYX74',
+          category: 'ror-nam',
+          categoryLabel: '✨ ร หัน & อักษรนำ',
+          theme: 'theme-pink',
+          emoji: '🎪',
+          desc: 'ชวนหนูอ่านคำ รร (ร หัน) ทั้งแบบมีตัวสะกดและไม่มีตัวสะกด'
+        },
+        {
+          num: 9,
+          title: 'อักษรนำ พาเพื่อนอ่าน',
+          duration: '1:31',
+          youtubeUrl: 'https://youtu.be/y2xv0mvgjl4',
+          videoId: 'y2xv0mvgjl4',
+          category: 'ror-nam',
+          categoryLabel: '✨ ร หัน & อักษรนำ',
+          theme: 'theme-green',
+          emoji: '👯',
+          desc: 'เรียนรู้หลักการอ่านคำอักษรนำแสนสนุก ร้องตามกับเพื่อนๆ ได้เลย'
+        },
+        {
+          num: 10,
+          title: 'มหัศจรรย์ ห นำ',
+          duration: '1:24',
+          youtubeUrl: 'https://youtu.be/s0h7ZyIJuQ4',
+          videoId: 's0h7ZyIJuQ4',
+          category: 'ror-nam',
+          categoryLabel: '✨ ร หัน & อักษรนำ',
+          theme: 'theme-purple',
+          emoji: '🪄',
+          desc: 'สนุกกับคำที่มี ห นำ ย น ม ร ล ว ฟังเพลินจำได้ไว!'
+        },
+        {
+          num: 11,
+          title: 'การันต์ ไม่ออกเสียง!',
+          duration: '1:41',
+          youtubeUrl: '',
+          videoId: '',
+          category: 'silent',
+          categoryLabel: '🔕 การันต์ & ซ่อนเสียง',
+          theme: 'theme-soon',
+          emoji: '🔕',
+          desc: 'เพลงสอนคำที่มีตัวการันต์ (ไม้ทัณฑฆาต) — กำลังจัดทำวิดีโอเร็วๆ นี้'
+        },
+        {
+          num: 12,
+          title: 'ธ ธง นักซ่อนเสียง',
+          duration: '1:10',
+          youtubeUrl: '',
+          videoId: '',
+          category: 'silent',
+          categoryLabel: '🔕 การันต์ & ซ่อนเสียง',
+          theme: 'theme-soon',
+          emoji: '🚩',
+          desc: 'เพลงสอนคำที่มีตัวซ่อนเสียง — กำลังจัดทำวิดีโอเร็วๆ นี้'
+        }
+      ];
+
+      const playableSongs = SONGS.filter(s => Boolean(s.videoId));
+      const songsGrid = document.getElementById('songsGrid');
+      const filterChips = document.querySelectorAll('#filterChips .filter-chip');
+      const watchedProgressChip = document.getElementById('watchedProgressChip');
+
+      const videoModal = document.getElementById('videoPlayerModal');
+      const videoModalTitle = document.getElementById('videoModalTitle');
+      const videoIframe = document.getElementById('videoIframe');
+      const videoCloseBtn = document.getElementById('videoCloseBtn');
+      const prevSongBtn = document.getElementById('prevSongBtn');
+      const nextSongBtn = document.getElementById('nextSongBtn');
+      const openYoutubeLink = document.getElementById('openYoutubeLink');
+
+      const comingSoonModal = document.getElementById('comingSoonModal');
+      const soonModalTitle = document.getElementById('soonModalTitle');
+      const soonModalText = document.getElementById('soonModalText');
+      const soonCloseBtn = document.getElementById('soonCloseBtn');
+
+      let currentFilter = 'all';
+      let activePlayableIndex = -1;
+
+      function loadWatchedSet() {
+        try {
+          const raw = localStorage.getItem(WATCHED_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      const watchedSet = loadWatchedSet();
+
+      function saveWatchedSet() {
+        try {
+          localStorage.setItem(WATCHED_STORAGE_KEY, JSON.stringify(Array.from(watchedSet)));
+        } catch (_) {}
+      }
+
+      function updateWatchedChip() {
+        const count = playableSongs.filter(s => watchedSet.has(s.num)).length;
+        watchedProgressChip.textContent = `⭐ ฟังแล้ว ${count} / ${playableSongs.length} เพลง`;
+      }
+
+      function markSongWatched(songNum) {
+        watchedSet.add(songNum);
+        saveWatchedSet();
+        updateWatchedChip();
+        const badge = document.querySelector(`[data-watched-badge="${songNum}"]`);
+        if (badge) badge.hidden = false;
+      }
+
+      function spawnSparkles(x, y) {
+        if (!x && !y) return;
+        const symbols = ['🎵', '⭐', '✨', '🎶', '💛'];
+        const offsets = [
+          [-26, -28],
+          [28, -24],
+          [-32, 16],
+          [30, 18],
+          [0, -36]
+        ];
+        offsets.forEach(([dx, dy], idx) => {
+          const star = document.createElement('span');
+          star.className = 'tap-sparkle';
+          star.textContent = symbols[idx % symbols.length];
+          star.style.left = x + 'px';
+          star.style.top = y + 'px';
+          star.style.setProperty('--tx', dx + 'px');
+          star.style.setProperty('--ty', dy + 'px');
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 600);
+        });
+      }
+
+      function openVideoModal(song) {
+        activePlayableIndex = playableSongs.findIndex(s => s.num === song.num);
+        if (window.UthaitaniBgm && typeof window.UthaitaniBgm.pauseForMedia === 'function') {
+          window.UthaitaniBgm.pauseForMedia();
+        }
+        videoModalTitle.textContent = `🎵 เพลงที่ ${song.num}: ${song.title}`;
+        videoIframe.src = `https://www.youtube-nocookie.com/embed/${song.videoId}?autoplay=1&rel=0`;
+        openYoutubeLink.href = song.youtubeUrl;
+        prevSongBtn.disabled = activePlayableIndex <= 0;
+        nextSongBtn.disabled = activePlayableIndex >= playableSongs.length - 1;
+        videoModal.classList.add('is-open');
+      }
+
+      function closeVideoModal() {
+        videoModal.classList.remove('is-open');
+        videoIframe.src = '';
+        if (window.UthaitaniBgm && typeof window.UthaitaniBgm.resumeAfterMedia === 'function') {
+          window.UthaitaniBgm.resumeAfterMedia();
+        }
+      }
+
+      function openComingSoonModal(song) {
+        soonModalTitle.textContent = `เพลงที่ ${song.num}: ${song.title}`;
+        soonModalText.textContent = `ครูดาวกำลังจัดทำวิดีโอเพลง "${song.title}" (${song.duration} นาที) ให้อยู่นะจ๊ะ ระหว่างรอ หนูเลือกฟังเพลงที่ 1–10 ก่อนได้เลย!`;
+        comingSoonModal.classList.add('is-open');
+      }
+
+      function closeComingSoonModal() {
+        comingSoonModal.classList.remove('is-open');
+      }
+
+      function createSongCard(song) {
+        const isPlayable = Boolean(song.videoId);
+        const card = document.createElement('a');
+        card.className = `song-card ${song.theme}`;
+        card.draggable = false;
+        card.href = isPlayable ? song.youtubeUrl : '#coming-soon';
+        if (isPlayable) {
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const badgesLeft = document.createElement('div');
+        badgesLeft.className = 'badges-left';
+
+        const numPill = document.createElement('span');
+        numPill.className = 'song-pill';
+        numPill.textContent = `เพลงที่ ${song.num}`;
+        badgesLeft.appendChild(numPill);
+
+        const catPill = document.createElement('span');
+        catPill.className = 'song-pill';
+        catPill.textContent = isPlayable ? song.categoryLabel : '✨ เร็วๆ นี้';
+        badgesLeft.appendChild(catPill);
+
+        const durPill = document.createElement('span');
+        durPill.className = 'duration-pill';
+        durPill.textContent = `⏱️ ${song.duration}`;
+        badgesLeft.appendChild(durPill);
+
+        top.appendChild(badgesLeft);
+
+        if (isPlayable) {
+          const watchedBadge = document.createElement('span');
+          watchedBadge.className = 'watched-pill';
+          watchedBadge.dataset.watchedBadge = String(song.num);
+          watchedBadge.textContent = '✅ ฟังแล้ว';
+          watchedBadge.hidden = !watchedSet.has(song.num);
+          top.appendChild(watchedBadge);
+        }
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb-wrap';
+
+        const fallbackDiv = document.createElement('div');
+        fallbackDiv.className = 'thumb-fallback';
+        fallbackDiv.innerHTML = `
+          <span class="thumb-fallback-emoji" aria-hidden="true">${song.emoji}</span>
+          <span class="thumb-fallback-text">${isPlayable ? '🎵 แตะเพื่อเปิดเพลงบน YouTube' : '🎵 กำลังจัดทำเร็วๆ นี้'}</span>
+        `;
+
+        if (isPlayable) {
+          const img = document.createElement('img');
+          img.src = `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg`;
+          img.alt = song.title;
+          img.loading = 'lazy';
+          img.draggable = false;
+          img.addEventListener('error', () => {
+            img.remove();
+            thumbWrap.insertBefore(fallbackDiv, thumbWrap.firstChild);
+          });
+          thumbWrap.appendChild(img);
+
+          const playOverlay = document.createElement('div');
+          playOverlay.className = 'play-overlay';
+          playOverlay.innerHTML = '<div class="play-circle" aria-hidden="true">▶</div>';
+          thumbWrap.appendChild(playOverlay);
+        } else {
+          thumbWrap.appendChild(fallbackDiv);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'song-title';
+        titleEl.textContent = song.title;
+
+        const descEl = document.createElement('p');
+        descEl.className = 'song-desc';
+        descEl.textContent = song.desc;
+
+        body.appendChild(titleEl);
+        body.appendChild(descEl);
+
+        const cta = document.createElement('div');
+        cta.className = 'song-cta';
+        cta.textContent = isPlayable ? '▶ ฟังเพลงเลย' : '✨ เร็วๆ นี้';
+
+        card.appendChild(top);
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        card.appendChild(cta);
+
+        card.addEventListener('pointerdown', (e) => {
+          card.classList.add('is-pressed');
+          spawnSparkles(e.clientX, e.clientY);
+        });
+        const clear = () => card.classList.remove('is-pressed');
+        card.addEventListener('pointerup', clear);
+        card.addEventListener('pointercancel', clear);
+        card.addEventListener('pointerleave', clear);
+
+        card.addEventListener('click', (e) => {
+          if (!isPlayable) {
+            e.preventDefault();
+            openComingSoonModal(song);
+            return;
+          }
+          markSongWatched(song.num);
+          if (isHttp) {
+            e.preventDefault();
+            openVideoModal(song);
+          }
+        });
+
+        return card;
+      }
+
+      function renderSongs() {
+        songsGrid.innerHTML = '';
+        const list = currentFilter === 'all'
+          ? SONGS
+          : SONGS.filter(s => s.category === currentFilter);
+        list.forEach(song => {
+          songsGrid.appendChild(createSongCard(song));
+        });
+      }
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('pointerdown', () => chip.classList.add('is-pressed'));
+        const clear = () => chip.classList.remove('is-pressed');
+        chip.addEventListener('pointerup', clear);
+        chip.addEventListener('pointercancel', clear);
+        chip.addEventListener('pointerleave', clear);
+
+        chip.addEventListener('click', () => {
+          currentFilter = chip.dataset.filter || 'all';
+          filterChips.forEach(c => c.classList.toggle('is-active', c === chip));
+          renderSongs();
+        });
+      });
+
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          btn.classList.add('is-pressed');
+          spawnSparkles(e.clientX, e.clientY);
+        });
+        const clear = () => btn.classList.remove('is-pressed');
+        btn.addEventListener('pointerup', clear);
+        btn.addEventListener('pointercancel', clear);
+        btn.addEventListener('pointerleave', clear);
+      });
+
+      prevSongBtn.addEventListener('click', () => {
+        if (activePlayableIndex > 0) {
+          const prevSong = playableSongs[activePlayableIndex - 1];
+          markSongWatched(prevSong.num);
+          openVideoModal(prevSong);
+        }
+      });
+
+      nextSongBtn.addEventListener('click', () => {
+        if (activePlayableIndex < playableSongs.length - 1) {
+          const nextSong = playableSongs[activePlayableIndex + 1];
+          markSongWatched(nextSong.num);
+          openVideoModal(nextSong);
+        }
+      });
+
+      videoCloseBtn.addEventListener('click', closeVideoModal);
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeVideoModal();
+      });
+
+      soonCloseBtn.addEventListener('click', closeComingSoonModal);
+      comingSoonModal.addEventListener('click', (e) => {
+        if (e.target === comingSoonModal) closeComingSoonModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (videoModal.classList.contains('is-open')) closeVideoModal();
+          if (comingSoonModal.classList.contains('is-open')) closeComingSoonModal();
+        }
+      });
+
+      updateWatchedChip();
+      renderSongs();
+    })();
+  </script>
+</body>
+</html>
