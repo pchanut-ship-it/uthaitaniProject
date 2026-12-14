@@ -292,23 +292,6 @@ Free To Use Music for Video
       color: #FFFFFF;
     }
 
-    .progress-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 42px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #FFF9DC;
-      border: 2.5px solid #FFD166;
-      box-shadow: 0 3px 0 #E0A82E;
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #8A5200;
-      white-space: nowrap;
-    }
-
     /* ===== 12-Song Grid ===== */
     .songs-grid {
       display: grid;
@@ -456,20 +439,6 @@ Free To Use Music for Video
       background: rgba(255, 255, 255, 0.92);
       border: 2px solid #DCE5F0;
       color: #475569;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .watched-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #DCFCE7;
-      border: 2px solid #86EFAC;
-      color: #166534;
       font-family: var(--font-body);
       font-size: 0.8rem;
       font-weight: 700;
@@ -949,7 +918,6 @@ Free To Use Music for Video
         <button type="button" class="filter-chip" data-filter="ror-nam">✨ ร หัน &amp; อักษรนำ (3)</button>
         <button type="button" class="filter-chip" data-filter="silent">🔕 การันต์ &amp; ซ่อนเสียง (2)</button>
       </div>
-      <div class="progress-chip" id="watchedProgressChip">⭐ ฟังแล้ว 0 / 10 เพลง</div>
     </section>
 
     <main class="songs-grid" id="songsGrid" aria-label="รายการเพลงไวยากรณ์พื้นฐานทั้ง 12 เพลง"></main>
@@ -1002,7 +970,6 @@ Free To Use Music for Video
   <script src="../../bgm.js"></script>
   <script>
     (function initGrammarSongsPage() {
-      const WATCHED_STORAGE_KEY = 'uthaitani_grammar_songs_watched';
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
       const SONGS = [
@@ -1130,32 +1097,31 @@ Free To Use Music for Video
           num: 11,
           title: 'การันต์ ไม่ออกเสียง!',
           duration: '1:41',
-          youtubeUrl: '',
-          videoId: '',
+          youtubeUrl: 'https://youtu.be/grauXnYnE9M',
+          videoId: 'grauXnYnE9M',
           category: 'silent',
           categoryLabel: '🔕 การันต์ & ซ่อนเสียง',
-          theme: 'theme-soon',
+          theme: 'theme-amber',
           emoji: '🔕',
-          desc: 'เพลงสอนคำที่มีตัวการันต์ (ไม้ทัณฑฆาต) — กำลังจัดทำวิดีโอเร็วๆ นี้'
+          desc: 'รู้จักคำที่มีตัวการันต์ (ไม้ทัณฑฆาต) ฟังสนุกจำแม่นว่าตัวไหนไม่ออกเสียง!'
         },
         {
           num: 12,
           title: 'ธ ธง นักซ่อนเสียง',
           duration: '1:10',
-          youtubeUrl: '',
-          videoId: '',
+          youtubeUrl: 'https://youtu.be/fwQKyQVCH1c',
+          videoId: 'fwQKyQVCH1c',
           category: 'silent',
           categoryLabel: '🔕 การันต์ & ซ่อนเสียง',
-          theme: 'theme-soon',
+          theme: 'theme-sky',
           emoji: '🚩',
-          desc: 'เพลงสอนคำที่มีตัวซ่อนเสียง — กำลังจัดทำวิดีโอเร็วๆ นี้'
+          desc: 'มารู้จักคำที่มี ธ ธง ซ่อนเสียงอยู่ท้ายคำ ฟังเพลินร้องตามจำได้ง่ายๆ!'
         }
       ];
 
       const playableSongs = SONGS.filter(s => Boolean(s.videoId));
       const songsGrid = document.getElementById('songsGrid');
       const filterChips = document.querySelectorAll('#filterChips .filter-chip');
-      const watchedProgressChip = document.getElementById('watchedProgressChip');
 
       const videoModal = document.getElementById('videoPlayerModal');
       const videoModalTitle = document.getElementById('videoModalTitle');
@@ -1172,37 +1138,6 @@ Free To Use Music for Video
 
       let currentFilter = 'all';
       let activePlayableIndex = -1;
-
-      function loadWatchedSet() {
-        try {
-          const raw = localStorage.getItem(WATCHED_STORAGE_KEY);
-          const arr = raw ? JSON.parse(raw) : [];
-          return new Set(Array.isArray(arr) ? arr.map(Number) : []);
-        } catch (_) {
-          return new Set();
-        }
-      }
-
-      const watchedSet = loadWatchedSet();
-
-      function saveWatchedSet() {
-        try {
-          localStorage.setItem(WATCHED_STORAGE_KEY, JSON.stringify(Array.from(watchedSet)));
-        } catch (_) {}
-      }
-
-      function updateWatchedChip() {
-        const count = playableSongs.filter(s => watchedSet.has(s.num)).length;
-        watchedProgressChip.textContent = `⭐ ฟังแล้ว ${count} / ${playableSongs.length} เพลง`;
-      }
-
-      function markSongWatched(songNum) {
-        watchedSet.add(songNum);
-        saveWatchedSet();
-        updateWatchedChip();
-        const badge = document.querySelector(`[data-watched-badge="${songNum}"]`);
-        if (badge) badge.hidden = false;
-      }
 
       function spawnSparkles(x, y) {
         if (!x && !y) return;
@@ -1292,15 +1227,6 @@ Free To Use Music for Video
 
         top.appendChild(badgesLeft);
 
-        if (isPlayable) {
-          const watchedBadge = document.createElement('span');
-          watchedBadge.className = 'watched-pill';
-          watchedBadge.dataset.watchedBadge = String(song.num);
-          watchedBadge.textContent = '✅ ฟังแล้ว';
-          watchedBadge.hidden = !watchedSet.has(song.num);
-          top.appendChild(watchedBadge);
-        }
-
         const thumbWrap = document.createElement('div');
         thumbWrap.className = 'thumb-wrap';
 
@@ -1369,7 +1295,6 @@ Free To Use Music for Video
             openComingSoonModal(song);
             return;
           }
-          markSongWatched(song.num);
           if (isHttp) {
             e.preventDefault();
             openVideoModal(song);
@@ -1417,7 +1342,6 @@ Free To Use Music for Video
       prevSongBtn.addEventListener('click', () => {
         if (activePlayableIndex > 0) {
           const prevSong = playableSongs[activePlayableIndex - 1];
-          markSongWatched(prevSong.num);
           openVideoModal(prevSong);
         }
       });
@@ -1425,7 +1349,6 @@ Free To Use Music for Video
       nextSongBtn.addEventListener('click', () => {
         if (activePlayableIndex < playableSongs.length - 1) {
           const nextSong = playableSongs[activePlayableIndex + 1];
-          markSongWatched(nextSong.num);
           openVideoModal(nextSong);
         }
       });
@@ -1447,7 +1370,6 @@ Free To Use Music for Video
         }
       });
 
-      updateWatchedChip();
       renderSongs();
     })();
   </script>
